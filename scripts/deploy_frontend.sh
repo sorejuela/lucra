@@ -17,8 +17,14 @@ echo "Compilando frontend con VITE_API_URL=${API_URL}"
 cd "${FRONTEND_DIR}"
 VITE_API_URL="${API_URL}" npm run build
 
-echo "Sincronizando dist/ -> s3://${WEB_BUCKET}"
-aws s3 sync "${FRONTEND_DIR}/dist" "s3://${WEB_BUCKET}" --delete
+echo "Sincronizando assets con caché inmutable -> s3://${WEB_BUCKET}/assets"
+aws s3 sync "${FRONTEND_DIR}/dist/assets" "s3://${WEB_BUCKET}/assets" \
+  --delete \
+  --cache-control "public, max-age=31536000, immutable"
+
+echo "Subiendo index.html sin caché -> s3://${WEB_BUCKET}/index.html"
+aws s3 cp "${FRONTEND_DIR}/dist/index.html" "s3://${WEB_BUCKET}/index.html" \
+  --cache-control "no-cache, no-store, must-revalidate"
 
 echo "Invalidando caché CloudFront (${CF_DIST_ID})"
 aws cloudfront create-invalidation --distribution-id "${CF_DIST_ID}" --paths "/*" >/dev/null
