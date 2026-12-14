@@ -1,13 +1,20 @@
-import { useEffect, useState } from "react";
-import { Download, Loader2, RotateCcw } from "lucide-react";
-import { exportSimulationCsv, simulateRun } from "../lib/api";
-import { fmtPct, fmtUsd } from "../lib/format";
+import { useEffect, useRef, useState } from "react";
+import { Download, Loader2, RotateCcw, Send } from "lucide-react";
+import { askBedrock, exportSimulationCsv, simulateRun } from "../lib/api";
+import { fmtDuration, fmtPct, fmtUsd, fmtUsdExact } from "../lib/format";
 import type {
+  AskBedrockResponse,
   RunDetail,
   RunMeta,
   SimulationParams,
   SimulationResult,
 } from "../types";
+
+const QUICK_PROMPTS = [
+  "¿Por qué pierde dinero el SKU #1?",
+  "Redacta correo para renegociar la ruta crítica",
+  "Resume el impacto de mi simulación actual",
+] as const;
 
 interface SimulatorSectionProps {
   meta: RunMeta;
@@ -33,6 +40,11 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
   const [loading, setLoading] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState<string>("");
+  const [question, setQuestion] = useState<string>("");
+  const [asking, setAsking] = useState<boolean>(false);
+  const [askError, setAskError] = useState<string>("");
+  const [askResponse, setAskResponse] = useState<AskBedrockResponse | null>(null);
+  const userDirtyRef = useRef(false);
 
   useEffect(() => {
     const nextSwitches = detail.levers.carrier_switches.map((sw) => sw.id);
@@ -40,6 +52,7 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
       .filter((d) => d.root_cause === "PRODUCT_DEFECT")
       .map((d) => d.sku_id);
 
+    userDirtyRef.current = false;
     setParams({
       enabled_carrier_switches: nextSwitches,
       free_shipping_threshold_usd: 55,
@@ -48,9 +61,12 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
       price_increase_pct: 0,
     });
     setSimResult(detail.recommended_simulation);
+    setAskResponse(null);
+    setAskError("");
   }, [meta.run_id, detail]);
 
   useEffect(() => {
+    if (!userDirtyRef.current) return;
     let cancelled = false;
     const timer = setTimeout(async () => {
       setLoading(true);
@@ -70,6 +86,7 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
   }, [meta.run_id, params]);
 
   function toggleSwitch(id: string) {
+    userDirtyRef.current = true;
     setParams((prev) => ({
       ...prev,
       enabled_carrier_switches: prev.enabled_carrier_switches.includes(id)
@@ -79,6 +96,7 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
   }
 
   function toggleDefectFix(skuId: string) {
+    userDirtyRef.current = true;
     setParams((prev) => ({
       ...prev,
       defect_fix_skus: prev.defect_fix_skus.includes(skuId)
@@ -88,6 +106,7 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
   }
 
   function togglePauseSku(skuId: string) {
+    userDirtyRef.current = true;
     setParams((prev) => ({
       ...prev,
       paused_skus: prev.paused_skus.includes(skuId)
@@ -97,6 +116,7 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
   }
 
   function resetAll() {
+    userDirtyRef.current = true;
     setParams({
       enabled_carrier_switches: [],
       free_shipping_threshold_usd: 0,
@@ -125,6 +145,24 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
       );
     } finally {
       setExporting(false);
+    }
+  }
+
+  async function handleAskBedrock(promptText: string) {
+    const clean = promptText.trim();
+    if (!clean || asking) return;
+    setQuestion(clean);
+    setAskError("");
+    setAsking(true);
+    try {
+      const res = await askBedrock(meta.run_id, clean, params);
+      setAskResponse(res);
+    } catch (err) {
+      setAskError(
+        err instanceof Error ? err.message : "No se pudo consultar a Amazon Bedrock"
+      );
+    } finally {
+      setAsking(false);
     }
   }
 
@@ -249,12 +287,13 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
               max={80}
               step={5}
               value={params.free_shipping_threshold_usd}
-              onChange={(e) =>
+              onChange={(e) => {
+                userDirtyRef.current = true;
                 setParams((prev) => ({
                   ...prev,
                   free_shipping_threshold_usd: Number(e.target.value),
-                }))
-              }
+                }));
+              }}
               className="mt-3 w-full accent-[#EDEDED]"
             />
             <p className="mt-2 text-xs text-muted">
@@ -332,12 +371,13 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
               max={15}
               step={1}
               value={params.price_increase_pct}
-              onChange={(e) =>
+              onChange={(e) => {
+                userDirtyRef.current = true;
                 setParams((prev) => ({
                   ...prev,
                   price_increase_pct: Number(e.target.value),
-                }))
-              }
+                }));
+              }}
               className="mt-3 w-full accent-[#EDEDED]"
             />
           </div>
@@ -457,6 +497,87 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
               </p>
             </div>
           )}
+
+          {/* Panel interactivo anclado a DynamoDB con Amazon Bedrock */}
+          <div className="rounded-xl border border-line bg-surface p-5 shadow-card">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+              <h2 className="text-sm font-medium text-ink">Consultar a Amazon Bedrock</h2>
+              <span className="rounded-md border border-line bg-canvas px-2 py-1 text-xs font-mono text-muted">
+                Anclado a DynamoDB
+              </span>
+            </div>
+
+            <div className="mt-3 flex flex-wrap gap-2">
+              {QUICK_PROMPTS.map((qText) => (
+                <button
+                  key={qText}
+                  type="button"
+                  disabled={asking}
+                  onClick={() => handleAskBedrock(qText)}
+                  className="rounded-lg border border-line bg-canvas px-3 py-1.5 text-left text-xs text-secondary transition-colors duration-150 hover:border-ink/30 hover:bg-raised hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-50"
+                >
+                  {qText}
+                </button>
+              ))}
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleAskBedrock(question);
+              }}
+              className="mt-3 flex items-center gap-2"
+            >
+              <input
+                type="text"
+                maxLength={400}
+                value={question}
+                onChange={(e) => setQuestion(e.target.value)}
+                placeholder="Pregunta sobre SKUs, rutas, devoluciones o redacción de reclamo…"
+                className="h-9 min-w-0 flex-1 rounded-lg border border-line bg-canvas px-3 text-xs text-ink placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
+              />
+              <button
+                type="submit"
+                disabled={asking || !question.trim()}
+                className="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg bg-ink px-3 text-xs font-medium text-canvas transition-colors duration-150 hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-50"
+              >
+                {asking ? (
+                  <Loader2 size={14} strokeWidth={1.5} className="animate-spin text-canvas" />
+                ) : (
+                  <Send size={14} strokeWidth={1.5} className="text-canvas" />
+                )}
+                <span>{asking ? "Consultando…" : "Consultar"}</span>
+              </button>
+            </form>
+
+            {askError && (
+              <div className="mt-3 rounded-lg border border-leak/30 bg-leak/10 px-3 py-2 text-xs text-leak">
+                {askError}
+              </div>
+            )}
+
+            {askResponse && (
+              <div className="mt-4 rounded-lg border border-line bg-canvas p-4">
+                <p className="whitespace-pre-line text-xs leading-relaxed text-secondary">
+                  {askResponse.answer}
+                </p>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2 font-mono text-xs text-muted">
+                  <span>
+                    {askResponse.model_source.startsWith("bedrock")
+                      ? askResponse.model_source.includes("lite")
+                        ? "Amazon Bedrock · Nova Lite"
+                        : "Amazon Bedrock · Nova Micro"
+                      : "Motor determinístico"}
+                  </span>
+                  <span>
+                    {askResponse.input_tokens}/{askResponse.output_tokens} tokens ·{" "}
+                    {fmtUsdExact(askResponse.estimated_cost_usd)} ·{" "}
+                    {fmtDuration(askResponse.latency_ms)}
+                  </span>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>

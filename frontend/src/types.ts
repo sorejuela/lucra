@@ -213,3 +213,12 @@ export interface SimulationParams {
   paused_skus: string[];
   price_increase_pct: number;
 }
+
+export interface AskBedrockResponse {
+  answer: string;
+  model_source: string;
+  input_tokens: number;
+  output_tokens: number;
+  estimated_cost_usd: number;
+  latency_ms: number;
+}

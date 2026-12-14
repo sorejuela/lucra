@@ -1,4 +1,5 @@
 import type {
+  AskBedrockResponse,
   FullRunResponse,
   RunSummary,
   SimulationParams,
@@ -103,6 +104,20 @@ export async function exportSimulationCsv(
     throw new Error(text || `No se pudo exportar el plan CSV (HTTP ${res.status})`);
   }
   return res.blob();
+}
+
+export async function askBedrock(
+  runId: string,
+  question: string,
+  simulationParams: SimulationParams
+): Promise<AskBedrockResponse> {
+  return requestJson<AskBedrockResponse>(`/runs/${encodeURIComponent(runId)}/ask`, {
+    method: "POST",
+    body: JSON.stringify({
+      question,
+      simulation_params: simulationParams,
+    }),
+  });
 }
 
 export function getSampleFileUrl(

@@ -26,6 +26,11 @@ resource "aws_iam_role_policy" "sfn" {
     Version = "2012-10-17"
     Statement = [
       {
+        Effect   = "Allow"
+        Action   = ["sns:Publish"]
+        Resource = [aws_sns_topic.margin_alerts.arn]
+      },
+      {
         Effect = "Allow"
         Action = ["lambda:InvokeFunction"]
         Resource = [
@@ -33,6 +38,11 @@ resource "aws_iam_role_policy" "sfn" {
           aws_lambda_function.analytics_engine.arn,
           aws_lambda_function.brief_bedrock.arn
         ]
+      },
+      {
+        Effect   = "Allow"
+        Action   = ["sns:Publish"]
+        Resource = [aws_sns_topic.margin_alerts.arn]
       },
       {
         Effect = "Allow"
@@ -120,8 +130,9 @@ resource "aws_sfn_state_machine" "audit_pipeline" {
       }
 
       GenerateExecutiveBrief = {
-        Type     = "Task"
-        Resource = aws_lambda_function.brief_bedrock.arn
+        Type       = "Task"
+        Resource   = aws_lambda_function.brief_bedrock.arn
+        ResultPath = "$.brief"
         Retry = [
           {
             ErrorEquals     = ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException"]
@@ -141,7 +152,43 @@ resource "aws_sfn_state_machine" "audit_pipeline" {
           "run_id.$"        = "$.run_id"
           "execution_arn.$" = "$$.Execution.Id"
         }
-        End = true
+        Next = "CheckCriticalLeakage"
+      }
+
+      CheckCriticalLeakage = {
+        Type = "Choice"
+        Choices = [
+          {
+            Variable                 = "$.brief.total_margin_leakage"
+            NumericGreaterThanEquals = 5000
+            Next                     = "PublishMarginAlert"
+          }
+        ]
+        Default = "AuditComplete"
+      }
+
+      PublishMarginAlert = {
+        Type       = "Task"
+        Resource   = "arn:aws:states:::sns:publish"
+        ResultPath = "$.alert"
+        Parameters = {
+          TopicArn    = aws_sns_topic.margin_alerts.arn
+          Subject     = "Lucra Alert: Fuga critica de margen detectada"
+          "Message.$" = "States.Format('Lucra detecto fugas criticas en {} ({}): {} SKUs pierden {} USD netos. Recuperable inmediato: {} USD/mes.', $.run_id, $.brief.label, $.brief.leaking_skus_count, $.brief.total_margin_leakage, $.brief.recoverable_monthly_usd)"
+        }
+        Catch = [
+          {
+            ErrorEquals = ["States.ALL"]
+            ResultPath  = "$.alert_error"
+            Next        = "AuditComplete"
+          }
+        ]
+        Next = "AuditComplete"
+      }
+
+      AuditComplete = {
+        Type = "Pass"
+        End  = true
       }
 
       MarkFailed = {

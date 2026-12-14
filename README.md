@@ -1,5 +1,7 @@
 # Lucra — Auditoría de Margen Neto Real en AWS
 
+[![Lucra CI](https://github.com/sorejuela/lucra/actions/workflows/ci.yml/badge.svg)](https://github.com/sorejuela/lucra/actions/workflows/ci.yml)
+
 > **Hackathon AWS desde Cero · Reto 2: Inteligencia de Datos**  
 > Consola financiera serverless en AWS que unifica 4 fuentes heterogéneas de un e-commerce, aísla anomalías en cuarentena, descubre qué productos estrella destruyen margen neto y simula palancas de recuperación en tiempo real.
 
@@ -21,7 +23,7 @@ Las tiendas e-commerce registran ventas, costos, entregas y devoluciones en sist
 1. **Auditoría automática multi-fuente:** ingesta de 4 archivos de formatos distintos (`ventas_ecommerce.csv`, `costos_erp.json`, `envios_logistica.csv`, `devoluciones_soporte.json`) vía URLs prefirmadas en **Amazon S3** o ejecución directa de escenarios de prueba sin PII.
 2. **Gobernanza y cuarentena de datos:** detección de duplicados, normalización de regiones y aislamiento automático de registros rotos o huérfanos en `S3 quarantine/`.
 3. **Diagnóstico financiero + causa raíz:** gráfica espejada en SVG alrededor del eje `$0` contrastando *Margen aparente* frente a *Margen neto real*, cascada de erosión al centavo y matriz interactiva **Transportadora × Región**.
-4. **Simulador de decisión y memo ejecutivo:** evaluación instantánea de palancas (reasignación de rutas, umbral mínimo de envío gratis, corrección de empaque/pausa de SKUs), exportación del plan en CSV sincronizado al estado simulado actual y memo redactado por **Amazon Bedrock (`us.amazon.nova-lite-v1:0`)** sobre cifras ya verificadas.
+4. **Simulador de decisión, consulta Bedrock y memo ejecutivo:** evaluación instantánea de palancas (reasignación de rutas, umbral mínimo de envío gratis, corrección de empaque/pausa de SKUs), exportación del plan en CSV sincronizado al estado simulado actual, memo redactado por **Amazon Bedrock (`us.amazon.nova-lite-v1:0`)** y consulta interactiva anclada exclusivamente a DynamoDB (`POST /runs/{run_id}/ask`).
 
 ---
 
@@ -38,7 +40,7 @@ Las tiendas e-commerce registran ventas, costos, entregas y devoluciones en sist
 
 ---
 
-## 3. Arquitectura Serverless en AWS (8 servicios)
+## 3. Arquitectura Serverless en AWS (9 servicios)
 
 Toda la infraestructura está definida como código en [infra/](infra/) con **Terraform** y opera 100 % *pay-per-use* sin servidores encendidos 24/7.
 
@@ -47,8 +49,9 @@ flowchart LR
     User["Usuario / Jurado<br/>(HTTPS)"] --> CF["Amazon CloudFront + OAC"]
     CF --> WebS3["Amazon S3<br/>Frontend React/Vite (AES256)"]
 
-    User -->|API REST & Simulador| APIGW["Amazon API Gateway<br/>HTTP API v2 (CORS + Throttling)"]
+    User -->|API REST, Simulador & /ask| APIGW["Amazon API Gateway<br/>HTTP API v2 (CORS + Throttling)"]
     APIGW --> ApiLambda["AWS Lambda<br/>lucra-api (Python 3.13 arm64)"]
+    ApiLambda -->|Consultas en vivo| Bedrock
 
     User -->|PUT Prefirmado| RawS3["Amazon S3 Data Lake<br/>raw/ (AES256)"]
     ApiLambda -->|Dispara| SFN["AWS Step Functions<br/>lucra-audit-pipeline"]
@@ -60,13 +63,16 @@ flowchart LR
         L2 -->|Órdenes unificadas| CurS3["S3 curated/"]
         L2 --> L3["Lambda Paso 3<br/>brief-bedrock"]
         L3 --> Bedrock["Amazon Bedrock<br/>Nova Lite (Converse)"]
+        L3 --> Choice{"Choice:<br/>¿Fuga >= $5,000?"}
+        Choice -->|Sí| SNS["Amazon SNS<br/>lucra-margin-alerts"]
+        Choice -->|No| Done["AuditComplete"]
     end
 
     L1 --> DDB["Amazon DynamoDB<br/>Single-Table On-Demand"]
     L2 --> DDB
     L3 --> DDB
     ApiLambda <--> DDB
-    SFN -.-> CW["Amazon CloudWatch Logs"]
+    SFN -.-> CW["Amazon CloudWatch<br/>Logs + Dashboard"]
     Pipeline -.-> CW
 ```
 
@@ -75,13 +81,14 @@ flowchart LR
 | Servicio AWS | Rol en la arquitectura | Aporte a la rúbrica y seguridad |
 | --- | --- | --- |
 | **Amazon S3** | Data lake por zonas (`raw/`, `quarantine/`, `curated/`) + bucket privado del frontend. | Cifrado `AES256`, bloqueo de acceso público y CORS restringido al dominio de CloudFront. |
-| **AWS Step Functions** | Orquesta los 3 pasos (`ValidateAndClean` → `AnalyzeMargins` → `GenerateExecutiveBrief`) con `Retry` y `Catch → MarkFailed`. | Trazabilidad visual y tolerancia a fallos. |
+| **AWS Step Functions** | Orquesta 3 Lambdas + nodo `Choice` (`CheckCriticalLeakage`) + publicación condicional en SNS con `Retry` y `Catch`. | Trazabilidad visual, ramificación de negocio y tolerancia a fallos. |
 | **AWS Lambda (`python3.13`, `arm64`)** | 4 funciones Graviton sin dependencias externas pesadas (solo stdlib + `boto3`). | Roles IAM de mínimo privilegio, sanitización de ARNs/Account ID y menor costo de cómputo. |
 | **Amazon DynamoDB** | Tabla única `PAY_PER_REQUEST` (`PK=RUNS` y `PK=RUN#<id>`) para índice cronológico, KPIs y agregados. | Lecturas en milisegundos sin `Scan` ni reprocesamiento. |
-| **Amazon Bedrock** | `us.amazon.nova-lite-v1:0` vía `Converse API` (con fallback a `nova-micro` y motor determinístico). | Memo ejecutivo redactado solo sobre cifras verificadas + medición real de tokens. |
+| **Amazon Bedrock** | `us.amazon.nova-lite-v1:0` vía `Converse API` para memo ejecutivo y consultas interactivas (`/ask`, con fallback a `nova-micro`). | Respuestas ancladas exclusivamente a cifras verificadas + medición real de tokens y costo. |
+| **Amazon SNS** | Tópico `lucra-margin-alerts` disparado desde Step Functions cuando la fuga crítica supera `$5,000 USD`. | Alertamiento proactivo desacoplado ante pérdidas operativas. |
 | **Amazon API Gateway (HTTP v2)** | Enrutamiento HTTPS con CORS restringido, *throttling* (`rate=10`, `burst=20`) y guardia horaria anti-abuso. | Protección de presupuesto y API limpia. |
 | **Amazon CloudFront + OAC** | Entrega HTTPS global de la SPA manteniendo el bucket web 100 % privado. | Seguridad y baja latencia (`no-cache` en `index.html`, caché inmutable en `assets/`). |
-| **Amazon CloudWatch Logs** | Trazabilidad centralizada con retención de 7 días. | Observabilidad controlada sin acumulación de costos. |
+| **Amazon CloudWatch** | Retención de logs (7 días) + dashboard `lucra-observability` con métricas de Lambdas, Step Functions, API Gateway y SNS. | Observabilidad de producción desde el primer despliegue. |
 
 ---
 
@@ -103,15 +110,16 @@ El panel de **Pipeline AWS** calcula el costo estimado con tarifas públicas de 
 ## 5. Estructura del repositorio
 
 ```text
+├── .github/workflows/     # CI en GitHub Actions (tests Python, build Vite y terraform validate)
 ├── assets/                # Captura verificada del producto
 ├── backend/
 │   ├── handlers/          # 4 Lambdas (etl_quality, analytics_engine, brief_bedrock, api)
 │   ├── shared/            # storage (S3/DDB + modo local), quality, analytics, brief, ddb
 │   ├── sample_data/       # 2 escenarios sintéticos calibrados sin PII
-│   ├── tests/             # Suite unittest (5 pruebas: calidad, cascada, simulador, subida y seguridad)
+│   ├── tests/             # Suite unittest (calidad, cascada, simulador, /ask, subida y seguridad)
 │   └── local_server.py    # Emulador local de API Gateway + Step Functions
 ├── frontend/              # React + Vite + TypeScript + Tailwind + SVG a medida
-├── infra/                 # Infraestructura como código completa en Terraform
+├── infra/                 # Terraform completo (storage, lambdas, stepfunctions, SNS/CloudWatch, CDN)
 └── scripts/               # Generador determinístico de datasets y deploy con Cache-Control
 ```
 

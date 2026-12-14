@@ -118,6 +118,14 @@ resource "aws_iam_role_policy" "api" {
         Resource = [aws_sfn_state_machine.audit_pipeline.arn]
       },
       {
+        Effect = "Allow"
+        Action = ["bedrock:InvokeModel"]
+        Resource = [
+          "arn:aws:bedrock:*::foundation-model/amazon.nova-*",
+          "arn:aws:bedrock:*:*:inference-profile/us.amazon.nova-*"
+        ]
+      },
+      {
         Effect   = "Allow"
         Action   = ["logs:CreateLogStream", "logs:PutLogEvents"]
         Resource = ["arn:aws:logs:${var.aws_region}:*:log-group:/aws/lambda/${var.project_name}-*:*"]
@@ -161,8 +169,8 @@ resource "aws_lambda_function" "etl_quality" {
 
   environment {
     variables = {
-      DATALAKE_BUCKET = aws_s3_bucket.datalake.bucket
-      RUNS_TABLE      = aws_dynamodb_table.runs.name
+      DATALAKE_BUCKET  = aws_s3_bucket.datalake.bucket
+      RUNS_TABLE       = aws_dynamodb_table.runs.name
       LUCRA_LOCAL_MODE = "0"
     }
   }
@@ -233,6 +241,8 @@ resource "aws_lambda_function" "api" {
       RUNS_TABLE         = aws_dynamodb_table.runs.name
       STEP_FUNCTIONS_ARN = aws_sfn_state_machine.audit_pipeline.arn
       ALLOWED_ORIGINS    = "https://${aws_cloudfront_distribution.web.domain_name},http://localhost:5173,http://127.0.0.1:5173"
+      BEDROCK_MODEL_ID   = var.bedrock_model_id
+      ENABLE_BEDROCK     = var.enable_bedrock
       LUCRA_LOCAL_MODE   = "0"
     }
   }

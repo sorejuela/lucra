@@ -16,6 +16,7 @@ if BACKEND_DIR not in sys.path:
     sys.path.insert(0, BACKEND_DIR)
 
 from shared.analytics import export_action_plan_csv, simulate_recovery
+from shared.brief import answer_data_question
 from shared.storage import (
     REQUIRED_FILES,
     SAMPLE_DATA_DIR,
@@ -310,6 +311,24 @@ def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
             params = _parse_body(event)
             sim = simulate_recovery(detail, params)
             return _json_resp(200, sim, event)
+
+        # POST /runs/{run_id}/ask
+        m_ask = re.fullmatch(r"/runs/([A-Za-z0-9_-]+)/ask", path)
+        if method == "POST" and m_ask:
+            run_id = m_ask.group(1)
+            body = _parse_body(event)
+            question = str(body.get("question") or "").strip()
+            if not question:
+                return _json_resp(400, {"error": "Escribe una pregunta sobre la auditoría"}, event)
+            meta = repo.get_run_meta(run_id)
+            detail = repo.get_run_detail(run_id)
+            if meta is None or detail is None:
+                return _json_resp(404, {"error": f"No hay datos disponibles para {run_id}"}, event)
+            sim_params = body.get("simulation_params")
+            if not isinstance(sim_params, dict):
+                sim_params = None
+            ans = answer_data_question(meta, detail, question, sim_params=sim_params)
+            return _json_resp(200, ans, event)
 
         # GET / POST /runs/{run_id}/export
         m_exp = re.fullmatch(r"/runs/([A-Za-z0-9_-]+)/export", path)

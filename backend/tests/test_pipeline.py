@@ -198,6 +198,46 @@ class TestLucraPipeline(unittest.TestCase):
         self.assertIn(",PAUSADO,", sku_101_line)
         self.assertIn(",0.0,", sku_101_line)
 
+        # 5b. Consultar a Bedrock / fallback determinístico vía /ask
+        resp_ask_empty = api_handler(
+            {
+                "requestContext": {"http": {"method": "POST"}},
+                "rawPath": f"/runs/{run_id}/ask",
+                "body": json.dumps({"question": "   "}),
+            }
+        )
+        self.assertEqual(resp_ask_empty["statusCode"], 400)
+
+        resp_ask = api_handler(
+            {
+                "requestContext": {"http": {"method": "POST"}},
+                "rawPath": f"/runs/{run_id}/ask",
+                "body": json.dumps(
+                    {
+                        "question": "¿Por qué pierde dinero SKU-101?",
+                        "simulation_params": {
+                            "enabled_carrier_switches": ["RapiEnvio Express|Caribe"],
+                            "free_shipping_threshold_usd": 55,
+                            "defect_fix_skus": ["SKU-104"],
+                            "paused_skus": [],
+                            "price_increase_pct": 0,
+                        },
+                    }
+                ),
+            }
+        )
+        self.assertEqual(resp_ask["statusCode"], 200)
+        ask_data = json.loads(resp_ask["body"])
+        self.assertIn("SKU-101", ask_data["answer"])
+        self.assertEqual(ask_data["model_source"], "deterministic_fallback")
+        self.assertEqual(ask_data["estimated_cost_usd"], 0.0)
+
+        # 5c. Validar salida para Choice -> PublishMarginAlert de Step Functions
+        brief_out = brief_handler({"run_id": run_id})
+        self.assertGreater(brief_out["total_margin_leakage"], 5000)
+        self.assertGreaterEqual(brief_out["leaking_skus_count"], 1)
+        self.assertGreater(brief_out["recoverable_monthly_usd"], 0)
+
         # 6. Descargar muestra
         resp_samp = api_handler(
             {

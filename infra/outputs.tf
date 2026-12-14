@@ -32,3 +32,13 @@ output "dynamodb_table" {
   description = "Tabla DynamoDB de corridas"
   value       = aws_dynamodb_table.runs.name
 }
+
+output "sns_alerts_topic_arn" {
+  description = "ARN del tópico Amazon SNS para alertas de fuga crítica"
+  value       = aws_sns_topic.margin_alerts.arn
+}
+
+output "cloudwatch_dashboard_name" {
+  description = "Nombre del dashboard de observabilidad en Amazon CloudWatch"
+  value       = aws_cloudwatch_dashboard.observability.dashboard_name
+}

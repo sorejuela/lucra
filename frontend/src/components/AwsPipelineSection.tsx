@@ -111,6 +111,18 @@ export function AwsPipelineSection({ meta, quarantineSample }: AwsPipelineSectio
               )}
             </dd>
           </div>
+          <div className="rounded-lg border border-line bg-canvas p-3 md:col-span-2">
+            <dt className="text-muted">Alerta automática (Amazon SNS)</dt>
+            <dd
+              className={`mt-1 break-all ${
+                (meta.kpis?.total_margin_leakage ?? 0) >= 5000 ? "text-warn" : "text-gain"
+              }`}
+            >
+              {(meta.kpis?.total_margin_leakage ?? 0) >= 5000
+                ? "Publicada en lucra-margin-alerts (fuga crítica ≥ $5,000 USD · rama Choice → PublishMarginAlert)"
+                : "No requerida — sin fuga crítica (rama Choice → AuditComplete)"}
+            </dd>
+          </div>
         </dl>
       </div>
 

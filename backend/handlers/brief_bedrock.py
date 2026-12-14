@@ -93,10 +93,15 @@ def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
         },
     )
 
+    kpis = meta.get("kpis") or {}
     return {
         "run_id": run_id,
+        "label": str(meta.get("label") or run_id),
         "status": "COMPLETED",
         "brief_source": brief_source,
         "duration_ms": duration_ms,
+        "total_margin_leakage": float(kpis.get("total_margin_leakage", 0)),
+        "leaking_skus_count": int(kpis.get("leaking_skus_count", 0)),
+        "recoverable_monthly_usd": float(kpis.get("recoverable_monthly_usd", 0)),
         "usage": usage,
     }
