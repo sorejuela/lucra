@@ -311,15 +311,16 @@ def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
             sim = simulate_recovery(detail, params)
             return _json_resp(200, sim, event)
 
-        # GET /runs/{run_id}/export
+        # GET / POST /runs/{run_id}/export
         m_exp = re.fullmatch(r"/runs/([A-Za-z0-9_-]+)/export", path)
-        if method == "GET" and m_exp:
+        if method in {"GET", "POST"} and m_exp:
             run_id = m_exp.group(1)
             meta = repo.get_run_meta(run_id)
             detail = repo.get_run_detail(run_id)
             if meta is None or detail is None:
                 return _json_resp(404, {"error": f"No hay datos exportables para {run_id}"}, event)
-            csv_text = export_action_plan_csv(meta, detail)
+            sim_params = _parse_body(event) if method == "POST" else None
+            csv_text = export_action_plan_csv(meta, detail, sim_params=sim_params)
             return {
                 "statusCode": 200,
                 "headers": _cors_headers(

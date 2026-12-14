@@ -47,7 +47,7 @@ export function RootCauseSection({
       if (causeFilter !== "ALL" && s.root_cause !== causeFilter) return false;
       if (routeFilter) {
         const [car, reg] = routeFilter.split("|");
-        if (!s.dominant_carrier_region.includes(car) && !s.dominant_carrier_region.includes(reg)) {
+        if (!s.dominant_carrier_region.includes(car) || !s.dominant_carrier_region.includes(reg)) {
           return false;
         }
       }
@@ -211,59 +211,79 @@ export function RootCauseSection({
               </tr>
             </thead>
             <tbody>
-              {filteredSkus.map((s) => {
-                const isLoss = s.real_net_margin < 0;
-                const isHighlighted = highlightedSkuId === s.sku_id;
-                const badgeStyle =
-                  s.root_cause === "HEALTHY"
-                    ? "border-gain/25 bg-gain/10 text-gain"
-                    : "border-leak/25 bg-leak/10 text-leak";
+              {filteredSkus.length === 0 ? (
+                <tr>
+                  <td colSpan={7} className="px-4 py-8 text-center">
+                    <p className="text-xs text-secondary">
+                      Ningún SKU tiene esta combinación exacta de ruta y causa raíz como foco dominante.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setRouteFilter(null);
+                        setCauseFilter("ALL");
+                      }}
+                      className="mt-3 inline-flex h-8 items-center rounded-lg border border-line bg-raised px-3 text-xs font-medium text-ink shadow-raised transition-colors duration-150 hover:bg-raised/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
+                    >
+                      Limpiar filtros
+                    </button>
+                  </td>
+                </tr>
+              ) : (
+                filteredSkus.map((s) => {
+                  const isLoss = s.real_net_margin < 0;
+                  const isHighlighted = highlightedSkuId === s.sku_id;
+                  const badgeStyle =
+                    s.root_cause === "HEALTHY"
+                      ? "border-gain/25 bg-gain/10 text-gain"
+                      : "border-leak/25 bg-leak/10 text-leak";
 
-                return (
-                  <tr
-                    key={s.sku_id}
-                    className={`border-b border-line align-top transition-colors duration-150 ${
-                      isHighlighted ? "bg-raised" : "hover:bg-raised/50"
-                    }`}
-                  >
-                    <td className="py-3 pr-3">
-                      <p className="font-medium text-ink">{s.product_name}</p>
-                      <p className="mt-1 font-mono text-xs text-muted">
-                        {s.sku_id} · {s.orders} órd. · {s.dominant_carrier_region}
-                      </p>
-                    </td>
-                    <td className="px-3 py-3 text-right font-mono tabular-nums text-ink">
-                      {fmtUsd(s.gross_revenue)}
-                    </td>
-                    <td className="px-3 py-3 text-right font-mono tabular-nums text-secondary">
-                      {fmtUsd(s.apparent_gross_margin)}
-                    </td>
-                    <td className="px-3 py-3 text-right font-mono tabular-nums text-leak">
-                      -{fmtUsd(s.shipping_subsidy + s.return_cost)}
-                    </td>
-                    <td
-                      className={`px-3 py-3 text-right font-mono font-medium tabular-nums ${
-                        isLoss ? "text-leak" : "text-gain"
+                  return (
+                    <tr
+                      key={s.sku_id}
+                      className={`border-b border-line align-top transition-colors duration-150 ${
+                        isHighlighted ? "bg-raised" : "hover:bg-raised/50"
                       }`}
                     >
-                      {fmtUsd(s.real_net_margin)}
-                      <span className="mt-1 block text-xs font-normal text-muted">
-                        {fmtPct(s.real_margin_pct)}
-                      </span>
-                    </td>
-                    <td className="px-3 py-3">
-                      <span
-                        className={`inline-block rounded-md border px-2 py-1 text-xs font-medium ${badgeStyle}`}
+                      <td className="py-3 pr-3">
+                        <p className="font-medium text-ink">{s.product_name}</p>
+                        <p className="mt-1 font-mono text-xs text-muted">
+                          {s.sku_id} · {s.orders} órd. · {s.dominant_carrier_region}
+                        </p>
+                      </td>
+                      <td className="px-3 py-3 text-right font-mono tabular-nums text-ink">
+                        {fmtUsd(s.gross_revenue)}
+                      </td>
+                      <td className="px-3 py-3 text-right font-mono tabular-nums text-secondary">
+                        {fmtUsd(s.apparent_gross_margin)}
+                      </td>
+                      <td className="px-3 py-3 text-right font-mono tabular-nums text-leak">
+                        -{fmtUsd(s.shipping_subsidy + s.return_cost)}
+                      </td>
+                      <td
+                        className={`px-3 py-3 text-right font-mono font-medium tabular-nums ${
+                          isLoss ? "text-leak" : "text-gain"
+                        }`}
                       >
-                        {s.root_cause_label}
-                      </span>
-                    </td>
-                    <td className="py-3 pl-3 text-xs leading-relaxed text-secondary">
-                      {s.recommended_action}
-                    </td>
-                  </tr>
-                );
-              })}
+                        {fmtUsd(s.real_net_margin)}
+                        <span className="mt-1 block text-xs font-normal text-muted">
+                          {fmtPct(s.real_margin_pct)}
+                        </span>
+                      </td>
+                      <td className="px-3 py-3">
+                        <span
+                          className={`inline-block rounded-md border px-2 py-1 text-xs font-medium ${badgeStyle}`}
+                        >
+                          {s.root_cause_label}
+                        </span>
+                      </td>
+                      <td className="py-3 pl-3 text-xs leading-relaxed text-secondary">
+                        {s.recommended_action}
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
             </tbody>
           </table>
         </div>

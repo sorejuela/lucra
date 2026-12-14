@@ -746,8 +746,33 @@ def simulate_recovery(detail_payload: dict[str, Any], params: dict[str, Any]) ->
     }
 
 
-def export_action_plan_csv(meta: dict[str, Any], detail: dict[str, Any]) -> str:
-    """Genera un CSV descargable con el plan de acción priorizado por SKU."""
+def export_action_plan_csv(
+    meta: dict[str, Any],
+    detail: dict[str, Any],
+    sim_params: dict[str, Any] | None = None,
+) -> str:
+    """Genera un CSV descargable con el plan de acción priorizado y simulación por SKU."""
+    if sim_params is not None:
+        sim = simulate_recovery(detail, sim_params)
+        paused_set = {str(s) for s in (sim_params.get("paused_skus") or [])}
+        defect_fix_set = {str(s) for s in (sim_params.get("defect_fix_skus") or [])}
+    else:
+        rec = detail.get("recommended_simulation")
+        if isinstance(rec, dict) and isinstance(rec.get("projected_skus"), list):
+            sim = rec
+        else:
+            sim = simulate_recovery(detail, {})
+        paused_set = set()
+        defect_fix_set = {
+            str(d.get("sku_id"))
+            for d in detail.get("levers", {}).get("defective_skus", [])
+            if d.get("root_cause") == "PRODUCT_DEFECT" and d.get("sku_id")
+        }
+
+    proj_by_sku = {
+        str(p.get("sku_id")): p for p in sim.get("projected_skus", []) if p.get("sku_id")
+    }
+
     buf = io.StringIO()
     buf.write("\ufeff")  # BOM UTF-8 para Excel
     writer = csv.writer(buf)
@@ -761,6 +786,9 @@ def export_action_plan_csv(meta: dict[str, Any], detail: dict[str, Any]) -> str:
             "Margen_Aparente_USD",
             "Margen_Neto_Real_USD",
             "Margen_Neto_Pct",
+            "Margen_Proyectado_USD",
+            "Delta_Simulacion_USD",
+            "Estado_Simulacion",
             "Subsidio_Flete_USD",
             "Costo_Devoluciones_USD",
             "Tasa_Retraso_Pct",
@@ -772,9 +800,20 @@ def export_action_plan_csv(meta: dict[str, Any], detail: dict[str, Any]) -> str:
         ]
     )
     for sku in detail.get("skus", []):
+        sku_id = str(sku["sku_id"])
+        proj = proj_by_sku.get(sku_id, {})
+        proj_margin = proj.get("projected_real_margin", sku["real_net_margin"])
+        delta_usd = proj.get("delta_usd", 0.0)
+        if sku_id in paused_set or proj.get("paused"):
+            sim_status = "PAUSADO"
+        elif sku_id in defect_fix_set:
+            sim_status = "EMPAQUE_CORREGIDO"
+        else:
+            sim_status = "ACTIVO"
+
         writer.writerow(
             [
-                sku["sku_id"],
+                sku_id,
                 sku["product_name"],
                 sku["category"],
                 sku["orders"],
@@ -782,6 +821,9 @@ def export_action_plan_csv(meta: dict[str, Any], detail: dict[str, Any]) -> str:
                 sku["apparent_gross_margin"],
                 sku["real_net_margin"],
                 sku["real_margin_pct"],
+                proj_margin,
+                delta_usd,
+                sim_status,
                 sku["shipping_subsidy"],
                 sku["return_cost"],
                 sku["late_rate_pct"],

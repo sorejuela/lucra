@@ -89,6 +89,22 @@ export function getExportCsvUrl(runId: string): string {
   return `${BASE_URL}/runs/${encodeURIComponent(runId)}/export`;
 }
 
+export async function exportSimulationCsv(
+  runId: string,
+  params: SimulationParams
+): Promise<Blob> {
+  const res = await fetch(`${BASE_URL}/runs/${encodeURIComponent(runId)}/export`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(params),
+  });
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(text || `No se pudo exportar el plan CSV (HTTP ${res.status})`);
+  }
+  return res.blob();
+}
+
 export function getSampleFileUrl(
   scenario: "mes_actual_fuga" | "mes_optimizado",
   filename: string

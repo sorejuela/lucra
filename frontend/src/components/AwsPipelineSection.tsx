@@ -13,6 +13,14 @@ export function AwsPipelineSection({ meta, quarantineSample }: AwsPipelineSectio
   const q = meta.quality_summary;
   const finops = meta.finops;
 
+  const briefLabel = meta.brief_source
+    ? meta.brief_source.startsWith("bedrock")
+      ? meta.brief_source.includes("lite")
+        ? "Amazon Bedrock · Nova Lite"
+        : "Amazon Bedrock · Nova Micro"
+      : "Motor determinístico"
+    : "No generado";
+
   return (
     <section className="space-y-6">
       <div>
@@ -64,6 +72,46 @@ export function AwsPipelineSection({ meta, quarantineSample }: AwsPipelineSectio
             vs. {fmtUsd(finops?.traditional_bi_monthly_usd ?? 185)}/mes en servidor BI 24/7
           </p>
         </div>
+      </div>
+
+      {/* Identificadores y linaje verificable de ejecución en AWS */}
+      <div className="rounded-xl border border-line bg-surface p-5 shadow-card">
+        <h2 className="text-sm font-medium text-ink">Identificadores y linaje de ejecución</h2>
+        <p className="mt-1 text-xs text-muted">
+          Referencias trazables en Amazon DynamoDB, AWS Step Functions y Amazon S3 (sin datos sensibles)
+        </p>
+        <dl className="mt-4 grid grid-cols-1 gap-3 font-mono text-xs md:grid-cols-2">
+          <div className="rounded-lg border border-line bg-canvas p-3">
+            <dt className="text-muted">Run ID</dt>
+            <dd className="mt-1 break-all text-ink">{meta.run_id}</dd>
+          </div>
+          <div className="rounded-lg border border-line bg-canvas p-3">
+            <dt className="text-muted">Step Functions Execution ID</dt>
+            <dd className="mt-1 break-all text-ink">
+              {meta.execution_id || "Ejecución directa"}
+            </dd>
+          </div>
+          <div className="rounded-lg border border-line bg-canvas p-3">
+            <dt className="text-muted">Modelo IA / Memo ejecutivo</dt>
+            <dd className="mt-1 break-all text-ink">
+              {briefLabel}
+              {meta.brief_source ? ` (${meta.brief_source})` : ""}
+            </dd>
+          </div>
+          <div className="rounded-lg border border-line bg-canvas p-3">
+            <dt className="text-muted">Artefactos S3 (curated / quarantine)</dt>
+            <dd className="mt-1 space-y-1 break-all text-secondary">
+              {meta.curated_key || meta.quarantine_key ? (
+                <>
+                  {meta.curated_key && <span className="block text-ink">{meta.curated_key}</span>}
+                  {meta.quarantine_key && <span className="block">{meta.quarantine_key}</span>}
+                </>
+              ) : (
+                <span>Almacenamiento en Amazon S3</span>
+              )}
+            </dd>
+          </div>
+        </dl>
       </div>
 
       <div className="space-y-4">

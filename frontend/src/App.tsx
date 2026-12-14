@@ -142,7 +142,9 @@ export function App() {
             {currentRun?.meta?.brief_source && (
               <span className="hidden text-xs font-mono text-muted md:inline">
                 {currentRun.meta.brief_source.startsWith("bedrock")
-                  ? "Amazon Bedrock · Nova Lite"
+                  ? currentRun.meta.brief_source.includes("lite")
+                    ? "Amazon Bedrock · Nova Lite"
+                    : "Amazon Bedrock · Nova Micro"
                   : "Motor determinístico"}
               </span>
             )}

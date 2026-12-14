@@ -21,11 +21,24 @@ Las tiendas e-commerce registran ventas, costos, entregas y devoluciones en sist
 1. **Auditoría automática multi-fuente:** ingesta de 4 archivos de formatos distintos (`ventas_ecommerce.csv`, `costos_erp.json`, `envios_logistica.csv`, `devoluciones_soporte.json`) vía URLs prefirmadas en **Amazon S3** o ejecución directa de escenarios de prueba sin PII.
 2. **Gobernanza y cuarentena de datos:** detección de duplicados, normalización de regiones y aislamiento automático de registros rotos o huérfanos en `S3 quarantine/`.
 3. **Diagnóstico financiero + causa raíz:** gráfica espejada en SVG alrededor del eje `$0` contrastando *Margen aparente* frente a *Margen neto real*, cascada de erosión al centavo y matriz interactiva **Transportadora × Región**.
-4. **Simulador de decisión y memo ejecutivo:** evaluación instantánea de palancas (reasignación de rutas, umbral mínimo de envío gratis, corrección de empaque/pausa de SKUs), exportación del plan en CSV y memo redactado por **Amazon Bedrock (`us.amazon.nova-lite-v1:0`)** sobre cifras ya verificadas.
+4. **Simulador de decisión y memo ejecutivo:** evaluación instantánea de palancas (reasignación de rutas, umbral mínimo de envío gratis, corrección de empaque/pausa de SKUs), exportación del plan en CSV sincronizado al estado simulado actual y memo redactado por **Amazon Bedrock (`us.amazon.nova-lite-v1:0`)** sobre cifras ya verificadas.
 
 ---
 
-## 2. Arquitectura Serverless en AWS (8 servicios)
+## 2. Casos de uso y recorrido rápido (60 segundos)
+
+| Perfil | Problema diario | Flujo en Lucra y decisión |
+| --- | --- | --- |
+| **Dirección de E-commerce** | El reporte comercial muestra ventas récord, pero el flujo de caja mensual cae sin explicación clara por SKU. | En **Resumen**, la guía de despacho y la gráfica espejada señalan en 10 s qué productos estrella destruyen margen neto y cuánto se recupera al mes. |
+| **Jefatura de Logística** | No hay visibilidad unificada de qué transportadora genera retrasos ni cómo esos retrasos disparan devoluciones por región. | En **Rutas y productos**, la matriz interactiva **Transportadora × Región** aísla exactamente los pares deficitarios y filtra los SKUs afectados antes de renegociar contratos. |
+| **Ingeniería de Datos y FinOps** | Consolidar CSV/JSON sucios manualmente toma horas y mantener servidores BI 24/7 cuesta demasiado para auditorías periódicas. | En **Pipeline AWS**, se inspecciona `S3 quarantine/`, el `Run ID` y `Execution ID` de Step Functions, junto al costo medido en vivo (`~$0.0005 USD` por corrida). |
+
+### Video de presentación
+- **Demo en video (≤ 5 min):** *Pendiente de enlace público antes del envío final.*
+
+---
+
+## 3. Arquitectura Serverless en AWS (8 servicios)
 
 Toda la infraestructura está definida como código en [infra/](infra/) con **Terraform** y opera 100 % *pay-per-use* sin servidores encendidos 24/7.
 
@@ -72,7 +85,7 @@ flowchart LR
 
 ---
 
-## 3. Cálculo financiero determinístico y FinOps
+## 4. Cálculo financiero determinístico y FinOps
 
 Cada orden válida cruza las 4 fuentes y calcula al centavo con `decimal.Decimal`:
 
@@ -87,7 +100,7 @@ El panel de **Pipeline AWS** calcula el costo estimado con tarifas públicas de 
 
 ---
 
-## 4. Estructura del repositorio
+## 5. Estructura del repositorio
 
 ```text
 ├── assets/                # Captura verificada del producto
@@ -104,7 +117,7 @@ El panel de **Pipeline AWS** calcula el costo estimado con tarifas públicas de 
 
 ---
 
-## 5. Cómo ejecutar localmente, probar y desplegar
+## 6. Cómo ejecutar localmente, probar y desplegar
 
 ### Pruebas unitarias y ejecución local
 ```bash

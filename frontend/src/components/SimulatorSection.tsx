@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Download, RotateCcw } from "lucide-react";
-import { getExportCsvUrl, simulateRun } from "../lib/api";
+import { Download, Loader2, RotateCcw } from "lucide-react";
+import { exportSimulationCsv, simulateRun } from "../lib/api";
 import { fmtPct, fmtUsd } from "../lib/format";
 import type {
   RunDetail,
@@ -31,6 +31,8 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
     detail.recommended_simulation
   );
   const [loading, setLoading] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState<string>("");
 
   useEffect(() => {
     const nextSwitches = detail.levers.carrier_switches.map((sw) => sw.id);
@@ -104,6 +106,28 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
     });
   }
 
+  async function handleExportCsv() {
+    setExportError("");
+    setExporting(true);
+    try {
+      const blob = await exportSimulationCsv(meta.run_id, params);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `lucra-plan-simulado-${meta.run_id}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setExportError(
+        err instanceof Error ? err.message : "No se pudo descargar el plan simulado"
+      );
+    } finally {
+      setExporting(false);
+    }
+  }
+
   const maxBar = Math.max(
     1,
     Math.abs(simResult.baseline_net_margin),
@@ -137,16 +161,27 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
             <RotateCcw size={16} strokeWidth={1.5} className="text-secondary" />
             <span>Ver línea base ($0)</span>
           </button>
-          <a
-            href={getExportCsvUrl(meta.run_id)}
-            download={`lucra-plan-${meta.run_id}.csv`}
-            className="inline-flex h-9 items-center gap-2 rounded-lg bg-ink px-4 text-xs font-medium text-canvas transition-colors duration-150 hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            disabled={exporting}
+            className="inline-flex h-9 items-center gap-2 rounded-lg bg-ink px-4 text-xs font-medium text-canvas transition-colors duration-150 hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-60"
           >
-            <Download size={16} strokeWidth={1.5} className="text-canvas" />
-            <span>Descargar plan CSV</span>
-          </a>
+            {exporting ? (
+              <Loader2 size={16} strokeWidth={1.5} className="animate-spin text-canvas" />
+            ) : (
+              <Download size={16} strokeWidth={1.5} className="text-canvas" />
+            )}
+            <span>{exporting ? "Exportando…" : "Descargar plan CSV"}</span>
+          </button>
         </div>
       </div>
+
+      {exportError && (
+        <div className="rounded-lg border border-leak/30 bg-leak/10 px-3 py-2 text-xs text-leak">
+          {exportError}
+        </div>
+      )}
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         {/* Controles */}

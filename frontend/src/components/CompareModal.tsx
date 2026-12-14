@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { X } from "lucide-react";
 import { fmtPct, fmtUsd } from "../lib/format";
 import type { RunSummary } from "../types";
@@ -9,6 +10,15 @@ interface CompareModalProps {
 }
 
 export function CompareModal({ open, runs, onClose }: CompareModalProps) {
+  useEffect(() => {
+    if (!open) return;
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") onClose();
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   const completed = runs.filter((r) => r.status === "COMPLETED" && r.kpis);
@@ -65,6 +75,9 @@ export function CompareModal({ open, runs, onClose }: CompareModalProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Comparativa antes y después"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
     >
       <div className="w-full max-w-2xl rounded-2xl border border-line bg-surface p-6 shadow-float">

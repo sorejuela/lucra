@@ -166,12 +166,37 @@ class TestLucraPipeline(unittest.TestCase):
         sim_data = json.loads(resp_sim["body"])
         self.assertGreater(sim_data["recovered_usd"], 5000)
 
-        # 5. Exportar CSV
+        # 5. Exportar CSV (GET base + POST con simulación personalizada)
         resp_exp = api_handler(
             {"requestContext": {"http": {"method": "GET"}}, "rawPath": f"/runs/{run_id}/export"}
         )
         self.assertEqual(resp_exp["statusCode"], 200)
         self.assertIn("SKU-101", resp_exp["body"])
+        self.assertIn("Margen_Proyectado_USD", resp_exp["body"])
+
+        resp_exp_sim = api_handler(
+            {
+                "requestContext": {"http": {"method": "POST"}},
+                "rawPath": f"/runs/{run_id}/export",
+                "body": json.dumps(
+                    {
+                        "paused_skus": ["SKU-101"],
+                        "free_shipping_threshold_usd": 60,
+                        "enabled_carrier_switches": ["RapiEnvio Express|Caribe"],
+                    }
+                ),
+            }
+        )
+        self.assertEqual(resp_exp_sim["statusCode"], 200)
+        csv_body = resp_exp_sim["body"]
+        self.assertIn("Margen_Proyectado_USD", csv_body)
+        self.assertIn("Delta_Simulacion_USD", csv_body)
+        self.assertIn("Estado_Simulacion", csv_body)
+        sku_101_line = next(
+            (ln for ln in csv_body.splitlines() if ln.startswith("SKU-101,")), ""
+        )
+        self.assertIn(",PAUSADO,", sku_101_line)
+        self.assertIn(",0.0,", sku_101_line)
 
         # 6. Descargar muestra
         resp_samp = api_handler(

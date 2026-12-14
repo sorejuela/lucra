@@ -86,7 +86,7 @@ export interface RunSummary {
 }
 
 export interface RunMeta extends RunSummary {
-  execution_arn?: string;
+  execution_id?: string;
   error?: string;
   waterfall?: WaterfallStep[];
   executive_brief?: ExecutiveBrief;
@@ -164,6 +164,16 @@ export interface QuarantineIssue {
   detail: string;
 }
 
+export interface ProjectedSkuMetric {
+  sku_id: string;
+  product_name: string;
+  gross_revenue: number;
+  baseline_real_margin: number;
+  projected_real_margin: number;
+  delta_usd: number;
+  paused: boolean;
+}
+
 export interface SimulationResult {
   baseline_net_margin: number;
   projected_net_margin: number;
@@ -177,6 +187,7 @@ export interface SimulationResult {
     defect_remediation_usd: number;
     price_and_pause_usd: number;
   };
+  projected_skus?: ProjectedSkuMetric[];
 }
 
 export interface RunDetail {

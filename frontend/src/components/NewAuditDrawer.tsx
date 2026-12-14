@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle2, Download, Loader2, Play, UploadCloud, X } from "lucide-react";
 import {
   fetchRun,
@@ -36,6 +36,15 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
   const [running, setRunning] = useState(false);
   const [stage, setStage] = useState<string>("");
   const [error, setError] = useState<string>("");
+
+  useEffect(() => {
+    if (!open || running) return;
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") onClose();
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open, running, onClose]);
 
   if (!open) return null;
 
@@ -104,6 +113,9 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
       role="dialog"
       aria-modal="true"
       aria-label="Nueva auditoría de margen"
+      onClick={(e) => {
+        if (e.target === e.currentTarget && !running) onClose();
+      }}
       className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm"
     >
       <div className="flex h-full w-full max-w-lg flex-col rounded-l-2xl border-l border-line bg-surface shadow-float">
