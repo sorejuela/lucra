@@ -51,9 +51,13 @@ export async function requestUploadUrls(label: string): Promise<{
   });
 }
 
-export async function uploadFileToPresignedUrl(url: string, file: File): Promise<void> {
+export async function uploadFileToPresignedUrl(
+  url: string,
+  file: File,
+  slotKey: string
+): Promise<void> {
   const target = url.startsWith("/") ? `${BASE_URL}${url}` : url;
-  const contentType = file.name.endsWith(".json") ? "application/json" : "text/csv";
+  const contentType = slotKey.endsWith(".json") ? "application/json" : "text/csv";
   const res = await fetch(target, {
     method: "PUT",
     headers: { "Content-Type": contentType },

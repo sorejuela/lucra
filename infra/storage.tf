@@ -22,13 +22,27 @@ resource "aws_s3_bucket_public_access_block" "datalake" {
   restrict_public_buckets = true
 }
 
+resource "aws_s3_bucket_server_side_encryption_configuration" "datalake" {
+  bucket = aws_s3_bucket.datalake.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
+  }
+}
+
 resource "aws_s3_bucket_cors_configuration" "datalake" {
   bucket = aws_s3_bucket.datalake.id
 
   cors_rule {
     allowed_headers = ["*"]
     allowed_methods = ["PUT", "GET", "HEAD"]
-    allowed_origins = ["*"]
+    allowed_origins = [
+      "https://${aws_cloudfront_distribution.web.domain_name}",
+      "http://localhost:5173",
+      "http://127.0.0.1:5173",
+    ]
     expose_headers  = ["ETag"]
     max_age_seconds = 3600
   }
@@ -76,6 +90,16 @@ resource "aws_s3_bucket_public_access_block" "web" {
   block_public_policy     = true
   ignore_public_acls      = true
   restrict_public_buckets = true
+}
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "web" {
+  bucket = aws_s3_bucket.web.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
+  }
 }
 
 # --- Tabla DynamoDB Single-Table On-Demand ---

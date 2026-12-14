@@ -30,6 +30,13 @@ def is_local_mode() -> bool:
     return os.environ.get("LUCRA_LOCAL_MODE", "0") == "1"
 
 
+def sanitize_execution_id(val: str | None) -> str:
+    """Extrae únicamente el nombre de ejecución sin exponer ARN ni Account ID."""
+    if not val:
+        return ""
+    return str(val).rsplit(":", 1)[-1].strip()
+
+
 class Repository:
     """Abstrae lectura/escritura en S3 y DynamoDB con soporte transparente local."""
 
@@ -166,9 +173,12 @@ class Repository:
         }
 
     def put_run_meta(self, meta: dict[str, Any]) -> None:
-        run_id = meta["run_id"]
-        item = {"PK": f"RUN#{run_id}", "SK": "META", **meta}
-        index_item = self._build_index_item(meta)
+        clean_meta = dict(meta)
+        if "execution_arn" in clean_meta:
+            clean_meta["execution_id"] = sanitize_execution_id(clean_meta.pop("execution_arn"))
+        run_id = clean_meta["run_id"]
+        item = {"PK": f"RUN#{run_id}", "SK": "META", **clean_meta}
+        index_item = self._build_index_item(clean_meta)
         if self.local:
             self._local_meta_path(run_id).write_text(
                 json.dumps(item, ensure_ascii=False, indent=2), encoding="utf-8"

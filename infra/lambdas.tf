@@ -232,6 +232,7 @@ resource "aws_lambda_function" "api" {
       DATALAKE_BUCKET    = aws_s3_bucket.datalake.bucket
       RUNS_TABLE         = aws_dynamodb_table.runs.name
       STEP_FUNCTIONS_ARN = aws_sfn_state_machine.audit_pipeline.arn
+      ALLOWED_ORIGINS    = "https://${aws_cloudfront_distribution.web.domain_name},http://localhost:5173,http://127.0.0.1:5173"
       LUCRA_LOCAL_MODE   = "0"
     }
   }

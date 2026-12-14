@@ -70,6 +70,15 @@ export function Sidebar({
     return () => document.removeEventListener("mousedown", handleOutside);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    function handleKey(e: KeyboardEvent) {
+      if (e.key === "Escape") onCloseMobile();
+    }
+    document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
+  }, [mobileOpen, onCloseMobile]);
+
   const content = (
     <div className="flex h-full w-[252px] flex-col justify-between bg-sidebar px-4 py-5">
       <div>
@@ -96,7 +105,7 @@ export function Sidebar({
             type="button"
             aria-label="Cerrar menú"
             onClick={onCloseMobile}
-            className="rounded-lg p-1 text-muted hover:text-ink lg:hidden"
+            className="rounded-lg p-1 text-muted hover:text-ink xl:hidden"
           >
             <X size={16} strokeWidth={1.5} />
           </button>
@@ -271,15 +280,25 @@ export function Sidebar({
 
   return (
     <>
-      {/* Desktop sidebar */}
-      <aside className="hidden shrink-0 border-r border-line lg:sticky lg:top-0 lg:block lg:h-screen">
+      {/* Desktop sidebar (solo >= 1280px para mantener holgura en 1024px) */}
+      <aside className="hidden shrink-0 border-r border-line xl:sticky xl:top-0 xl:block xl:h-screen">
         {content}
       </aside>
 
-      {/* Mobile drawer */}
+      {/* Mobile & tablet drawer */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={onCloseMobile} />
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menú de navegación"
+          className="fixed inset-0 z-50 flex xl:hidden"
+        >
+          <button
+            type="button"
+            aria-label="Cerrar menú"
+            onClick={onCloseMobile}
+            className="fixed inset-0 cursor-default bg-black/60 backdrop-blur-sm"
+          />
           <div className="relative z-10 h-full border-r border-line">{content}</div>
         </div>
       )}

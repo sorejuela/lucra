@@ -371,12 +371,12 @@ def analyze_orders(
     apparent_r = round(net_sales_r - prod_cost_r, 2)
 
     waterfall = [
-        {"step": "Ventas Netas", "amount": net_sales_r, "type": "start"},
-        {"step": "Costo Producto y Empaque", "amount": -prod_cost_r, "type": "cost"},
-        {"step": "Comisiones Pasarela", "amount": -pay_fee_r, "type": "cost"},
-        {"step": "Subsidio de Flete", "amount": -ship_sub_r, "type": "cost"},
-        {"step": "Devoluciones y Logística Inversa", "amount": -ret_cost_r, "type": "cost"},
-        {"step": "Margen Neto Real", "amount": real_net_r, "type": "end"},
+        {"step": "Ventas netas", "amount": net_sales_r, "type": "start"},
+        {"step": "Costo de producto y empaque", "amount": -prod_cost_r, "type": "cost"},
+        {"step": "Comisiones de pasarela", "amount": -pay_fee_r, "type": "cost"},
+        {"step": "Subsidio de flete", "amount": -ship_sub_r, "type": "cost"},
+        {"step": "Devoluciones y logística inversa", "amount": -ret_cost_r, "type": "cost"},
+        {"step": "Margen neto real", "amount": real_net_r, "type": "end"},
     ]
 
     # Preparar palancas y buckets serializados para el simulador
@@ -494,16 +494,17 @@ def analyze_orders(
         "return_direct_cost_usd": ret_cost_r,
     }
 
-    finops = {
-        "s3_usd": 0.0004,
-        "step_functions_usd": 0.0001,
-        "lambda_usd": 0.0008,
-        "dynamodb_usd": 0.0003,
-        "bedrock_usd": 0.0012 if use_bedrock else 0.0,
-        "total_run_usd": 0.0028 if use_bedrock else 0.0016,
-        "traditional_bi_monthly_usd": 185.0,
-        "records_processed": quality_summary["total_raw_records"],
-    }
+    finops = compute_finops_estimate(
+        records_processed=quality_summary["total_raw_records"],
+        raw_bytes=0,
+        curated_bytes=0,
+        lambda_ms_total=0,
+        ddb_kb=80.0,
+        bedrock_input_tokens=0,
+        bedrock_output_tokens=0,
+        bedrock_model_id="",
+        use_bedrock=use_bedrock,
+    )
 
     return {
         "kpis": kpis,
@@ -515,6 +516,68 @@ def analyze_orders(
         "quarantine_sample": quarantine_issues[:30],
         "finops": finops,
         "unified_orders": unified_orders,
+    }
+
+
+def compute_finops_estimate(
+    records_processed: int,
+    raw_bytes: int,
+    curated_bytes: int,
+    lambda_ms_total: int,
+    ddb_kb: float,
+    bedrock_input_tokens: int,
+    bedrock_output_tokens: int,
+    bedrock_model_id: str,
+    use_bedrock: bool = True,
+) -> dict[str, Any]:
+    """Calcula el costo estimado en USD con tarifas públicas AWS us-east-1 y métricas reales medidas."""
+    # S3 Standard us-east-1: PUT $0.005/1k ($0.000005), GET $0.0004/1k ($0.0000004), Storage $0.023/GB-mes
+    total_gb = (raw_bytes + curated_bytes) / (1024**3)
+    s3_requests = 8 * 0.000005 + 6 * 0.0000004
+    s3_usd = round(s3_requests + (total_gb * 0.023), 6)
+
+    # Step Functions Standard: $0.025 por 1,000 transiciones (5 transiciones por corrida)
+    sfn_usd = round(5 * 0.000025, 6)
+
+    # AWS Lambda arm64 (Graviton): $0.0000133334 por GB-segundo + $0.20/1M requests (512 MB = 0.5 GB)
+    gb_seconds = (max(100, lambda_ms_total) / 1000.0) * 0.5
+    lambda_usd = round((gb_seconds * 0.0000133334) + (4 * 0.0000002), 6)
+
+    # DynamoDB On-Demand: ~$1.25/1M WRU (1 KB), ~$0.25/1M RRU (4 KB)
+    wru_units = max(4, round(ddb_kb))
+    rru_units = 6
+    dynamodb_usd = round((wru_units * 0.00000125) + (rru_units * 0.00000025), 6)
+
+    # Amazon Bedrock Nova (us-east-1): Nova Lite $0.06/1M in, $0.24/1M out; Nova Micro $0.035/1M in, $0.14/1M out
+    if use_bedrock and (bedrock_input_tokens > 0 or bedrock_output_tokens > 0):
+        is_lite = "lite" in (bedrock_model_id or "").lower()
+        in_rate = 0.06 / 1_000_000 if is_lite else 0.035 / 1_000_000
+        out_rate = 0.24 / 1_000_000 if is_lite else 0.14 / 1_000_000
+        bedrock_usd = round(
+            (bedrock_input_tokens * in_rate) + (bedrock_output_tokens * out_rate), 6
+        )
+    else:
+        bedrock_usd = 0.0
+
+    total_run_usd = round(s3_usd + sfn_usd + lambda_usd + dynamodb_usd + bedrock_usd, 6)
+
+    return {
+        "s3_usd": s3_usd,
+        "step_functions_usd": sfn_usd,
+        "lambda_usd": lambda_usd,
+        "dynamodb_usd": dynamodb_usd,
+        "bedrock_usd": bedrock_usd,
+        "total_run_usd": total_run_usd,
+        "traditional_bi_monthly_usd": 185.0,
+        "records_processed": records_processed,
+        "usage_metrics": {
+            "raw_kb": round(raw_bytes / 1024.0, 1),
+            "curated_kb": round(curated_bytes / 1024.0, 1),
+            "lambda_ms_total": lambda_ms_total,
+            "bedrock_input_tokens": bedrock_input_tokens,
+            "bedrock_output_tokens": bedrock_output_tokens,
+            "pricing_basis": "Tarifas públicas AWS us-east-1 (pay-per-use sin Free Tier)",
+        },
     }
 
 

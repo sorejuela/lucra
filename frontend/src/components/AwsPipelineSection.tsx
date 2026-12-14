@@ -66,14 +66,20 @@ export function AwsPipelineSection({ meta, quarantineSample }: AwsPipelineSectio
         </div>
       </div>
 
-      {/* Desglose FinOps + Auditoría de Cuarentena en ancho completo para evitar recorte */}
       <div className="space-y-4">
         <div className="rounded-xl border border-line bg-surface p-5 shadow-card">
-          <h2 className="text-sm font-medium text-ink">Costo real por servicio AWS</h2>
-          <p className="mt-1 text-xs leading-relaxed text-muted">
-            Arquitectura serverless pay-per-use desplegada vía Terraform en{" "}
-            <span className="whitespace-nowrap font-mono text-secondary">us-east-1</span>
-          </p>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h2 className="text-sm font-medium text-ink">
+                Costo estimado con tarifas públicas AWS (<span className="font-mono">us-east-1</span>)
+              </h2>
+              <p className="mt-1 text-xs leading-relaxed text-muted">
+                {finops?.usage_metrics
+                  ? `Calculado sobre ${finops.usage_metrics.raw_kb} KB entrada · ${finops.usage_metrics.curated_kb} KB salida · ${finops.usage_metrics.lambda_ms_total} ms Lambda · ${finops.usage_metrics.bedrock_input_tokens}/${finops.usage_metrics.bedrock_output_tokens} tokens Bedrock`
+                  : "Arquitectura serverless pay-per-use desplegada vía Terraform"}
+              </p>
+            </div>
+          </div>
           {finops && (
             <dl className="mt-4 grid grid-cols-1 gap-3 text-xs font-mono tabular-nums sm:grid-cols-2 lg:grid-cols-3">
               <div className="flex justify-between rounded-lg border border-line bg-canvas p-3">
@@ -93,11 +99,11 @@ export function AwsPipelineSection({ meta, quarantineSample }: AwsPipelineSectio
                 <dd className="text-ink">{fmtUsdExact(finops.dynamodb_usd)}</dd>
               </div>
               <div className="flex justify-between rounded-lg border border-line bg-canvas p-3">
-                <dt className="text-muted">Amazon Bedrock (Nova Micro)</dt>
+                <dt className="text-muted">Amazon Bedrock (Nova)</dt>
                 <dd className="text-ink">{fmtUsdExact(finops.bedrock_usd)}</dd>
               </div>
               <div className="flex justify-between rounded-lg border border-gain/30 bg-gain/10 p-3 font-medium text-gain">
-                <dt>Total de esta auditoría</dt>
+                <dt>Total estimado de corrida</dt>
                 <dd>{fmtUsdExact(finops.total_run_usd)}</dd>
               </div>
             </dl>

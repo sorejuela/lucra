@@ -7,7 +7,7 @@ import os
 import re
 import sys
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
@@ -16,9 +16,16 @@ if BACKEND_DIR not in sys.path:
     sys.path.insert(0, BACKEND_DIR)
 
 from shared.analytics import export_action_plan_csv, simulate_recovery
-from shared.storage import REQUIRED_FILES, SAMPLE_DATA_DIR, Repository, is_local_mode
+from shared.storage import (
+    REQUIRED_FILES,
+    SAMPLE_DATA_DIR,
+    Repository,
+    is_local_mode,
+    sanitize_execution_id,
+)
 
 MAX_UPLOAD_BYTES = 2 * 1024 * 1024
+MAX_RUNS_PER_HOUR = 25
 ALLOWED_SCENARIOS = {
     "mes_actual_fuga": "Mes actual · Fuga oculta",
     "mes_optimizado": "Mes optimizado · Post-corrección",
@@ -36,30 +43,75 @@ def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-def _cors_headers(extra: dict[str, str] | None = None) -> dict[str, str]:
+def _cors_headers(
+    event: dict[str, Any] | None = None, extra: dict[str, str] | None = None
+) -> dict[str, str]:
+    allowed_raw = os.environ.get("ALLOWED_ORIGINS", "").strip()
+    origin_resp = "*"
+    if allowed_raw and not is_local_mode():
+        allowed = [o.strip().rstrip("/") for o in allowed_raw.split(",") if o.strip()]
+        req_headers = (event or {}).get("headers") or {}
+        req_origin = ""
+        for k, v in req_headers.items():
+            if k.lower() == "origin":
+                req_origin = str(v).strip().rstrip("/")
+                break
+        if req_origin in allowed:
+            origin_resp = req_origin
+        elif allowed:
+            origin_resp = allowed[0]
+
     headers = {
-        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Origin": origin_resp,
         "Access-Control-Allow-Headers": "Content-Type,Authorization",
         "Access-Control-Allow-Methods": "GET,POST,PUT,OPTIONS",
+        "Vary": "Origin",
     }
     if extra:
         headers.update(extra)
     return headers
 
 
-def _json_resp(status: int, payload: Any) -> dict[str, Any]:
+def _json_resp(
+    status: int, payload: Any, event: dict[str, Any] | None = None
+) -> dict[str, Any]:
     return {
         "statusCode": status,
-        "headers": _cors_headers({"Content-Type": "application/json; charset=utf-8"}),
+        "headers": _cors_headers(event, {"Content-Type": "application/json; charset=utf-8"}),
         "body": json.dumps(payload, ensure_ascii=False),
     }
+
+
+def _sanitize_meta_for_client(meta: dict[str, Any]) -> dict[str, Any]:
+    cleaned = dict(meta)
+    arn = cleaned.pop("execution_arn", None)
+    if arn and not cleaned.get("execution_id"):
+        cleaned["execution_id"] = sanitize_execution_id(arn)
+    return cleaned
+
+
+def _check_hourly_run_limit(repo: Repository) -> bool:
+    """Devuelve True si aún hay cupo; False si se alcanzó el tope anti-abuso."""
+    recent = repo.list_runs(limit=MAX_RUNS_PER_HOUR + 5)
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=1)
+    count = 0
+    for r in recent:
+        created = r.get("created_at")
+        if not created:
+            continue
+        try:
+            dt = datetime.fromisoformat(str(created).replace("Z", "+00:00"))
+            if dt >= cutoff:
+                count += 1
+        except ValueError:
+            continue
+    return count < MAX_RUNS_PER_HOUR
 
 
 def _start_pipeline(run_id: str, scenario: str, label: str) -> str:
     if is_local_mode():
         if _LOCAL_STARTER is not None:
             return _LOCAL_STARTER(run_id)
-        # Ejecución síncrona si no se registró hilo de fondo (ej. tests)
         from handlers.analytics_engine import handler as analytics_handler
         from handlers.brief_bedrock import handler as brief_handler
         from handlers.etl_quality import handler as etl_handler
@@ -67,7 +119,7 @@ def _start_pipeline(run_id: str, scenario: str, label: str) -> str:
         s1 = etl_handler({"run_id": run_id})
         s2 = analytics_handler(s1)
         brief_handler(s2)
-        return f"local:execution:{run_id}"
+        return f"local-execution-{run_id}"
 
     import boto3
 
@@ -78,7 +130,7 @@ def _start_pipeline(run_id: str, scenario: str, label: str) -> str:
         name=f"lucra-{run_id}-{uuid.uuid4().hex[:6]}",
         input=json.dumps({"run_id": run_id, "scenario": scenario, "label": label}),
     )
-    return str(resp["executionArn"])
+    return sanitize_execution_id(str(resp["executionArn"]))
 
 
 def _parse_body(event: dict[str, Any]) -> dict[str, Any]:
@@ -102,7 +154,7 @@ def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
         path = path[:-1]
 
     if method == "OPTIONS":
-        return {"statusCode": 204, "headers": _cors_headers(), "body": ""}
+        return {"statusCode": 204, "headers": _cors_headers(event), "body": ""}
 
     repo = Repository()
 
@@ -117,12 +169,13 @@ def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
                     "mode": "local" if is_local_mode() else "aws",
                     "region": os.environ.get("AWS_REGION", "us-east-1"),
                 },
+                event,
             )
 
         # GET /runs
         if method == "GET" and path == "/runs":
             runs = repo.list_runs(limit=20)
-            return _json_resp(200, {"runs": runs})
+            return _json_resp(200, {"runs": runs}, event)
 
         # POST /runs/upload-urls
         if method == "POST" and path == "/runs/upload-urls":
@@ -146,16 +199,26 @@ def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
                 )
                 for fn in REQUIRED_FILES
             }
-            return _json_resp(201, {"run_id": run_id, "label": label, "upload_urls": upload_urls})
+            return _json_resp(
+                201, {"run_id": run_id, "label": label, "upload_urls": upload_urls}, event
+            )
 
         # POST /runs/demo-scenario
         if method == "POST" and path == "/runs/demo-scenario":
+            if not _check_hourly_run_limit(repo):
+                return _json_resp(
+                    429,
+                    {"error": "Límite horario de ejecuciones alcanzado. Intenta más tarde."},
+                    event,
+                )
+
             body = _parse_body(event)
             scenario = str(body.get("scenario") or "mes_actual_fuga").strip()
             if scenario not in ALLOWED_SCENARIOS:
                 return _json_resp(
                     400,
                     {"error": f"Escenario no válido. Opciones: {sorted(ALLOWED_SCENARIOS)}"},
+                    event,
                 )
 
             run_id = f"run-{datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:6]}"
@@ -173,7 +236,7 @@ def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
                 }
             )
             repo.stage_sample_scenario(run_id, scenario)
-            exec_arn = _start_pipeline(run_id, scenario, label)
+            exec_id = _start_pipeline(run_id, scenario, label)
             return _json_resp(
                 202,
                 {
@@ -182,17 +245,25 @@ def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
                     "scenario": scenario,
                     "status": "RUNNING",
                     "stage": "CLEANING",
-                    "execution_arn": exec_arn,
+                    "execution_id": exec_id,
                 },
+                event,
             )
 
         # POST /runs/{run_id}/start
         m_start = re.fullmatch(r"/runs/([A-Za-z0-9_-]+)/start", path)
         if method == "POST" and m_start:
+            if not _check_hourly_run_limit(repo):
+                return _json_resp(
+                    429,
+                    {"error": "Límite horario de ejecuciones alcanzado. Intenta más tarde."},
+                    event,
+                )
+
             run_id = m_start.group(1)
             meta = repo.get_run_meta(run_id)
             if meta is None:
-                return _json_resp(404, {"error": f"Corrida no encontrada: {run_id}"})
+                return _json_resp(404, {"error": f"Corrida no encontrada: {run_id}"}, event)
 
             missing: list[str] = []
             oversized: list[str] = []
@@ -211,18 +282,22 @@ def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
                         "missing_files": missing,
                         "oversized_files": oversized,
                     },
+                    event,
                 )
 
             repo.update_run_meta(run_id, {"status": "RUNNING", "stage": "CLEANING"})
-            exec_arn = _start_pipeline(run_id, meta.get("scenario", "custom_upload"), meta.get("label", run_id))
+            exec_id = _start_pipeline(
+                run_id, meta.get("scenario", "custom_upload"), meta.get("label", run_id)
+            )
             return _json_resp(
                 202,
                 {
                     "run_id": run_id,
                     "status": "RUNNING",
                     "stage": "CLEANING",
-                    "execution_arn": exec_arn,
+                    "execution_id": exec_id,
                 },
+                event,
             )
 
         # POST /runs/{run_id}/simulate
@@ -231,10 +306,10 @@ def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
             run_id = m_sim.group(1)
             detail = repo.get_run_detail(run_id)
             if detail is None:
-                return _json_resp(404, {"error": f"Detalle no disponible para {run_id}"})
+                return _json_resp(404, {"error": f"Detalle no disponible para {run_id}"}, event)
             params = _parse_body(event)
             sim = simulate_recovery(detail, params)
-            return _json_resp(200, sim)
+            return _json_resp(200, sim, event)
 
         # GET /runs/{run_id}/export
         m_exp = re.fullmatch(r"/runs/([A-Za-z0-9_-]+)/export", path)
@@ -243,15 +318,16 @@ def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
             meta = repo.get_run_meta(run_id)
             detail = repo.get_run_detail(run_id)
             if meta is None or detail is None:
-                return _json_resp(404, {"error": f"No hay datos exportables para {run_id}"})
+                return _json_resp(404, {"error": f"No hay datos exportables para {run_id}"}, event)
             csv_text = export_action_plan_csv(meta, detail)
             return {
                 "statusCode": 200,
                 "headers": _cors_headers(
+                    event,
                     {
                         "Content-Type": "text/csv; charset=utf-8",
                         "Content-Disposition": f'attachment; filename="lucra-plan-{run_id}.csv"',
-                    }
+                    },
                 ),
                 "body": csv_text,
             }
@@ -262,32 +338,37 @@ def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
             run_id = m_get.group(1)
             meta = repo.get_run_meta(run_id)
             if meta is None:
-                return _json_resp(404, {"error": f"Corrida no encontrada: {run_id}"})
+                return _json_resp(404, {"error": f"Corrida no encontrada: {run_id}"}, event)
             detail = repo.get_run_detail(run_id)
-            return _json_resp(200, {"meta": meta, "detail": detail})
+            return _json_resp(200, {"meta": _sanitize_meta_for_client(meta), "detail": detail}, event)
 
         # GET /samples/{scenario}/{filename}
         m_samp = re.fullmatch(r"/samples/([A-Za-z0-9_-]+)/([A-Za-z0-9_.-]+)", path)
         if method == "GET" and m_samp:
             scenario, filename = m_samp.group(1), m_samp.group(2)
             if scenario not in ALLOWED_SCENARIOS or filename not in REQUIRED_FILES:
-                return _json_resp(404, {"error": "Archivo de muestra no encontrado"})
+                return _json_resp(404, {"error": "Archivo de muestra no encontrado"}, event)
             file_path = SAMPLE_DATA_DIR / scenario / filename
             if not file_path.exists():
-                return _json_resp(404, {"error": "Archivo de muestra no generado"})
-            ctype = "application/json; charset=utf-8" if filename.endswith(".json") else "text/csv; charset=utf-8"
+                return _json_resp(404, {"error": "Archivo de muestra no generado"}, event)
+            ctype = (
+                "application/json; charset=utf-8"
+                if filename.endswith(".json")
+                else "text/csv; charset=utf-8"
+            )
             return {
                 "statusCode": 200,
                 "headers": _cors_headers(
+                    event,
                     {
                         "Content-Type": ctype,
                         "Content-Disposition": f'attachment; filename="{filename}"',
-                    }
+                    },
                 ),
                 "body": file_path.read_text(encoding="utf-8"),
             }
 
-        return _json_resp(404, {"error": f"Ruta no encontrada: {method} {path}"})
+        return _json_resp(404, {"error": f"Ruta no encontrada: {method} {path}"}, event)
 
     except Exception as exc:
-        return _json_resp(500, {"error": str(exc)})
+        return _json_resp(500, {"error": str(exc)}, event)

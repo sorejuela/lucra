@@ -28,13 +28,13 @@ def _build_deterministic_brief(meta: dict[str, Any], detail: dict[str, Any]) -> 
     if leaking:
         verdict = (
             f"De ${gross_rev:,.0f} en ventas brutas y ${apparent:,.0f} de margen aparente, "
-            f"solo quedan ${real_net:,.0f} reales: {len(leaking)} SKUs destruyen margen por "
-            f"${abs(sum(s['real_net_margin'] for s in leaking)):,.0f} mensuales."
+            f"solo quedan ${real_net:,.0f} reales: {len(leaking)} SKUs pierden "
+            f"${abs(sum(s['real_net_margin'] for s in leaking)):,.0f} netos al mes."
         )
     else:
         verdict = (
-            f"Operación saludable: las ventas de ${gross_rev:,.0f} generan ${real_net:,.0f} "
-            f"de margen neto real ({kpis.get('real_margin_pct', 0)} %), tras corregir rutas y subsidios."
+            f"La tienda auditada mantiene operación rentable: ${gross_rev:,.0f} en ventas generan "
+            f"${real_net:,.0f} de margen neto real ({kpis.get('real_margin_pct', 0)}%)."
         )
 
     findings: list[str] = []
@@ -51,14 +51,18 @@ def _build_deterministic_brief(meta: dict[str, Any], detail: dict[str, Any]) -> 
             f"(margen {worst_cr['real_margin_pct']}%), frente a {worst_cr['benchmark_carrier']} como alternativa."
         )
     findings.append(
-        f"Erosión total entre margen aparente y neto real: ${gap:,.0f} "
+        f"Brecha entre margen aparente y neto real: ${gap:,.0f} "
         f"(${kpis.get('shipping_subsidy_usd', 0):,.0f} en subsidio de fletes y "
-        f"${kpis.get('return_direct_cost_usd', 0):,.0f} en devoluciones). "
-        f"Calidad de datos: {quality.get('quarantined_count', 0)} anomalías aisladas en S3 Quarantine."
+        f"${kpis.get('return_direct_cost_usd', 0):,.0f} en devoluciones), con "
+        f"{quality.get('quarantined_count', 0)} anomalías aisladas en S3 Quarantine."
     )
 
     action_plan: list[str] = []
-    if worst_cr and worst_cr.get("carrier") != worst_cr.get("benchmark_carrier") and worst_cr.get("real_net_margin", 0) < 0:
+    if (
+        worst_cr
+        and worst_cr.get("carrier") != worst_cr.get("benchmark_carrier")
+        and worst_cr.get("real_net_margin", 0) < 0
+    ):
         action_plan.append(
             f"1. Migrar envíos de {worst_cr['region']} desde {worst_cr['carrier']} hacia "
             f"{worst_cr['benchmark_carrier']} para cortar retrasos y devoluciones."
@@ -74,11 +78,11 @@ def _build_deterministic_brief(meta: dict[str, Any], detail: dict[str, Any]) -> 
         )
     else:
         action_plan.append(
-            "3. Mantener monitoreo semanal en Step Functions para detectar desvíos de transportadoras."
+            "3. Mantener monitoreo periódico en Step Functions para detectar desvíos de transportadoras."
         )
 
     inaction_risk = (
-        f"No ejecutar estas correcciones deja escapar hasta ${recoverable:,.0f}/mes en margen "
+        f"No ejecutar estas correcciones deja escapar ${recoverable:,.0f}/mes en margen "
         f"recuperable inmediato (${recoverable * 12:,.0f} anualizados)."
         if recoverable > 0
         else "Sin fugas críticas activas; mantener control automático de calidad y fletes."
@@ -92,15 +96,21 @@ def _build_deterministic_brief(meta: dict[str, Any], detail: dict[str, Any]) -> 
     }
 
 
-def _try_bedrock(meta: dict[str, Any], detail: dict[str, Any]) -> tuple[dict[str, Any] | None, str]:
+def _try_bedrock(
+    meta: dict[str, Any], detail: dict[str, Any]
+) -> tuple[dict[str, Any] | None, str, dict[str, int]]:
+    empty_usage = {"inputTokens": 0, "outputTokens": 0}
     if is_local_mode() or os.environ.get("ENABLE_BEDROCK", "1") != "1":
-        return None, "deterministic_fallback"
+        return None, "deterministic_fallback", empty_usage
 
     import boto3
     from botocore.config import Config
 
     kpis = meta.get("kpis", {})
     quality = meta.get("quality_summary", {})
+    rec_sim = detail.get("recommended_simulation", {})
+    carrier_switches = detail.get("levers", {}).get("carrier_switches", [])
+
     top_skus = [
         {
             "sku_id": s["sku_id"],
@@ -126,18 +136,50 @@ def _try_bedrock(meta: dict[str, Any], detail: dict[str, Any]) -> tuple[dict[str
     ]
 
     verified_facts = {
-        "kpis": kpis,
+        "resumen_tienda": {
+            "orders_count": kpis.get("orders_count"),
+            "gross_revenue_usd": kpis.get("gross_revenue"),
+            "apparent_gross_margin_usd": kpis.get("apparent_gross_margin"),
+            "apparent_margin_pct": kpis.get("apparent_margin_pct"),
+            "total_real_net_margin_usd": kpis.get("real_net_margin"),
+            "real_margin_pct": kpis.get("real_margin_pct"),
+            "erosion_apparent_vs_real_usd": kpis.get("margin_gap_usd"),
+            "leaking_skus_count": kpis.get("leaking_skus_count"),
+            "leaking_skus_combined_loss_usd": kpis.get("total_margin_leakage"),
+            "shipping_subsidy_usd": kpis.get("shipping_subsidy_usd"),
+            "return_direct_cost_usd": kpis.get("return_direct_cost_usd"),
+            "late_delivery_rate_pct": kpis.get("late_delivery_rate_pct"),
+            "return_rate_pct": kpis.get("return_rate_pct"),
+        },
+        "recommended_simulation": {
+            "recoverable_monthly_usd": rec_sim.get("recovered_usd", 0),
+            "projected_net_margin_usd": rec_sim.get("projected_net_margin", 0),
+            "projected_margin_pct": rec_sim.get("projected_margin_pct", 0),
+            "breakdown_by_lever": rec_sim.get("breakdown_by_lever", {}),
+        },
+        "carrier_switches": carrier_switches,
         "quality_summary": quality,
         "top_skus": top_skus,
         "worst_routes": top_routes,
     }
 
     prompt = (
-        "Eres el CFO analítico de Lucra. Redacta un memo ejecutivo breve en español basado "
-        "EXCLUSIVAMENTE en las cifras verificadas del JSON adjunto. NO inventes ni modifiques números. "
-        "Responde SOLO con JSON válido con estas claves exactas: "
-        '{"verdict": string (max 220 chars), "findings": [3 strings concisos], '
-        '"action_plan": [3 strings numerados], "inaction_risk": string (max 180 chars)}.\n\n'
+        "Eres el director financiero (CFO) que audita los datos de una tienda e-commerce usando "
+        "la plataforma Lucra. IMPORTANTE: Lucra es la herramienta auditora, NO el nombre de la tienda; "
+        "refiérete a 'la tienda auditada' o 'la operación', nunca digas que Lucra vende productos.\n"
+        "Redacta un memo ejecutivo en español con ortografía impecable ('margen' NO lleva tilde, "
+        "'márgenes' SÍ lleva tilde) basado EXCLUSIVAMENTE en las cifras exactas del JSON adjunto. "
+        "Prohibido modificar, dividir o inventar números. No confundas 'erosion_apparent_vs_real_usd' "
+        "con una pérdida neta: el margen neto real total de la tienda es 'total_real_net_margin_usd', "
+        "y la pérdida de los SKUs en rojo es 'leaking_skus_combined_loss_usd'.\n"
+        "Prohibido usar frases vacías como 'análisis exhaustivo' o 'revisión de estrategia'. "
+        "Cita cifras exactas en USD (por ejemplo SKU-101, su pérdida real, la ruta exacta, el ahorro "
+        "mensual de 'recoverable_monthly_usd' o el umbral de $55 USD).\n"
+        "Responde SOLO con JSON válido con estas claves exactas:\n"
+        '{"verdict": string (1 oración concreta con total_real_net_margin_usd y el hallazgo principal, máx 210 chars), '
+        '"findings": [3 strings precisos con cifras reales], '
+        '"action_plan": [3 acciones concretas numeradas con ruta/SKU/monto], '
+        '"inaction_risk": string (si recoverable_monthly_usd > 0 cuantifica ese monto mensual, si es 0 indica monitoreo preventivo, máx 180 chars)}.\n\n'
         f"DATOS VERIFICADOS:\n{json.dumps(verified_facts, ensure_ascii=False)}"
     )
 
@@ -145,20 +187,33 @@ def _try_bedrock(meta: dict[str, Any], detail: dict[str, Any]) -> tuple[dict[str
     client = boto3.client(
         "bedrock-runtime",
         region_name=region,
-        config=Config(connect_timeout=4, read_timeout=12, retries={"max_attempts": 1}),
+        config=Config(connect_timeout=4, read_timeout=15, retries={"max_attempts": 1}),
     )
 
-    candidate_models = [
-        os.environ.get("BEDROCK_MODEL_ID", "us.amazon.nova-micro-v1:0"),
-        "amazon.nova-micro-v1:0",
-    ]
+    preferred = os.environ.get("BEDROCK_MODEL_ID", "us.amazon.nova-lite-v1:0")
+    candidate_models = list(
+        dict.fromkeys(
+            [
+                preferred,
+                "us.amazon.nova-lite-v1:0",
+                "us.amazon.nova-micro-v1:0",
+                "amazon.nova-micro-v1:0",
+            ]
+        )
+    )
+
     for model_id in candidate_models:
         try:
             resp = client.converse(
                 modelId=model_id,
                 messages=[{"role": "user", "content": [{"text": prompt}]}],
-                inferenceConfig={"maxTokens": 550, "temperature": 0.1, "topP": 0.9},
+                inferenceConfig={"maxTokens": 600, "temperature": 0.1, "topP": 0.9},
             )
+            usage_raw = resp.get("usage", {})
+            usage = {
+                "inputTokens": int(usage_raw.get("inputTokens", 0)),
+                "outputTokens": int(usage_raw.get("outputTokens", 0)),
+            }
             text = resp["output"]["message"]["content"][0]["text"].strip()
             if text.startswith("```"):
                 lines = [ln for ln in text.splitlines() if not ln.strip().startswith("```")]
@@ -171,16 +226,22 @@ def _try_bedrock(meta: dict[str, Any], detail: dict[str, Any]) -> tuple[dict[str
                 and isinstance(parsed.get("action_plan"), list)
                 and isinstance(parsed.get("inaction_risk"), str)
             ):
-                return parsed, f"bedrock:{model_id}"
+                return parsed, f"bedrock:{model_id}", usage
         except Exception:
             continue
 
-    return None, "deterministic_fallback"
+    return None, "deterministic_fallback", empty_usage
 
 
-def generate_executive_brief(meta: dict[str, Any], detail: dict[str, Any]) -> tuple[dict[str, Any], str]:
+def generate_executive_brief(
+    meta: dict[str, Any], detail: dict[str, Any]
+) -> tuple[dict[str, Any], str, dict[str, int]]:
     """Genera memo ejecutivo intentando Bedrock primero y cayendo a fallback determinístico."""
-    brief, source = _try_bedrock(meta, detail)
+    brief, source, usage = _try_bedrock(meta, detail)
     if brief is not None:
-        return brief, source
-    return _build_deterministic_brief(meta, detail), "deterministic_fallback"
+        return brief, source, usage
+    return (
+        _build_deterministic_brief(meta, detail),
+        "deterministic_fallback",
+        {"inputTokens": 0, "outputTokens": 0},
+    )

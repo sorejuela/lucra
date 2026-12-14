@@ -392,7 +392,11 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
                 <h2 className="text-sm font-medium text-ink">Memo ejecutivo</h2>
                 <span className="rounded-md border border-line bg-canvas px-2 py-1 text-xs font-mono text-muted">
-                  {isBedrock ? "Amazon Bedrock · Nova Micro" : "Motor determinístico verificado"}
+                  {isBedrock
+                    ? meta.brief_source?.includes("lite")
+                      ? "Amazon Bedrock · Nova Lite"
+                      : "Amazon Bedrock · Nova Micro"
+                    : "Motor determinístico verificado"}
                 </span>
               </div>
 

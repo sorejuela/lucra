@@ -13,10 +13,10 @@ export function ShippingSlipObject({ sku }: ShippingSlipObjectProps) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none select-none rounded-xl border border-white/15 p-4 shadow-[0_18px_36px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.14)]"
+      className="pointer-events-none select-none rounded-xl border border-white/15 p-3 shadow-[0_18px_36px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.14)]"
       style={{
-        width: "212px",
-        transform: "rotate(-6deg)",
+        width: "188px",
+        transform: "rotate(-5deg)",
         background: "linear-gradient(145deg, #2B2B2F 0%, #1B1B1E 58%, #141416 100%)",
       }}
     >

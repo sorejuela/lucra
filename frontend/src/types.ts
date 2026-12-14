@@ -50,6 +50,15 @@ export interface ExecutiveBrief {
   inaction_risk: string;
 }
 
+export interface FinOpsUsageMetrics {
+  raw_kb: number;
+  curated_kb: number;
+  lambda_ms_total: number;
+  bedrock_input_tokens: number;
+  bedrock_output_tokens: number;
+  pricing_basis: string;
+}
+
 export interface FinOpsInfo {
   s3_usd: number;
   step_functions_usd: number;
@@ -59,6 +68,7 @@ export interface FinOpsInfo {
   total_run_usd: number;
   traditional_bi_monthly_usd: number;
   records_processed: number;
+  usage_metrics?: FinOpsUsageMetrics;
 }
 
 export interface RunSummary {

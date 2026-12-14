@@ -33,10 +33,10 @@ export function VerdictSection({
       : `Operación saludable: ${fmtUsd(kpis.real_net_margin)} de margen neto real`;
 
   return (
-    <section className="space-y-6">
+    <section className="space-y-5">
       {/* Encabezado limpio estilo consola */}
       <div>
-        <h1 className="text-3xl font-medium tracking-[-0.02em] text-ink">
+        <h1 className="text-2xl font-medium tracking-[-0.02em] text-ink sm:text-3xl">
           {titleLine}
         </h1>
         <p className="mt-2 text-sm text-secondary">
@@ -46,11 +46,11 @@ export function VerdictSection({
         </p>
       </div>
 
-      {/* Fila de KPIs asimétrica: tarjeta protagonista con guía táctil + 2 tarjetas de dinero */}
+      {/* Fila de KPIs asimétrica: holgura para guía táctil y tarjetas equilibradas */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         {topSku && (
-          <div className="relative flex min-h-[168px] items-center justify-between overflow-hidden rounded-xl border border-line bg-surface p-5 shadow-card lg:col-span-5">
-            <div className="z-10 max-w-[230px]">
+          <div className="relative flex min-h-[156px] items-center justify-between gap-4 overflow-hidden rounded-xl border border-line bg-surface p-5 shadow-card lg:col-span-6">
+            <div className="z-10 min-w-0 flex-1 pr-2">
               <p className="text-xs text-muted">
                 {topSku.real_net_margin < 0 ? "Fuga en producto #1" : "Producto líder"}
               </p>
@@ -70,13 +70,13 @@ export function VerdictSection({
               </p>
             </div>
 
-            <div className="-mr-4 hidden shrink-0 sm:block">
+            <div className="-mr-2 hidden shrink-0 sm:block">
               <ShippingSlipObject sku={topSku} />
             </div>
           </div>
         )}
 
-        <div className="flex flex-col justify-between rounded-xl border border-line bg-surface p-5 shadow-card lg:col-span-3">
+        <div className="flex flex-col justify-center gap-3 rounded-xl border border-line bg-surface p-5 shadow-card lg:col-span-3">
           <div>
             <p className="text-xs text-muted">Margen neto real</p>
             <p
@@ -87,9 +87,9 @@ export function VerdictSection({
               {fmtUsd(kpis.real_net_margin)}
             </p>
           </div>
-          <div className="mt-4 space-y-1 text-xs">
+          <div className="space-y-1 border-t border-line pt-3 text-xs">
             <p className="font-mono text-leak">
-              -{fmtUsd(kpis.margin_gap_usd)} vs. margen aparente
+              -{fmtUsd(kpis.margin_gap_usd)} vs. aparente
             </p>
             <p className="text-secondary">
               {fmtPct(kpis.real_margin_pct)} tras fletes y devoluciones
@@ -97,21 +97,21 @@ export function VerdictSection({
           </div>
         </div>
 
-        <div className="flex flex-col justify-between rounded-xl border border-line bg-surface p-5 shadow-card lg:col-span-4">
+        <div className="flex flex-col justify-center gap-3 rounded-xl border border-line bg-surface p-5 shadow-card lg:col-span-3">
           <div>
             <p className="text-xs text-muted">Recuperable hoy</p>
             <p className="mt-2 font-mono text-[32px] font-medium leading-none tabular-nums text-gain">
               {fmtUsd(kpis.recoverable_monthly_usd, true)}
             </p>
             <p className="mt-2 text-xs text-secondary">
-              Al mes activando palancas frente al periodo actual
+              Al mes frente al periodo actual
             </p>
           </div>
 
           <button
             type="button"
             onClick={() => onNavigateTab("simulator")}
-            className="mt-4 inline-flex w-fit items-center gap-2 text-xs font-medium text-ink transition-colors duration-150 hover:text-gain focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
+            className="inline-flex w-fit items-center gap-2 border-t border-line pt-3 text-xs font-medium text-ink transition-colors duration-150 hover:text-gain focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
           >
             <span>Abrir simulador</span>
             <ArrowRight size={16} strokeWidth={1.5} className="text-secondary" />
@@ -132,7 +132,7 @@ export function VerdictSection({
       {/* Accesos directos a Causa raíz y Trazabilidad AWS */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {worstRoute && (
-          <div className="flex items-center justify-between gap-4 rounded-xl border border-line bg-surface p-5 shadow-card">
+          <div className="flex items-center justify-between gap-4 rounded-xl border border-line bg-surface p-4 shadow-card">
             <div>
               <p className="text-xs text-muted">Ruta logística más crítica</p>
               <p className="mt-1 text-sm font-medium text-ink">
@@ -154,7 +154,7 @@ export function VerdictSection({
           </div>
         )}
 
-        <div className="flex items-center justify-between gap-4 rounded-xl border border-line bg-surface p-5 shadow-card">
+        <div className="flex items-center justify-between gap-4 rounded-xl border border-line bg-surface p-4 shadow-card">
           <div>
             <p className="text-xs text-muted">Gobernanza y FinOps en AWS</p>
             <p className="mt-1 text-sm font-medium text-ink">

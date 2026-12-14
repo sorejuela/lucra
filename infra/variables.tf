@@ -19,7 +19,7 @@ variable "lambda_runtime" {
 variable "bedrock_model_id" {
   description = "Inference profile / Model ID de Amazon Bedrock"
   type        = string
-  default     = "us.amazon.nova-micro-v1:0"
+  default     = "us.amazon.nova-lite-v1:0"
 }
 
 variable "enable_bedrock" {

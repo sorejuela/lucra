@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -26,7 +27,6 @@ class TestLucraPipeline(unittest.TestCase):
         os.environ["LUCRA_LOCAL_MODE"] = "1"
         os.environ["ENABLE_BEDROCK"] = "0"
         os.environ["LUCRA_LOCAL_RUNTIME_DIR"] = self.tmp_dir
-        # Actualizar LOCAL_RUNTIME_DIR en storage en tiempo de prueba
         import shared.storage as st
 
         st.LOCAL_RUNTIME_DIR = Path(self.tmp_dir)
@@ -74,18 +74,18 @@ class TestLucraPipeline(unittest.TestCase):
             qres["clean_orders"], qres["quality_summary"], qres["quarantine_issues"], use_bedrock=False
         )
 
-        # Invariante exacto de la cascada
+        # Invariante exacto de la cascada en sentence case
         wf = {step["step"]: step["amount"] for step in analysis["waterfall"]}
         reconstructed = round(
-            wf["Ventas Netas"]
-            + wf["Costo Producto y Empaque"]
-            + wf["Comisiones Pasarela"]
-            + wf["Subsidio de Flete"]
-            + wf["Devoluciones y Logística Inversa"],
+            wf["Ventas netas"]
+            + wf["Costo de producto y empaque"]
+            + wf["Comisiones de pasarela"]
+            + wf["Subsidio de flete"]
+            + wf["Devoluciones y logística inversa"],
             2,
         )
-        self.assertAlmostEqual(reconstructed, wf["Margen Neto Real"], places=2)
-        self.assertAlmostEqual(wf["Margen Neto Real"], analysis["kpis"]["real_net_margin"], places=2)
+        self.assertAlmostEqual(reconstructed, wf["Margen neto real"], places=2)
+        self.assertAlmostEqual(wf["Margen neto real"], analysis["kpis"]["real_net_margin"], places=2)
 
         # SKU-101 estrella en ventas pero margen neto negativo por transportadora/retrasos
         top_sku = analysis["skus"][0]
@@ -145,6 +145,9 @@ class TestLucraPipeline(unittest.TestCase):
         self.assertEqual(data["meta"]["brief_source"], "deterministic_fallback")
         self.assertIn("verdict", data["meta"]["executive_brief"])
         self.assertGreater(len(data["detail"]["skus"]), 10)
+        self.assertIn("usage_metrics", data["meta"]["finops"])
+        self.assertGreater(data["meta"]["finops"]["usage_metrics"]["raw_kb"], 0)
+        self.assertGreater(data["meta"]["finops"]["usage_metrics"]["lambda_ms_total"], 0)
 
         # 4. Simular vía API
         resp_sim = api_handler(
@@ -183,6 +186,62 @@ class TestLucraPipeline(unittest.TestCase):
         # 7. Probar estado de fallo (Catch)
         fail_res = brief_handler({"run_id": run_id, "action": "MARK_FAILED", "error": "Boom"})
         self.assertEqual(fail_res["status"], "FAILED")
+
+    def test_custom_upload_flow_and_no_account_leak(self) -> None:
+        from handlers.api import handler as api_handler, set_local_pipeline_starter
+        from shared.storage import REQUIRED_FILES, Repository
+
+        set_local_pipeline_starter(None)
+        repo = Repository()
+
+        # 1. Solicitar presigned URLs
+        resp_urls = api_handler(
+            {
+                "requestContext": {"http": {"method": "POST"}},
+                "rawPath": "/runs/upload-urls",
+                "body": json.dumps({"label": "Lote manual de prueba"}),
+            }
+        )
+        self.assertEqual(resp_urls["statusCode"], 201)
+        payload = json.loads(resp_urls["body"])
+        run_id = payload["run_id"]
+        self.assertEqual(set(payload["upload_urls"].keys()), set(REQUIRED_FILES))
+
+        # 2. Subir los 4 archivos manualmente al bucket raw/{run_id}/
+        sample_dir = BACKEND_DIR / "sample_data" / "mes_actual_fuga"
+        for fn in REQUIRED_FILES:
+            ctype = "application/json" if fn.endswith(".json") else "text/csv"
+            repo.put_text(f"raw/{run_id}/{fn}", (sample_dir / fn).read_text(encoding="utf-8"), ctype)
+
+        # Simular ARN heredado con Account ID para confirmar sanitización en GET
+        repo.update_run_meta(
+            run_id,
+            {"execution_arn": "arn:aws:states:us-east-1:123456789012:execution:lucra:exec-test"},
+        )
+
+        # 3. Iniciar procesamiento tras subida
+        resp_start = api_handler(
+            {
+                "requestContext": {"http": {"method": "POST"}},
+                "rawPath": f"/runs/{run_id}/start",
+                "body": "{}",
+            }
+        )
+        self.assertEqual(resp_start["statusCode"], 202)
+
+        # 4. Consultar corrida y asegurar cero exposición de Account ID de 12 dígitos
+        resp_get = api_handler(
+            {"requestContext": {"http": {"method": "GET"}}, "rawPath": f"/runs/{run_id}"}
+        )
+        self.assertEqual(resp_get["statusCode"], 200)
+        raw_body = resp_get["body"]
+        self.assertNotIn("execution_arn", raw_body)
+        self.assertIsNone(re.search(r"arn:aws:[^:]*:[^:]*:\d{12}:", raw_body))
+
+        parsed = json.loads(raw_body)
+        self.assertEqual(parsed["meta"]["status"], "COMPLETED")
+        self.assertIn("usage_metrics", parsed["meta"]["finops"])
+        self.assertGreater(parsed["meta"]["finops"]["usage_metrics"]["curated_kb"], 0)
 
 
 if __name__ == "__main__":

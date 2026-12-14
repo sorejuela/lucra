@@ -5,6 +5,10 @@ __pycache__/
 .venv/
 .local_runtime/
 docs/
+node_modules/
+/package.json
+/package-lock.json
+frontend/tsconfig.tsbuildinfo
 
 frontend/node_modules/
 frontend/dist/

@@ -84,7 +84,7 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
       const { run_id, upload_urls } = await requestUploadUrls(label);
       await Promise.all(
         REQUIRED_FILES.map((req) =>
-          uploadFileToPresignedUrl(upload_urls[req.key], files[req.key] as File)
+          uploadFileToPresignedUrl(upload_urls[req.key], files[req.key] as File, req.key)
         )
       );
       setStage("CLEANING");
@@ -191,8 +191,9 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
                   Mes optimizado · Post-corrección
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-secondary">
-                  Misma demanda tras migrar rutas Sur y Caribe a AndesCargo, fijar umbral de
-                  envío gratis de $55 USD y corregir empaque frágil.
+                  Misma demanda tras migrar rutas críticas de Sur y Caribe fuera de RapiEnvio Express
+                  hacia transportadoras puntuales, fijar umbral de envío gratis de $55 USD y corregir
+                  empaque frágil.
                 </p>
                 <button
                   type="button"

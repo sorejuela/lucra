@@ -120,13 +120,13 @@ export function App() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Barra superior de contexto */}
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-line bg-canvas/95 px-6 backdrop-blur-sm lg:px-8">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-line bg-canvas/95 px-6 backdrop-blur-sm xl:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
               aria-label="Abrir menú"
               onClick={() => setMobileMenuOpen(true)}
-              className="rounded-lg p-1 text-secondary hover:bg-surface hover:text-ink lg:hidden"
+              className="rounded-lg p-1 text-secondary hover:bg-surface hover:text-ink xl:hidden"
             >
               <Menu size={16} strokeWidth={1.5} />
             </button>
@@ -142,14 +142,14 @@ export function App() {
             {currentRun?.meta?.brief_source && (
               <span className="hidden text-xs font-mono text-muted md:inline">
                 {currentRun.meta.brief_source.startsWith("bedrock")
-                  ? "Amazon Bedrock · Nova Micro"
+                  ? "Amazon Bedrock · Nova Lite"
                   : "Motor determinístico"}
               </span>
             )}
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="inline-flex h-8 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-xs font-medium text-ink shadow-card transition-colors duration-150 hover:bg-raised lg:hidden"
+              className="inline-flex h-8 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-xs font-medium text-ink shadow-card transition-colors duration-150 hover:bg-raised xl:hidden"
             >
               <Plus size={16} strokeWidth={1.5} className="text-secondary" />
               <span>Nueva auditoría</span>
@@ -157,7 +157,7 @@ export function App() {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1360px] flex-1 px-6 py-8 lg:px-8">
+        <main className="mx-auto w-full max-w-[1360px] flex-1 px-6 py-6 xl:px-8">
           {error && (
             <div className="mb-6 rounded-xl border border-leak/30 bg-leak/10 p-4 text-xs text-leak">
               {error}
