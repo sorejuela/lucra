@@ -51,30 +51,26 @@ export function RootCauseSection({ skus, matrix }: RootCauseSectionProps) {
   return (
     <section className="space-y-6 pt-4">
       <div>
-        <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-muted">
-          Diagnóstico de causa raíz
-        </p>
-        <h2 className="mt-1 font-serif text-3xl text-ink">
+        <p className="text-xs font-mono text-muted">Causas por ruta y producto</p>
+        <h2 className="mt-1 font-serif text-3xl font-normal text-ink">
           ¿Dónde se rompe exactamente el margen?
         </h2>
       </div>
 
       {/* Matriz Transportadora x Región */}
-      <div className="border border-line bg-surface p-5">
+      <div className="rounded-xl border border-line bg-surface p-5 shadow-card">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-bold text-ink">
-              Matriz Transportadora × Región
-            </h3>
-            <p className="text-xs text-muted">
-              Haz clic en cualquier celda para filtrar productos afectados en esa ruta.
+            <h3 className="text-sm font-medium text-ink">Matriz transportadora × región</h3>
+            <p className="mt-1 text-xs text-muted">
+              Haz clic en una celda para filtrar los productos afectados en esa ruta
             </p>
           </div>
           {routeFilter && (
             <button
               type="button"
               onClick={() => setRouteFilter(null)}
-              className="border border-line bg-paper px-2.5 py-1 text-xs font-mono text-ink hover:border-ink"
+              className="rounded-lg border border-line bg-paper px-3 py-1 text-xs font-mono text-ink transition-colors duration-150 hover:border-ink/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
             >
               Filtro ruta: {routeFilter.replace("|", " · ")} ×
             </button>
@@ -84,10 +80,10 @@ export function RootCauseSection({ skus, matrix }: RootCauseSectionProps) {
         <div className="mt-4 overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-line text-[11px] font-mono uppercase text-muted">
-                <th className="py-2 pr-4">Transportadora</th>
+              <tr className="border-b border-line text-xs font-medium text-muted">
+                <th className="py-2 pr-4 font-medium">Transportadora</th>
                 {regions.map((reg) => (
-                  <th key={reg} className="px-3 py-2">
+                  <th key={reg} className="px-2 py-2 font-medium">
                     {reg}
                   </th>
                 ))}
@@ -95,14 +91,14 @@ export function RootCauseSection({ skus, matrix }: RootCauseSectionProps) {
             </thead>
             <tbody>
               {carriers.map((carrier) => (
-                <tr key={carrier} className="border-b border-line/70">
-                  <td className="py-3 pr-4 font-semibold text-ink">{carrier}</td>
+                <tr key={carrier} className="border-b border-line">
+                  <td className="py-3 pr-4 font-medium text-ink">{carrier}</td>
                   {regions.map((reg) => {
                     const key = `${carrier}|${reg}`;
                     const cell = cellMap.get(key);
                     if (!cell) {
                       return (
-                        <td key={key} className="px-3 py-3 text-muted">
+                        <td key={key} className="px-2 py-3 text-muted">
                           —
                         </td>
                       );
@@ -110,35 +106,41 @@ export function RootCauseSection({ skus, matrix }: RootCauseSectionProps) {
                     const selected = routeFilter === key;
                     const bad = cell.is_losing || cell.real_margin_pct < 0;
                     return (
-                      <td key={key} className="p-1.5">
+                      <td key={key} className="p-2">
                         <button
                           type="button"
                           onClick={() => setRouteFilter(selected ? null : key)}
-                          className={`w-full border p-2.5 text-left transition ${
+                          className={`w-full rounded-lg border p-3 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 ${
                             selected
-                              ? "border-ink bg-paper"
+                              ? "border-ink bg-raised/70"
                               : bad
-                              ? "border-leak/35 bg-leak/[0.06] hover:border-leak"
-                              : "border-line bg-paper/40 hover:border-ink/50"
+                              ? "border-leak/30 bg-leak/[0.06] hover:border-leak/60"
+                              : "border-line bg-paper/50 hover:border-ink/30"
                           }`}
                         >
                           <div className="flex items-baseline justify-between gap-2">
                             <span
-                              className={`whitespace-nowrap font-mono text-sm font-semibold tabular-nums ${
+                              className={`whitespace-nowrap font-mono text-sm font-medium tabular-nums ${
                                 cell.real_net_margin < 0 ? "text-leak" : "text-gain"
                               }`}
                             >
                               {fmtPct(cell.real_margin_pct)}
                             </span>
-                            <span className="whitespace-nowrap font-mono text-[10px] text-muted">
+                            <span className="whitespace-nowrap font-mono text-xs text-muted">
                               {cell.orders} env.
                             </span>
                           </div>
-                          <div className="mt-1 flex items-center justify-between gap-2 text-[10px] font-mono text-muted">
-                            <span className={`whitespace-nowrap ${cell.late_rate_pct >= 25 ? "font-semibold text-leak" : ""}`}>
-                              Tarde {cell.late_rate_pct}%
+                          <div className="mt-2 flex items-center justify-between gap-2 font-mono text-xs text-secondary">
+                            <span
+                              className={`whitespace-nowrap ${
+                                cell.late_rate_pct >= 25 ? "font-medium text-leak" : ""
+                              }`}
+                            >
+                              Tarde {fmtPct(cell.late_rate_pct)}
                             </span>
-                            <span className="whitespace-nowrap">Dev. {cell.return_rate_pct}%</span>
+                            <span className="whitespace-nowrap">
+                              Dev. {fmtPct(cell.return_rate_pct)}
+                            </span>
                           </div>
                         </button>
                       </td>
@@ -152,21 +154,21 @@ export function RootCauseSection({ skus, matrix }: RootCauseSectionProps) {
       </div>
 
       {/* Libro mayor por SKU */}
-      <div className="border border-line bg-surface p-5">
+      <div className="rounded-xl border border-line bg-surface p-5 shadow-card">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
-          <h3 className="text-sm font-bold text-ink">
+          <h3 className="text-sm font-medium text-ink">
             Libro mayor de rentabilidad por SKU ({filteredSkus.length})
           </h3>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {CAUSE_FILTERS.map((f) => (
               <button
                 key={f.id}
                 type="button"
                 onClick={() => setCauseFilter(f.id)}
-                className={`border px-2.5 py-1 text-xs font-medium transition ${
+                className={`h-8 rounded-lg border px-3 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 ${
                   causeFilter === f.id
                     ? "border-ink bg-ink text-paper"
-                    : "border-line bg-paper text-muted hover:text-ink"
+                    : "border-line bg-paper text-secondary hover:text-ink"
                 }`}
               >
                 {f.label}
@@ -178,14 +180,14 @@ export function RootCauseSection({ skus, matrix }: RootCauseSectionProps) {
         <div className="mt-3 overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-line text-[11px] font-mono uppercase text-muted">
-                <th className="py-2.5 pr-3">SKU / Producto</th>
-                <th className="px-2 py-2.5 text-right">Ventas</th>
-                <th className="px-2 py-2.5 text-right">M. Aparente</th>
-                <th className="px-2 py-2.5 text-right">Flete + Dev.</th>
-                <th className="px-2 py-2.5 text-right">M. Neto Real</th>
-                <th className="px-3 py-2.5">Diagnóstico</th>
-                <th className="py-2.5 pl-2">Acción sugerida</th>
+              <tr className="border-b border-line text-xs text-muted">
+                <th className="py-3 pr-3 font-medium">SKU / Producto</th>
+                <th className="px-3 py-3 text-right font-medium">Ventas</th>
+                <th className="px-3 py-3 text-right font-medium">Margen aparente</th>
+                <th className="px-3 py-3 text-right font-medium">Flete y dev.</th>
+                <th className="px-3 py-3 text-right font-medium">Margen neto real</th>
+                <th className="px-3 py-3 font-medium">Diagnóstico</th>
+                <th className="py-3 pl-3 font-medium">Acción sugerida</th>
               </tr>
             </thead>
             <tbody>
@@ -193,44 +195,47 @@ export function RootCauseSection({ skus, matrix }: RootCauseSectionProps) {
                 const isLoss = s.real_net_margin < 0;
                 const badgeStyle =
                   s.root_cause === "HEALTHY"
-                    ? "border-gain/30 bg-gain/10 text-gain"
-                    : "border-leak/30 bg-leak/10 text-leak";
+                    ? "border-gain/25 bg-gain/[0.08] text-gain"
+                    : "border-leak/25 bg-leak/[0.08] text-leak";
 
                 return (
-                  <tr key={s.sku_id} className="border-b border-line/70 align-top">
+                  <tr
+                    key={s.sku_id}
+                    className="border-b border-line align-top transition-colors duration-150 hover:bg-raised/40"
+                  >
                     <td className="py-3 pr-3">
-                      <p className="font-semibold text-ink">{s.product_name}</p>
-                      <p className="font-mono text-[11px] text-muted">
+                      <p className="font-medium text-ink">{s.product_name}</p>
+                      <p className="mt-1 font-mono text-xs text-muted">
                         {s.sku_id} · {s.orders} órd. · {s.dominant_carrier_region}
                       </p>
                     </td>
-                    <td className="px-2 py-3 text-right font-mono tabular-nums text-ink">
+                    <td className="px-3 py-3 text-right font-mono tabular-nums text-ink">
                       {fmtUsd(s.gross_revenue)}
                     </td>
-                    <td className="px-2 py-3 text-right font-mono tabular-nums text-muted">
+                    <td className="px-3 py-3 text-right font-mono tabular-nums text-secondary">
                       {fmtUsd(s.apparent_gross_margin)}
                     </td>
-                    <td className="px-2 py-3 text-right font-mono tabular-nums text-leak">
+                    <td className="px-3 py-3 text-right font-mono tabular-nums text-leak">
                       -{fmtUsd(s.shipping_subsidy + s.return_cost)}
                     </td>
                     <td
-                      className={`px-2 py-3 text-right font-mono font-semibold tabular-nums ${
+                      className={`px-3 py-3 text-right font-mono font-medium tabular-nums ${
                         isLoss ? "text-leak" : "text-gain"
                       }`}
                     >
                       {fmtUsd(s.real_net_margin)}
-                      <span className="block text-[10px] font-normal text-muted">
+                      <span className="mt-1 block text-xs font-normal text-muted">
                         {fmtPct(s.real_margin_pct)}
                       </span>
                     </td>
                     <td className="px-3 py-3">
                       <span
-                        className={`inline-block border px-2 py-0.5 text-[10px] font-mono font-semibold ${badgeStyle}`}
+                        className={`inline-block rounded-md border px-2 py-1 text-xs font-medium ${badgeStyle}`}
                       >
                         {s.root_cause_label}
                       </span>
                     </td>
-                    <td className="py-3 pl-2 text-[11px] leading-relaxed text-muted">
+                    <td className="py-3 pl-3 text-xs leading-relaxed text-secondary">
                       {s.recommended_action}
                     </td>
                   </tr>

@@ -93,33 +93,33 @@ export function App() {
         onOpenCompare={() => setCompareOpen(true)}
       />
 
-      <main className="mx-auto max-w-[1280px] space-y-10 px-5 py-8">
+      <main className="mx-auto max-w-[1440px] space-y-12 px-6 py-8">
         {error && (
-          <div className="border border-leak/40 bg-leak/10 p-4 text-xs text-leak">
+          <div className="rounded-xl border border-leak/30 bg-leak/10 p-4 text-xs text-leak">
             {error}
           </div>
         )}
 
         {loading ? (
           <div className="flex min-h-[55vh] flex-col items-center justify-center gap-3 text-muted">
-            <Loader2 className="h-6 w-6 animate-spin text-ink" />
-            <p className="font-mono text-xs uppercase tracking-[0.12em]">
+            <Loader2 size={16} strokeWidth={1.5} className="animate-spin text-ink" />
+            <p className="font-mono text-xs text-secondary">
               Cargando auditoría desde AWS DynamoDB…
             </p>
           </div>
         ) : !currentRun || !currentRun.detail || !currentRun.meta.kpis ? (
-          <div className="border border-line bg-surface p-8 text-center">
-            <h1 className="font-serif text-3xl text-ink">
+          <div className="rounded-xl border border-line bg-surface p-8 text-center shadow-card">
+            <h1 className="font-serif text-3xl font-normal text-ink">
               Aún no hay auditorías cargadas
             </h1>
-            <p className="mx-auto mt-2 max-w-md text-sm text-muted">
+            <p className="mx-auto mt-2 max-w-md text-sm text-secondary">
               Ejecuta el lote de muestra en el pipeline serverless de AWS para ver el
               diagnóstico completo de margen neto real.
             </p>
             <button
               type="button"
               onClick={handleSeedFirstRun}
-              className="mt-5 bg-ink px-5 py-2.5 text-xs font-semibold text-paper hover:bg-ink/90"
+              className="mt-5 h-9 rounded-lg bg-ink px-4 text-xs font-medium text-paper transition-colors duration-150 hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
             >
               Ejecutar escenario inicial en AWS
             </button>

@@ -21,7 +21,7 @@ export function fmtUsdExact(value: number): string {
 
 export function fmtPct(value: number, signed = false): string {
   const prefix = signed && value > 0 ? "+" : "";
-  return `${prefix}${value.toFixed(1)} %`;
+  return `${prefix}${value.toFixed(1)}%`;
 }
 
 export function fmtDuration(ms?: number): string {

@@ -11,15 +11,15 @@ import {
 
 const REQUIRED_FILES = [
   { key: "ventas_ecommerce.csv", label: "Ventas POS / E-commerce (CSV)", accept: ".csv" },
-  { key: "costos_erp.json", label: "Maestro de Costos ERP (JSON)", accept: ".json" },
-  { key: "envios_logistica.csv", label: "Entregas y Fletes Logística (CSV)", accept: ".csv" },
-  { key: "devoluciones_soporte.json", label: "Devoluciones y Reclamos CRM (JSON)", accept: ".json" },
+  { key: "costos_erp.json", label: "Maestro de costos ERP (JSON)", accept: ".json" },
+  { key: "envios_logistica.csv", label: "Entregas y fletes logística (CSV)", accept: ".csv" },
+  { key: "devoluciones_soporte.json", label: "Devoluciones y reclamos CRM (JSON)", accept: ".json" },
 ] as const;
 
 const PIPELINE_STAGES = [
-  { key: "CLEANING", label: "1. Validación & S3 Quarantine" },
-  { key: "ANALYZING", label: "2. Cruce de 4 fuentes & Margen Neto" },
-  { key: "GENERATING_BRIEF", label: "3. Memo Ejecutivo (Bedrock / Motor)" },
+  { key: "CLEANING", label: "1. Validación y S3 quarantine" },
+  { key: "ANALYZING", label: "2. Cruce de 4 fuentes y margen neto" },
+  { key: "GENERATING_BRIEF", label: "3. Memo ejecutivo (Bedrock / motor)" },
   { key: "COMPLETED", label: "4. Publicado en DynamoDB" },
 ];
 
@@ -50,11 +50,11 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
         return;
       }
       if (resp.meta.status === "FAILED") {
-        throw new Error(resp.meta.error || "El pipeline falló en Step Functions.");
+        throw new Error(resp.meta.error || "El pipeline falló en Step Functions");
       }
       await new Promise((r) => setTimeout(r, 850));
     }
-    throw new Error("Tiempo de espera excedido esperando la ejecución en AWS.");
+    throw new Error("Tiempo de espera excedido esperando la ejecución en AWS");
   }
 
   async function handleRunScenario(scenario: "mes_actual_fuga" | "mes_optimizado") {
@@ -100,31 +100,39 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
   const currentIdx = stageOrder.indexOf(stage);
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-ink/35 backdrop-blur-[1px]">
-      <div className="flex h-full w-full max-w-lg flex-col border-l border-line bg-surface">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Nueva auditoría de margen"
+      className="fixed inset-0 z-50 flex justify-end bg-ink/35 backdrop-blur-sm"
+    >
+      <div className="flex h-full w-full max-w-lg flex-col rounded-l-2xl border-l border-line bg-surface shadow-float">
         <div className="flex items-center justify-between border-b border-line px-6 py-4">
           <div>
-            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-muted">
+            <p className="text-xs font-mono text-muted">
               Pipeline S3 → Step Functions → DynamoDB
             </p>
-            <h2 className="font-serif text-2xl text-ink">Nueva auditoría de margen</h2>
+            <h2 className="mt-1 font-serif text-2xl font-normal text-ink">
+              Nueva auditoría de margen
+            </h2>
           </div>
           <button
             type="button"
+            aria-label="Cerrar"
             onClick={onClose}
             disabled={running}
-            className="p-1.5 text-muted hover:text-ink disabled:opacity-40"
+            className="rounded-lg p-2 text-muted transition-colors duration-150 hover:bg-paper hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-40"
           >
-            <X className="h-5 w-5" />
+            <X size={16} strokeWidth={1.5} />
           </button>
         </div>
 
-        <div className="grid grid-cols-2 border-b border-line text-xs font-semibold">
+        <div className="grid grid-cols-2 border-b border-line text-xs font-medium">
           <button
             type="button"
             disabled={running}
             onClick={() => setTab("scenario")}
-            className={`py-3 transition ${
+            className={`py-3 transition-colors duration-150 ${
               tab === "scenario"
                 ? "border-b-2 border-ink bg-paper/60 text-ink"
                 : "text-muted hover:text-ink"
@@ -136,7 +144,7 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
             type="button"
             disabled={running}
             onClick={() => setTab("upload")}
-            className={`py-3 transition ${
+            className={`py-3 transition-colors duration-150 ${
               tab === "upload"
                 ? "border-b-2 border-ink bg-paper/60 text-ink"
                 : "text-muted hover:text-ink"
@@ -149,59 +157,52 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
         <div className="flex-1 overflow-y-auto p-6">
           {tab === "scenario" ? (
             <div className="space-y-4">
-              <p className="text-sm leading-relaxed text-muted">
-                Carga 4 archivos reales de fuentes distintas en <span className="font-mono text-ink">S3 raw/</span> y
-                ejecuta la máquina de estados completa en tiempo real.
+              <p className="text-sm leading-relaxed text-secondary">
+                Carga 4 archivos reales de fuentes distintas en{" "}
+                <span className="font-mono text-ink">S3 raw/</span> y ejecuta la máquina de
+                estados completa en tiempo real.
               </p>
 
-              <div className="border border-line bg-paper p-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <span className="inline-block border border-leak/30 bg-leak/10 px-2 py-0.5 text-[10px] font-mono font-semibold uppercase text-leak">
-                      Escenario base
-                    </span>
-                    <h3 className="mt-2 text-sm font-bold text-ink">
-                      Mes actual · Fuga oculta + 30 anomalías
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-muted">
-                      1,226 ventas con registros sucios (duplicados, huérfanos, precios inválidos).
-                      SKU #1 parece rentable en bruto pero destruye margen en Sur y Caribe.
-                    </p>
-                  </div>
-                </div>
+              <div className="rounded-xl border border-line bg-paper p-4">
+                <span className="inline-block rounded-md border border-leak/25 bg-leak/10 px-2 py-1 text-xs font-medium text-leak">
+                  Escenario base
+                </span>
+                <h3 className="mt-2 text-sm font-medium text-ink">
+                  Mes actual · Fuga oculta y 30 anomalías
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-secondary">
+                  1,226 ventas con registros sucios (duplicados, huérfanos, precios inválidos).
+                  El SKU #1 parece rentable en bruto pero destruye margen en Sur y Caribe.
+                </p>
                 <button
                   type="button"
                   disabled={running}
                   onClick={() => handleRunScenario("mes_actual_fuga")}
-                  className="mt-4 inline-flex w-full items-center justify-center gap-2 bg-ink px-4 py-2.5 text-xs font-semibold text-paper transition hover:bg-ink/90 disabled:opacity-50"
+                  className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-ink px-4 text-xs font-medium text-paper transition-colors duration-150 hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-50"
                 >
-                  <Play className="h-3.5 w-3.5" />
+                  <Play size={16} strokeWidth={1.5} className="text-paper" />
                   <span>Ejecutar mes actual en pipeline</span>
                 </button>
               </div>
 
-              <div className="border border-line bg-paper p-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <span className="inline-block border border-gain/30 bg-gain/10 px-2 py-0.5 text-[10px] font-mono font-semibold uppercase text-gain">
-                      Escenario post-acción
-                    </span>
-                    <h3 className="mt-2 text-sm font-bold text-ink">
-                      Mes optimizado · Post-corrección
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-muted">
-                      Misma demanda tras migrar rutas Sur/Caribe a AndesCargo, fijar umbral de
-                      envío gratis de $55 USD y corregir empaque frágil. Ideal para comparar Antes vs. Después.
-                    </p>
-                  </div>
-                </div>
+              <div className="rounded-xl border border-line bg-paper p-4">
+                <span className="inline-block rounded-md border border-gain/25 bg-gain/10 px-2 py-1 text-xs font-medium text-gain">
+                  Escenario post-acción
+                </span>
+                <h3 className="mt-2 text-sm font-medium text-ink">
+                  Mes optimizado · Post-corrección
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-secondary">
+                  Misma demanda tras migrar rutas Sur y Caribe a AndesCargo, fijar umbral de
+                  envío gratis de $55 USD y corregir empaque frágil.
+                </p>
                 <button
                   type="button"
                   disabled={running}
                   onClick={() => handleRunScenario("mes_optimizado")}
-                  className="mt-4 inline-flex w-full items-center justify-center gap-2 border border-ink bg-surface px-4 py-2.5 text-xs font-semibold text-ink transition hover:bg-paper disabled:opacity-50"
+                  className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 text-xs font-medium text-ink transition-colors duration-150 hover:bg-raised/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-50"
                 >
-                  <Play className="h-3.5 w-3.5" />
+                  <Play size={16} strokeWidth={1.5} className="text-secondary" />
                   <span>Ejecutar mes optimizado en pipeline</span>
                 </button>
               </div>
@@ -209,28 +210,28 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
           ) : (
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-ink">
+                <label className="block text-xs font-medium text-ink">
                   Nombre de la auditoría
                 </label>
                 <input
                   type="text"
                   value={label}
                   onChange={(e) => setLabel(e.target.value)}
-                  className="mt-1.5 w-full border border-line bg-paper px-3 py-2 text-xs text-ink focus:border-ink focus:outline-none"
+                  className="mt-2 h-10 w-full rounded-lg border border-line bg-paper px-3 text-xs text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
                 />
               </div>
 
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {REQUIRED_FILES.map((req) => (
-                  <div key={req.key} className="border border-line bg-paper p-3">
+                  <div key={req.key} className="rounded-xl border border-line bg-paper p-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-ink">{req.label}</span>
+                      <span className="text-xs font-medium text-ink">{req.label}</span>
                       <a
                         href={getSampleFileUrl("mes_actual_fuga", req.key)}
                         download={req.key}
-                        className="inline-flex items-center gap-1 text-[11px] font-mono text-muted underline hover:text-ink"
+                        className="inline-flex items-center gap-1 text-xs font-mono text-secondary underline hover:text-ink"
                       >
-                        <Download className="h-3 w-3" />
+                        <Download size={16} strokeWidth={1.5} className="text-secondary" />
                         ejemplo
                       </a>
                     </div>
@@ -243,7 +244,7 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
                           [req.key]: e.target.files?.[0] || null,
                         }))
                       }
-                      className="mt-2 block w-full text-[11px] text-muted file:mr-3 file:border file:border-line file:bg-surface file:px-2.5 file:py-1 file:text-[11px] file:font-medium file:text-ink"
+                      className="mt-2 block w-full text-xs text-secondary file:mr-3 file:rounded-lg file:border file:border-line file:bg-surface file:px-3 file:py-1 file:text-xs file:font-medium file:text-ink"
                     />
                   </div>
                 ))}
@@ -253,19 +254,19 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
                 type="button"
                 disabled={running}
                 onClick={handleUploadAndRun}
-                className="inline-flex w-full items-center justify-center gap-2 bg-ink px-4 py-2.5 text-xs font-semibold text-paper transition hover:bg-ink/90 disabled:opacity-50"
+                className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-ink px-4 text-xs font-medium text-paper transition-colors duration-150 hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-50"
               >
-                <UploadCloud className="h-4 w-4" />
-                <span>Subir a S3 presigned URLs y auditar</span>
+                <UploadCloud size={16} strokeWidth={1.5} className="text-paper" />
+                <span>Subir a S3 y auditar</span>
               </button>
             </div>
           )}
 
           {running && (
-            <div className="mt-6 border border-line bg-paper p-4">
-              <div className="flex items-center gap-2 text-xs font-semibold text-ink">
-                <Loader2 className="h-4 w-4 animate-spin" />
-                <span>Ejecutando AWS Step Functions...</span>
+            <div className="mt-6 rounded-xl border border-line bg-paper p-4">
+              <div className="flex items-center gap-2 text-xs font-medium text-ink">
+                <Loader2 size={16} strokeWidth={1.5} className="animate-spin text-ink" />
+                <span>Ejecutando AWS Step Functions…</span>
               </div>
               <div className="mt-3 space-y-2">
                 {PIPELINE_STAGES.map((st) => {
@@ -275,17 +276,17 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
                   return (
                     <div
                       key={st.key}
-                      className="flex items-center justify-between text-xs font-mono"
+                      className="flex items-center justify-between font-mono text-xs"
                     >
                       <span className={done || active ? "text-ink" : "text-muted"}>
                         {st.label}
                       </span>
                       {done ? (
-                        <CheckCircle2 className="h-3.5 w-3.5 text-gain" />
+                        <CheckCircle2 size={16} strokeWidth={1.5} className="text-gain" />
                       ) : active ? (
-                        <span className="text-[10px] uppercase text-warn">En curso</span>
+                        <span className="text-xs text-warn">En curso</span>
                       ) : (
-                        <span className="text-[10px] text-muted">Pendiente</span>
+                        <span className="text-xs text-muted">Pendiente</span>
                       )}
                     </div>
                   );
@@ -295,7 +296,7 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
           )}
 
           {error && (
-            <div className="mt-4 border border-leak/40 bg-leak/10 p-3 text-xs text-leak">
+            <div className="mt-4 rounded-lg border border-leak/30 bg-leak/10 p-3 text-xs text-leak">
               {error}
             </div>
           )}

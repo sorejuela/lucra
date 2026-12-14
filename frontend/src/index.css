@@ -2,14 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --ease-lucra: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @layer base {
   body {
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-    background-color: #f6f5f1;
-    color: #141518;
+    background-color: #f7f4ee;
+    color: #1f1b16;
   }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.lucra-bar {
+  transform-origin: left center;
+  transition: transform 320ms var(--ease-lucra);
 }

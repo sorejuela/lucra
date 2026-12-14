@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Download, RotateCcw, Sparkles } from "lucide-react";
+import { Download, RotateCcw } from "lucide-react";
 import { getExportCsvUrl, simulateRun } from "../lib/api";
 import { fmtPct, fmtUsd } from "../lib/format";
 import type {
@@ -32,7 +32,6 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
   );
   const [loading, setLoading] = useState(false);
 
-  // Reiniciar controles al cambiar de corrida
   useEffect(() => {
     const nextSwitches = detail.levers.carrier_switches.map((sw) => sw.id);
     const nextFixes = detail.levers.defective_skus
@@ -110,6 +109,9 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
     Math.abs(simResult.baseline_net_margin),
     Math.abs(simResult.projected_net_margin)
   );
+  const baseRatio = Math.max(0.03, Math.min(1, Math.abs(simResult.baseline_net_margin) / maxBar));
+  const projRatio = Math.max(0.03, Math.min(1, Math.abs(simResult.projected_net_margin) / maxBar));
+
   const brief = meta.executive_brief;
   const isBedrock = (meta.brief_source || "").startsWith("bedrock");
 
@@ -117,10 +119,10 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
     <section className="space-y-6 pt-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-muted">
-            Acto 2 · Simulador de Decisión y Plan de Acción
+          <p className="text-xs font-mono text-muted">
+            Simulador de recuperación y plan de acción
           </p>
-          <h2 className="mt-1 font-serif text-3xl text-ink">
+          <h2 className="mt-1 font-serif text-3xl font-normal text-ink">
             ¿Cuánto margen recuperas si actúas hoy?
           </h2>
         </div>
@@ -129,33 +131,33 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
           <button
             type="button"
             onClick={resetAll}
-            className="inline-flex h-9 items-center gap-1.5 border border-line bg-surface px-3 text-xs font-medium text-muted hover:border-ink hover:text-ink"
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-xs font-medium text-secondary transition-colors duration-150 hover:border-ink/30 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw size={16} strokeWidth={1.5} className="text-secondary" />
             <span>Ver línea base ($0)</span>
           </button>
           <a
             href={getExportCsvUrl(meta.run_id)}
             download={`lucra-plan-${meta.run_id}.csv`}
-            className="inline-flex h-9 items-center gap-1.5 bg-ink px-3.5 text-xs font-semibold text-paper transition hover:bg-ink/90"
+            className="inline-flex h-9 items-center gap-2 rounded-lg bg-ink px-4 text-xs font-medium text-paper transition-colors duration-150 hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
           >
-            <Download className="h-3.5 w-3.5" />
-            <span>Descargar Plan CSV</span>
+            <Download size={16} strokeWidth={1.5} className="text-paper" />
+            <span>Descargar plan CSV</span>
           </a>
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         {/* Controles */}
-        <div className="space-y-4 border border-line bg-surface p-5 lg:col-span-6">
+        <div className="space-y-5 rounded-xl border border-line bg-surface p-5 shadow-card lg:col-span-6">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.08em] text-ink">
+            <p className="text-xs font-medium text-ink">
               1. Reasignación de transportadoras con fuga
             </p>
-            <div className="mt-2.5 space-y-2">
+            <div className="mt-3 space-y-2">
               {detail.levers.carrier_switches.length === 0 ? (
-                <p className="border border-line bg-paper p-3 text-xs text-muted">
-                  Sin rutas en pérdida crítica para reasignar en este lote.
+                <p className="rounded-lg border border-line bg-paper p-3 text-xs text-muted">
+                  Sin rutas en pérdida crítica para reasignar en este lote
                 </p>
               ) : (
                 detail.levers.carrier_switches.map((sw) => {
@@ -163,28 +165,30 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
                   return (
                     <label
                       key={sw.id}
-                      className={`flex cursor-pointer items-start justify-between gap-3 border p-3 transition ${
-                        active ? "border-gain/50 bg-gain/[0.05]" : "border-line bg-paper/50"
+                      className={`flex cursor-pointer items-start justify-between gap-3 rounded-lg border p-3 transition-colors duration-150 ${
+                        active
+                          ? "border-gain/40 bg-gain/[0.04]"
+                          : "border-line bg-paper/50 hover:border-ink/25"
                       }`}
                     >
-                      <div className="flex items-start gap-2.5">
+                      <div className="flex items-start gap-3">
                         <input
                           type="checkbox"
                           checked={active}
                           onChange={() => toggleSwitch(sw.id)}
-                          className="mt-0.5 h-4 w-4 accent-[#0E7459]"
+                          className="mt-1 h-4 w-4 accent-[#0E7459]"
                         />
                         <div>
-                          <p className="text-xs font-semibold text-ink">
+                          <p className="text-xs font-medium text-ink">
                             Migrar {sw.region}: {sw.from_carrier} → {sw.to_carrier}
                           </p>
-                          <p className="mt-0.5 font-mono text-[11px] text-muted">
-                            {sw.orders} envíos · Retraso baja de {sw.current_late_rate_pct}% a{" "}
-                            {sw.benchmark_late_rate_pct}%
+                          <p className="mt-1 font-mono text-xs text-muted">
+                            {sw.orders} envíos · Retraso baja de {fmtPct(sw.current_late_rate_pct)} a{" "}
+                            {fmtPct(sw.benchmark_late_rate_pct)}
                           </p>
                         </div>
                       </div>
-                      <span className="font-mono text-xs font-semibold text-leak">
+                      <span className="whitespace-nowrap font-mono text-xs font-medium text-leak">
                         {fmtUsd(sw.current_margin_usd)}
                       </span>
                     </label>
@@ -196,10 +200,8 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
 
           <div className="border-t border-line pt-4">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-bold uppercase tracking-[0.08em] text-ink">
-                2. Umbral mínimo de envío gratis
-              </span>
-              <span className="font-mono font-semibold text-ink">
+              <span className="font-medium text-ink">2. Umbral mínimo de envío gratis</span>
+              <span className="font-mono font-medium text-ink">
                 {params.free_shipping_threshold_usd === 0
                   ? "Desactivado ($0)"
                   : `$${params.free_shipping_threshold_usd} USD`}
@@ -217,22 +219,20 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
                   free_shipping_threshold_usd: Number(e.target.value),
                 }))
               }
-              className="mt-2.5 w-full accent-[#141518]"
+              className="mt-3 w-full accent-[#1F1B16]"
             />
-            <p className="mt-1 text-[11px] text-muted">
+            <p className="mt-2 text-xs text-muted">
               Órdenes por debajo del umbral pasan a cobrar flete parcial al comprador en vez de
-              subsidiar el 100 %.
+              subsidiar el 100%
             </p>
           </div>
 
           <div className="border-t border-line pt-4">
-            <p className="text-xs font-bold uppercase tracking-[0.08em] text-ink">
-              3. Intervención sobre SKUs críticos
-            </p>
-            <div className="mt-2.5 space-y-2">
+            <p className="text-xs font-medium text-ink">3. Intervención sobre SKUs críticos</p>
+            <div className="mt-3 space-y-2">
               {detail.levers.defective_skus.length === 0 ? (
-                <p className="border border-line bg-paper p-3 text-xs text-muted">
-                  Ningún SKU requiere remediación urgente de empaque o pausa.
+                <p className="rounded-lg border border-line bg-paper p-3 text-xs text-muted">
+                  Ningún SKU requiere remediación urgente de empaque o pausa
                 </p>
               ) : (
                 detail.levers.defective_skus.map((d) => {
@@ -241,24 +241,25 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
                   return (
                     <div
                       key={d.sku_id}
-                      className="flex flex-wrap items-center justify-between gap-2 border border-line bg-paper/50 p-3"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-paper/50 p-3"
                     >
                       <div>
-                        <p className="text-xs font-semibold text-ink">
+                        <p className="text-xs font-medium text-ink">
                           {d.sku_id} · {d.product_name}
                         </p>
-                        <p className="font-mono text-[11px] text-muted">
-                          Margen actual {fmtUsd(d.current_margin_usd)} · Dev. {d.return_rate_pct}%
+                        <p className="mt-1 font-mono text-xs text-muted">
+                          Margen actual {fmtUsd(d.current_margin_usd)} · Dev.{" "}
+                          {fmtPct(d.return_rate_pct)}
                         </p>
                       </div>
-                      <div className="flex items-center gap-1.5 text-[11px] font-medium">
+                      <div className="flex items-center gap-2 text-xs font-medium">
                         <button
                           type="button"
                           onClick={() => toggleDefectFix(d.sku_id)}
-                          className={`border px-2.5 py-1 transition ${
+                          className={`h-8 rounded-lg border px-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 ${
                             fixOn
                               ? "border-gain bg-gain text-paper"
-                              : "border-line bg-surface text-ink"
+                              : "border-line bg-surface text-ink hover:bg-raised/50"
                           }`}
                         >
                           Corregir empaque
@@ -266,10 +267,10 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
                         <button
                           type="button"
                           onClick={() => togglePauseSku(d.sku_id)}
-                          className={`border px-2.5 py-1 transition ${
+                          className={`h-8 rounded-lg border px-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 ${
                             pauseOn
                               ? "border-leak bg-leak text-paper"
-                              : "border-line bg-surface text-muted"
+                              : "border-line bg-surface text-secondary hover:text-ink"
                           }`}
                         >
                           Pausar SKU
@@ -284,10 +285,8 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
 
           <div className="border-t border-line pt-4">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-bold uppercase tracking-[0.08em] text-ink">
-                4. Ajuste selectivo de precio
-              </span>
-              <span className="font-mono font-semibold text-ink">
+              <span className="font-medium text-ink">4. Ajuste selectivo de precio</span>
+              <span className="font-mono font-medium text-ink">
                 +{params.price_increase_pct}%
               </span>
             </div>
@@ -303,86 +302,84 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
                   price_increase_pct: Number(e.target.value),
                 }))
               }
-              className="mt-2 w-full accent-[#141518]"
+              className="mt-3 w-full accent-[#1F1B16]"
             />
           </div>
         </div>
 
         {/* Proyección + Memo Ejecutivo */}
         <div className="space-y-4 lg:col-span-6">
-          <div className="border border-line bg-surface p-5">
+          <div className="rounded-xl border border-line bg-surface p-5 shadow-card">
             <div className="flex items-baseline justify-between gap-2">
-              <p className="text-[11px] font-mono uppercase tracking-[0.12em] text-muted">
+              <p className="text-xs text-muted">
                 Impacto proyectado en tiempo real {loading ? "· calculando…" : ""}
               </p>
-              <span className="font-mono text-xs text-gain">
+              <span className="font-mono text-xs font-medium text-gain">
                 {fmtPct(simResult.margin_pts_delta, true)} pts margen
               </span>
             </div>
 
-            <p className="mt-2 font-mono text-4xl font-semibold tabular-nums text-gain">
+            <p className="mt-2 font-mono text-4xl font-medium tabular-nums text-gain">
               {fmtUsd(simResult.recovered_usd, true)}{" "}
               <span className="text-base font-normal text-muted">/ mes</span>
             </p>
 
-            <div className="mt-4 space-y-2.5">
+            {/* Comparativa con firma del eje $0 */}
+            <div className="relative mt-4 space-y-3 border-l-2 border-ink pl-3">
               <div>
                 <div className="flex justify-between text-xs">
-                  <span className="text-muted">Margen neto actual</span>
-                  <span className="font-mono font-semibold tabular-nums text-ink">
+                  <span className="text-secondary">Margen neto actual</span>
+                  <span className="font-mono font-medium tabular-nums text-ink">
                     {fmtUsd(simResult.baseline_net_margin)} ({fmtPct(simResult.baseline_margin_pct)})
                   </span>
                 </div>
-                <div className="mt-1 h-2.5 w-full bg-paper">
+                <div className="mt-2 h-2 w-full overflow-hidden rounded-sm bg-paper">
                   <div
-                    className="h-full bg-[#4B505B]"
-                    style={{
-                      width: `${Math.max(4, (simResult.baseline_net_margin / maxBar) * 100)}%`,
-                    }}
+                    className="lucra-bar h-full w-full rounded-sm bg-[#8C8377]"
+                    style={{ transform: `scaleX(${baseRatio})` }}
                   />
                 </div>
               </div>
 
               <div>
                 <div className="flex justify-between text-xs">
-                  <span className="font-semibold text-ink">Margen neto proyectado</span>
-                  <span className="font-mono font-semibold tabular-nums text-gain">
-                    {fmtUsd(simResult.projected_net_margin)} ({fmtPct(simResult.projected_margin_pct)})
+                  <span className="font-medium text-ink">Margen neto proyectado</span>
+                  <span className="font-mono font-medium tabular-nums text-gain">
+                    {fmtUsd(simResult.projected_net_margin)} (
+                    {fmtPct(simResult.projected_margin_pct)})
                   </span>
                 </div>
-                <div className="mt-1 h-2.5 w-full bg-paper">
+                <div className="mt-2 h-2 w-full overflow-hidden rounded-sm bg-paper">
                   <div
-                    className="h-full bg-gain transition-all"
-                    style={{
-                      width: `${Math.max(4, (simResult.projected_net_margin / maxBar) * 100)}%`,
-                    }}
+                    className="lucra-bar h-full w-full rounded-sm bg-gain"
+                    style={{ transform: `scaleX(${projRatio})` }}
                   />
                 </div>
               </div>
             </div>
 
-            <div className="mt-4 grid grid-cols-2 gap-2 border-t border-line pt-3 text-xs sm:grid-cols-4">
+            <div className="mt-4 grid grid-cols-2 gap-3 border-t border-line pt-4 text-xs sm:grid-cols-4">
               <div>
-                <p className="text-[10px] font-mono uppercase text-muted">Rutas</p>
-                <p className="font-mono font-semibold tabular-nums text-ink">
+                <p className="text-xs text-muted">Rutas</p>
+                <p className="mt-1 font-mono font-medium tabular-nums text-ink">
                   {fmtUsd(simResult.breakdown_by_lever.carrier_optimization_usd, true)}
                 </p>
               </div>
               <div>
-                <p className="text-[10px] font-mono uppercase text-muted">Envío gratis</p>
-                <p className="font-mono font-semibold tabular-nums text-ink">
+                <p className="text-xs text-muted">Envío gratis</p>
+                <p className="mt-1 font-mono font-medium tabular-nums text-ink">
                   {fmtUsd(simResult.breakdown_by_lever.free_shipping_threshold_usd, true)}
                 </p>
               </div>
               <div>
-                <p className="text-[10px] font-mono uppercase text-muted">Calidad</p>
-                <p className="font-mono font-semibold tabular-nums text-ink">
+                <p className="text-xs text-muted">Calidad</p>
+                <p className="mt-1 font-mono font-medium tabular-nums text-ink">
                   {fmtUsd(simResult.breakdown_by_lever.defect_remediation_usd, true)}
                 </p>
               </div>
               <div>
-                <p className="text-[10px] font-mono uppercase text-muted">Precio/Pausa</p>
-                <p className="font-mono font-semibold tabular-nums text-ink">
+                <p className="text-xs text-muted">Precio / pausa</p>
+                <p className="mt-1 font-mono font-medium tabular-nums text-ink">
                   {fmtUsd(simResult.breakdown_by_lever.price_and_pause_usd, true)}
                 </p>
               </div>
@@ -390,39 +387,32 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
           </div>
 
           {brief && (
-            <div className="border border-line bg-surface p-5">
+            <div className="rounded-xl border border-line bg-surface p-5 shadow-card">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
-                <div className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-ink" />
-                  <h3 className="text-sm font-bold text-ink">Memo Ejecutivo</h3>
-                </div>
-                <span className="border border-line bg-paper px-2 py-0.5 text-[10px] font-mono text-muted">
-                  {isBedrock ? "Amazon Bedrock · Nova Micro" : "Motor Determinístico Verificado"}
+                <h3 className="text-sm font-medium text-ink">Memo ejecutivo</h3>
+                <span className="rounded-md border border-line bg-paper px-2 py-1 text-xs font-mono text-muted">
+                  {isBedrock ? "Amazon Bedrock · Nova Micro" : "Motor determinístico verificado"}
                 </span>
               </div>
 
-              <p className="mt-3 text-sm font-semibold leading-snug text-ink">
-                {brief.verdict}
-              </p>
+              <p className="mt-3 text-sm font-medium leading-snug text-ink">{brief.verdict}</p>
 
-              <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-muted">
+              <ul className="mt-3 space-y-2 text-xs leading-relaxed text-secondary">
                 {brief.findings.map((f, idx) => (
                   <li key={idx}>• {f}</li>
                 ))}
               </ul>
 
               <div className="mt-4 border-t border-line pt-3">
-                <p className="text-[11px] font-mono uppercase tracking-[0.08em] text-ink">
-                  Plan inmediato
-                </p>
-                <ul className="mt-1.5 space-y-1 text-xs leading-relaxed text-ink">
+                <p className="text-xs font-medium text-ink">Plan inmediato</p>
+                <ul className="mt-2 space-y-2 text-xs leading-relaxed text-secondary">
                   {brief.action_plan.map((act, idx) => (
                     <li key={idx}>{act}</li>
                   ))}
                 </ul>
               </div>
 
-              <p className="mt-3 border border-leak/25 bg-leak/[0.05] px-3 py-2 text-xs text-leak">
+              <p className="mt-4 rounded-lg border border-leak/25 bg-leak/[0.05] px-3 py-2 text-xs leading-relaxed text-leak">
                 {brief.inaction_risk}
               </p>
             </div>

@@ -17,10 +17,10 @@ export function VerdictSection({ meta, detail }: VerdictSectionProps) {
     leaking.length > 0 && topLeak
       ? `Vendes ${fmtUsd(kpis.gross_revenue)}, pero ${leaking.length} productos estrella destruyen ${fmtUsd(
           kpis.total_margin_leakage
-        )} de margen real.`
+        )} de margen real`
       : `Operación sana: ${fmtUsd(kpis.gross_revenue)} en ventas generan ${fmtUsd(
           kpis.real_net_margin
-        )} de margen neto real.`;
+        )} de margen neto real`;
 
   const subhead =
     leaking.length > 0 && topLeak
@@ -36,79 +36,71 @@ export function VerdictSection({ meta, detail }: VerdictSectionProps) {
   return (
     <section className="space-y-6">
       <div className="border-b border-line pb-6">
-        <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-muted">
-          Acto 1 · El Veredicto Financiero · {kpis.orders_count.toLocaleString("en-US")} órdenes auditadas
+        <p className="text-xs font-mono text-muted">
+          Resumen del periodo · {kpis.orders_count.toLocaleString("en-US")} órdenes auditadas
         </p>
-        <h1 className="mt-2 max-w-4xl font-serif text-4xl leading-[1.08] tracking-tight text-ink sm:text-5xl">
+        <h1 className="mt-2 max-w-4xl font-serif text-4xl font-normal leading-[1.06] tracking-[-0.02em] text-ink sm:text-[52px]">
           {headline}
         </h1>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">{subhead}</p>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-secondary">{subhead}</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="border border-line bg-surface p-4">
-          <p className="text-[11px] font-mono uppercase tracking-[0.1em] text-muted">
-            Ventas brutas
-          </p>
-          <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-ink">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-xl border border-line bg-surface p-5 shadow-card">
+          <p className="text-xs text-muted">Ventas brutas</p>
+          <p className="mt-2 font-mono text-[28px] font-medium leading-none tabular-nums text-ink">
             {fmtUsd(kpis.gross_revenue)}
           </p>
-          <p className="mt-1 text-xs text-muted">
-            {kpis.units_sold.toLocaleString("en-US")} unidades · 4 fuentes
+          <p className="mt-2 text-xs text-secondary">
+            {kpis.units_sold.toLocaleString("en-US")} unidades en 4 fuentes
           </p>
         </div>
 
-        <div className="border border-line bg-surface p-4">
-          <p className="text-[11px] font-mono uppercase tracking-[0.1em] text-muted">
-            Margen bruto aparente
-          </p>
-          <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-ink">
+        <div className="rounded-xl border border-line bg-surface p-5 shadow-card">
+          <p className="text-xs text-muted">Margen bruto aparente</p>
+          <p className="mt-2 font-mono text-[28px] font-medium leading-none tabular-nums text-ink">
             {fmtUsd(kpis.apparent_gross_margin)}
           </p>
-          <p className="mt-1 text-xs text-muted">
+          <p className="mt-2 text-xs text-secondary">
             {fmtPct(kpis.apparent_margin_pct)} según ERP de costos
           </p>
         </div>
 
-        <div className="border border-line bg-surface p-4">
+        <div className="rounded-xl border border-line bg-surface p-5 shadow-card">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-[11px] font-mono uppercase tracking-[0.1em] text-muted">
-              Margen neto real
-            </p>
-            <span className="border border-leak/30 bg-leak/10 px-1.5 py-0.5 text-[10px] font-mono font-semibold text-leak">
-              -{fmtUsd(kpis.margin_gap_usd)} brecha
+            <p className="text-xs text-muted">Margen neto real</p>
+            <span className="rounded-md bg-leak/10 px-2 py-1 text-xs font-mono font-medium text-leak">
+              -{fmtUsd(kpis.margin_gap_usd)} vs. aparente
             </span>
           </div>
           <p
-            className={`mt-2 font-mono text-2xl font-semibold tabular-nums ${
+            className={`mt-2 font-mono text-[28px] font-medium leading-none tabular-nums ${
               kpis.real_net_margin >= 0 ? "text-ink" : "text-leak"
             }`}
           >
             {fmtUsd(kpis.real_net_margin)}
           </p>
-          <p className="mt-1 text-xs text-muted">
+          <p className="mt-2 text-xs text-secondary">
             {fmtPct(kpis.real_margin_pct)} tras flete, pasarela y devoluciones
           </p>
         </div>
 
-        <div className="border border-gain/40 bg-gain/[0.06] p-4">
-          <p className="text-[11px] font-mono uppercase tracking-[0.1em] text-gain">
-            Recuperable hoy
-          </p>
-          <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-gain">
+        <div className="rounded-xl border border-line bg-surface p-5 shadow-card">
+          <p className="text-xs text-muted">Recuperable hoy</p>
+          <p className="mt-2 font-mono text-[28px] font-medium leading-none tabular-nums text-gain">
             {fmtUsd(kpis.recoverable_monthly_usd, true)}
           </p>
-          <p className="mt-1 text-xs text-muted">
-            Al mes activando palancas recomendadas
+          <p className="mt-2 text-xs text-secondary">
+            Al mes frente al periodo actual
           </p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-8">
           <GrossVsNetChart skus={detail.skus} />
         </div>
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-4">
           <MarginWaterfallChart waterfall={meta.waterfall || []} />
         </div>
       </div>
