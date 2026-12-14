@@ -116,22 +116,23 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
   const isBedrock = (meta.brief_source || "").startsWith("bedrock");
 
   return (
-    <section className="space-y-6 pt-4">
+    <section className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-mono text-muted">
-            Simulador de recuperación y plan de acción
-          </p>
-          <h2 className="mt-1 font-serif text-3xl font-normal text-ink">
+          <h1 className="text-3xl font-medium tracking-[-0.02em] text-ink">
             ¿Cuánto margen recuperas si actúas hoy?
-          </h2>
+          </h1>
+          <p className="mt-2 text-sm text-secondary">
+            Ajusta transportadoras, envío gratis o calidad y recalcula en vivo sobre los datos del
+            periodo
+          </p>
         </div>
 
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={resetAll}
-            className="inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-xs font-medium text-secondary transition-colors duration-150 hover:border-ink/30 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-xs font-medium text-secondary shadow-card transition-colors duration-150 hover:bg-raised hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
           >
             <RotateCcw size={16} strokeWidth={1.5} className="text-secondary" />
             <span>Ver línea base ($0)</span>
@@ -139,9 +140,9 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
           <a
             href={getExportCsvUrl(meta.run_id)}
             download={`lucra-plan-${meta.run_id}.csv`}
-            className="inline-flex h-9 items-center gap-2 rounded-lg bg-ink px-4 text-xs font-medium text-paper transition-colors duration-150 hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
+            className="inline-flex h-9 items-center gap-2 rounded-lg bg-ink px-4 text-xs font-medium text-canvas transition-colors duration-150 hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
           >
-            <Download size={16} strokeWidth={1.5} className="text-paper" />
+            <Download size={16} strokeWidth={1.5} className="text-canvas" />
             <span>Descargar plan CSV</span>
           </a>
         </div>
@@ -156,7 +157,7 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
             </p>
             <div className="mt-3 space-y-2">
               {detail.levers.carrier_switches.length === 0 ? (
-                <p className="rounded-lg border border-line bg-paper p-3 text-xs text-muted">
+                <p className="rounded-lg border border-line bg-canvas p-3 text-xs text-muted">
                   Sin rutas en pérdida crítica para reasignar en este lote
                 </p>
               ) : (
@@ -167,8 +168,8 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
                       key={sw.id}
                       className={`flex cursor-pointer items-start justify-between gap-3 rounded-lg border p-3 transition-colors duration-150 ${
                         active
-                          ? "border-gain/40 bg-gain/[0.04]"
-                          : "border-line bg-paper/50 hover:border-ink/25"
+                          ? "border-gain/35 bg-gain/[0.06]"
+                          : "border-line bg-canvas/80 hover:bg-raised/50"
                       }`}
                     >
                       <div className="flex items-start gap-3">
@@ -176,7 +177,7 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
                           type="checkbox"
                           checked={active}
                           onChange={() => toggleSwitch(sw.id)}
-                          className="mt-1 h-4 w-4 accent-[#0E7459]"
+                          className="mt-1 h-4 w-4 accent-[#4CC38A]"
                         />
                         <div>
                           <p className="text-xs font-medium text-ink">
@@ -219,7 +220,7 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
                   free_shipping_threshold_usd: Number(e.target.value),
                 }))
               }
-              className="mt-3 w-full accent-[#1F1B16]"
+              className="mt-3 w-full accent-[#EDEDED]"
             />
             <p className="mt-2 text-xs text-muted">
               Órdenes por debajo del umbral pasan a cobrar flete parcial al comprador en vez de
@@ -231,7 +232,7 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
             <p className="text-xs font-medium text-ink">3. Intervención sobre SKUs críticos</p>
             <div className="mt-3 space-y-2">
               {detail.levers.defective_skus.length === 0 ? (
-                <p className="rounded-lg border border-line bg-paper p-3 text-xs text-muted">
+                <p className="rounded-lg border border-line bg-canvas p-3 text-xs text-muted">
                   Ningún SKU requiere remediación urgente de empaque o pausa
                 </p>
               ) : (
@@ -241,7 +242,7 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
                   return (
                     <div
                       key={d.sku_id}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-paper/50 p-3"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-canvas/80 p-3"
                     >
                       <div>
                         <p className="text-xs font-medium text-ink">
@@ -258,8 +259,8 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
                           onClick={() => toggleDefectFix(d.sku_id)}
                           className={`h-8 rounded-lg border px-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 ${
                             fixOn
-                              ? "border-gain bg-gain text-paper"
-                              : "border-line bg-surface text-ink hover:bg-raised/50"
+                              ? "border-gain/50 bg-gain/20 text-gain"
+                              : "border-line bg-raised text-secondary hover:text-ink"
                           }`}
                         >
                           Corregir empaque
@@ -269,8 +270,8 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
                           onClick={() => togglePauseSku(d.sku_id)}
                           className={`h-8 rounded-lg border px-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 ${
                             pauseOn
-                              ? "border-leak bg-leak text-paper"
-                              : "border-line bg-surface text-secondary hover:text-ink"
+                              ? "border-leak/50 bg-leak/20 text-leak"
+                              : "border-line bg-raised text-muted hover:text-ink"
                           }`}
                         >
                           Pausar SKU
@@ -302,7 +303,7 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
                   price_increase_pct: Number(e.target.value),
                 }))
               }
-              className="mt-3 w-full accent-[#1F1B16]"
+              className="mt-3 w-full accent-[#EDEDED]"
             />
           </div>
         </div>
@@ -325,7 +326,7 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
             </p>
 
             {/* Comparativa con firma del eje $0 */}
-            <div className="relative mt-4 space-y-3 border-l-2 border-ink pl-3">
+            <div className="relative mt-4 space-y-3 border-l-2 border-ink/60 pl-3">
               <div>
                 <div className="flex justify-between text-xs">
                   <span className="text-secondary">Margen neto actual</span>
@@ -333,9 +334,9 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
                     {fmtUsd(simResult.baseline_net_margin)} ({fmtPct(simResult.baseline_margin_pct)})
                   </span>
                 </div>
-                <div className="mt-2 h-2 w-full overflow-hidden rounded-sm bg-paper">
+                <div className="mt-2 h-2 w-full overflow-hidden rounded-sm bg-canvas">
                   <div
-                    className="lucra-bar h-full w-full rounded-sm bg-[#8C8377]"
+                    className="lucra-bar h-full w-full rounded-sm bg-secondary/60"
                     style={{ transform: `scaleX(${baseRatio})` }}
                   />
                 </div>
@@ -349,7 +350,7 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
                     {fmtPct(simResult.projected_margin_pct)})
                   </span>
                 </div>
-                <div className="mt-2 h-2 w-full overflow-hidden rounded-sm bg-paper">
+                <div className="mt-2 h-2 w-full overflow-hidden rounded-sm bg-canvas">
                   <div
                     className="lucra-bar h-full w-full rounded-sm bg-gain"
                     style={{ transform: `scaleX(${projRatio})` }}
@@ -389,8 +390,8 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
           {brief && (
             <div className="rounded-xl border border-line bg-surface p-5 shadow-card">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
-                <h3 className="text-sm font-medium text-ink">Memo ejecutivo</h3>
-                <span className="rounded-md border border-line bg-paper px-2 py-1 text-xs font-mono text-muted">
+                <h2 className="text-sm font-medium text-ink">Memo ejecutivo</h2>
+                <span className="rounded-md border border-line bg-canvas px-2 py-1 text-xs font-mono text-muted">
                   {isBedrock ? "Amazon Bedrock · Nova Micro" : "Motor determinístico verificado"}
                 </span>
               </div>
@@ -412,7 +413,7 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
                 </ul>
               </div>
 
-              <p className="mt-4 rounded-lg border border-leak/25 bg-leak/[0.05] px-3 py-2 text-xs leading-relaxed text-leak">
+              <p className="mt-4 rounded-lg border border-leak/25 bg-leak/10 px-3 py-2 text-xs leading-relaxed text-leak">
                 {brief.inaction_risk}
               </p>
             </div>

@@ -65,7 +65,7 @@ export function CompareModal({ open, runs, onClose }: CompareModalProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Comparativa antes y después"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
     >
       <div className="w-full max-w-2xl rounded-2xl border border-line bg-surface p-6 shadow-float">
         <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
@@ -73,7 +73,7 @@ export function CompareModal({ open, runs, onClose }: CompareModalProps) {
             <p className="text-xs font-mono text-muted">
               Comparativa verificada entre corridas en DynamoDB
             </p>
-            <h2 className="mt-1 font-serif text-3xl font-normal text-ink">
+            <h2 className="mt-1 text-2xl font-medium text-ink">
               Antes vs. después de las correcciones
             </h2>
           </div>
@@ -81,13 +81,13 @@ export function CompareModal({ open, runs, onClose }: CompareModalProps) {
             type="button"
             aria-label="Cerrar"
             onClick={onClose}
-            className="rounded-lg p-2 text-muted transition-colors duration-150 hover:bg-paper hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
+            className="rounded-lg p-2 text-muted transition-colors duration-150 hover:bg-raised hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
           >
             <X size={16} strokeWidth={1.5} />
           </button>
         </div>
 
-        <div className="mt-4 flex items-center justify-between rounded-xl border border-gain/25 bg-gain/[0.08] px-4 py-3">
+        <div className="mt-4 flex items-center justify-between rounded-xl border border-gain/30 bg-gain/10 px-4 py-3">
           <span className="text-xs font-medium text-ink">
             Impacto neto mensual medido entre ambos lotes
           </span>
@@ -108,7 +108,7 @@ export function CompareModal({ open, runs, onClose }: CompareModalProps) {
             {rows.map((r) => (
               <tr
                 key={r.label}
-                className={`border-b border-line ${r.emphasize ? "bg-paper font-medium" : ""}`}
+                className={`border-b border-line ${r.emphasize ? "bg-raised/60 font-medium" : ""}`}
               >
                 <td className="py-3 text-ink">{r.label}</td>
                 <td className="py-3 text-right font-mono tabular-nums text-muted">{r.a}</td>

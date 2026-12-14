@@ -4,13 +4,14 @@
 
 :root {
   --ease-lucra: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
 }
 
 @layer base {
   body {
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-    background-color: #f7f4ee;
-    color: #1f1b16;
+    background-color: #141415;
+    color: #ededed;
   }
 }
 
@@ -21,4 +22,22 @@
 .lucra-bar {
   transform-origin: left center;
   transition: transform 320ms var(--ease-lucra);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141415;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(237, 237, 237, 0.14);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(237, 237, 237, 0.24);
 }

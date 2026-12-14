@@ -11,7 +11,7 @@ export function MarginWaterfallChart({ waterfall }: MarginWaterfallChartProps) {
   return (
     <div className="flex h-full flex-col justify-between rounded-xl border border-line bg-surface p-5 shadow-card">
       <div>
-        <p className="text-xs text-muted">Puente financiero completo</p>
+        <p className="text-xs text-muted">Puente financiero</p>
         <h2 className="mt-1 text-base font-medium text-ink">
           Cascada de erosión del margen
         </h2>
@@ -32,7 +32,7 @@ export function MarginWaterfallChart({ waterfall }: MarginWaterfallChartProps) {
                 : "bg-leak"
               : isLeakDriver
               ? "bg-leak"
-              : "bg-[#B5ACA0]";
+              : "bg-secondary/50";
 
           return (
             <div key={w.step} className={w.type === "end" ? "border-t border-line pt-3" : ""}>
@@ -55,7 +55,7 @@ export function MarginWaterfallChart({ waterfall }: MarginWaterfallChartProps) {
                   <span className="ml-2 text-muted">({fmtPct(sharePct)})</span>
                 </span>
               </div>
-              <div className="mt-2 h-2 w-full overflow-hidden rounded-sm bg-paper">
+              <div className="mt-2 h-2 w-full overflow-hidden rounded-sm bg-canvas">
                 <div
                   className={`lucra-bar h-full w-full rounded-sm ${barColor}`}
                   style={{ transform: `scaleX(${ratio})` }}
@@ -67,8 +67,7 @@ export function MarginWaterfallChart({ waterfall }: MarginWaterfallChartProps) {
       </div>
 
       <p className="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-muted">
-        El subsidio de fletes y las devoluciones explican la brecha invisible que el ERP de costos
-        por sí solo no registra.
+        El subsidio de fletes y las devoluciones explican la brecha que el ERP de costos no ve.
       </p>
     </div>
   );

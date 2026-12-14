@@ -104,7 +104,7 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
       role="dialog"
       aria-modal="true"
       aria-label="Nueva auditoría de margen"
-      className="fixed inset-0 z-50 flex justify-end bg-ink/35 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm"
     >
       <div className="flex h-full w-full max-w-lg flex-col rounded-l-2xl border-l border-line bg-surface shadow-float">
         <div className="flex items-center justify-between border-b border-line px-6 py-4">
@@ -112,16 +112,14 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
             <p className="text-xs font-mono text-muted">
               Pipeline S3 → Step Functions → DynamoDB
             </p>
-            <h2 className="mt-1 font-serif text-2xl font-normal text-ink">
-              Nueva auditoría de margen
-            </h2>
+            <h2 className="mt-1 text-xl font-medium text-ink">Nueva auditoría de margen</h2>
           </div>
           <button
             type="button"
             aria-label="Cerrar"
             onClick={onClose}
             disabled={running}
-            className="rounded-lg p-2 text-muted transition-colors duration-150 hover:bg-paper hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-40"
+            className="rounded-lg p-2 text-muted transition-colors duration-150 hover:bg-raised hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-40"
           >
             <X size={16} strokeWidth={1.5} />
           </button>
@@ -134,7 +132,7 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
             onClick={() => setTab("scenario")}
             className={`py-3 transition-colors duration-150 ${
               tab === "scenario"
-                ? "border-b-2 border-ink bg-paper/60 text-ink"
+                ? "border-b-2 border-ink bg-raised/50 text-ink"
                 : "text-muted hover:text-ink"
             }`}
           >
@@ -146,7 +144,7 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
             onClick={() => setTab("upload")}
             className={`py-3 transition-colors duration-150 ${
               tab === "upload"
-                ? "border-b-2 border-ink bg-paper/60 text-ink"
+                ? "border-b-2 border-ink bg-raised/50 text-ink"
                 : "text-muted hover:text-ink"
             }`}
           >
@@ -163,7 +161,7 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
                 estados completa en tiempo real.
               </p>
 
-              <div className="rounded-xl border border-line bg-paper p-4">
+              <div className="rounded-xl border border-line bg-canvas p-4">
                 <span className="inline-block rounded-md border border-leak/25 bg-leak/10 px-2 py-1 text-xs font-medium text-leak">
                   Escenario base
                 </span>
@@ -178,14 +176,14 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
                   type="button"
                   disabled={running}
                   onClick={() => handleRunScenario("mes_actual_fuga")}
-                  className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-ink px-4 text-xs font-medium text-paper transition-colors duration-150 hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-50"
+                  className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-ink px-4 text-xs font-medium text-canvas transition-colors duration-150 hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-50"
                 >
-                  <Play size={16} strokeWidth={1.5} className="text-paper" />
+                  <Play size={16} strokeWidth={1.5} className="text-canvas" />
                   <span>Ejecutar mes actual en pipeline</span>
                 </button>
               </div>
 
-              <div className="rounded-xl border border-line bg-paper p-4">
+              <div className="rounded-xl border border-line bg-canvas p-4">
                 <span className="inline-block rounded-md border border-gain/25 bg-gain/10 px-2 py-1 text-xs font-medium text-gain">
                   Escenario post-acción
                 </span>
@@ -200,7 +198,7 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
                   type="button"
                   disabled={running}
                   onClick={() => handleRunScenario("mes_optimizado")}
-                  className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 text-xs font-medium text-ink transition-colors duration-150 hover:bg-raised/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-50"
+                  className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-line bg-raised px-4 text-xs font-medium text-ink shadow-raised transition-colors duration-150 hover:bg-raised/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-50"
                 >
                   <Play size={16} strokeWidth={1.5} className="text-secondary" />
                   <span>Ejecutar mes optimizado en pipeline</span>
@@ -217,13 +215,13 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
                   type="text"
                   value={label}
                   onChange={(e) => setLabel(e.target.value)}
-                  className="mt-2 h-10 w-full rounded-lg border border-line bg-paper px-3 text-xs text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
+                  className="mt-2 h-10 w-full rounded-lg border border-line bg-canvas px-3 text-xs text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
                 />
               </div>
 
               <div className="space-y-3">
                 {REQUIRED_FILES.map((req) => (
-                  <div key={req.key} className="rounded-xl border border-line bg-paper p-3">
+                  <div key={req.key} className="rounded-xl border border-line bg-canvas p-3">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-medium text-ink">{req.label}</span>
                       <a
@@ -244,7 +242,7 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
                           [req.key]: e.target.files?.[0] || null,
                         }))
                       }
-                      className="mt-2 block w-full text-xs text-secondary file:mr-3 file:rounded-lg file:border file:border-line file:bg-surface file:px-3 file:py-1 file:text-xs file:font-medium file:text-ink"
+                      className="mt-2 block w-full text-xs text-secondary file:mr-3 file:rounded-lg file:border file:border-line file:bg-raised file:px-3 file:py-1 file:text-xs file:font-medium file:text-ink"
                     />
                   </div>
                 ))}
@@ -254,16 +252,16 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
                 type="button"
                 disabled={running}
                 onClick={handleUploadAndRun}
-                className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-ink px-4 text-xs font-medium text-paper transition-colors duration-150 hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-50"
+                className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-ink px-4 text-xs font-medium text-canvas transition-colors duration-150 hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-50"
               >
-                <UploadCloud size={16} strokeWidth={1.5} className="text-paper" />
+                <UploadCloud size={16} strokeWidth={1.5} className="text-canvas" />
                 <span>Subir a S3 y auditar</span>
               </button>
             </div>
           )}
 
           {running && (
-            <div className="mt-6 rounded-xl border border-line bg-paper p-4">
+            <div className="mt-6 rounded-xl border border-line bg-canvas p-4">
               <div className="flex items-center gap-2 text-xs font-medium text-ink">
                 <Loader2 size={16} strokeWidth={1.5} className="animate-spin text-ink" />
                 <span>Ejecutando AWS Step Functions…</span>

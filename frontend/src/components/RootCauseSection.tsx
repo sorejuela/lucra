@@ -5,6 +5,8 @@ import type { CarrierRegionCell, RootCauseCode, SkuMetric } from "../types";
 interface RootCauseSectionProps {
   skus: SkuMetric[];
   matrix: CarrierRegionCell[];
+  highlightedSkuId?: string | null;
+  onClearHighlight?: () => void;
 }
 
 const CAUSE_FILTERS: { id: "ALL" | RootCauseCode; label: string }[] = [
@@ -15,7 +17,12 @@ const CAUSE_FILTERS: { id: "ALL" | RootCauseCode; label: string }[] = [
   { id: "HEALTHY", label: "Saludables" },
 ];
 
-export function RootCauseSection({ skus, matrix }: RootCauseSectionProps) {
+export function RootCauseSection({
+  skus,
+  matrix,
+  highlightedSkuId,
+  onClearHighlight,
+}: RootCauseSectionProps) {
   const [causeFilter, setCauseFilter] = useState<"ALL" | RootCauseCode>("ALL");
   const [routeFilter, setRouteFilter] = useState<string | null>(null);
 
@@ -49,19 +56,21 @@ export function RootCauseSection({ skus, matrix }: RootCauseSectionProps) {
   }, [skus, causeFilter, routeFilter]);
 
   return (
-    <section className="space-y-6 pt-4">
+    <section className="space-y-6">
       <div>
-        <p className="text-xs font-mono text-muted">Causas por ruta y producto</p>
-        <h2 className="mt-1 font-serif text-3xl font-normal text-ink">
+        <h1 className="text-3xl font-medium tracking-[-0.02em] text-ink">
           ¿Dónde se rompe exactamente el margen?
-        </h2>
+        </h1>
+        <p className="mt-2 text-sm text-secondary">
+          Cruce de rentabilidad real por transportadora, región y SKU
+        </p>
       </div>
 
       {/* Matriz Transportadora x Región */}
       <div className="rounded-xl border border-line bg-surface p-5 shadow-card">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-medium text-ink">Matriz transportadora × región</h3>
+            <h2 className="text-sm font-medium text-ink">Matriz transportadora × región</h2>
             <p className="mt-1 text-xs text-muted">
               Haz clic en una celda para filtrar los productos afectados en esa ruta
             </p>
@@ -70,7 +79,7 @@ export function RootCauseSection({ skus, matrix }: RootCauseSectionProps) {
             <button
               type="button"
               onClick={() => setRouteFilter(null)}
-              className="rounded-lg border border-line bg-paper px-3 py-1 text-xs font-mono text-ink transition-colors duration-150 hover:border-ink/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
+              className="rounded-lg border border-line bg-raised px-3 py-1 text-xs font-mono text-ink transition-colors duration-150 hover:border-ink/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
             >
               Filtro ruta: {routeFilter.replace("|", " · ")} ×
             </button>
@@ -80,7 +89,7 @@ export function RootCauseSection({ skus, matrix }: RootCauseSectionProps) {
         <div className="mt-4 overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-line text-xs font-medium text-muted">
+              <tr className="border-b border-line text-xs text-muted">
                 <th className="py-2 pr-4 font-medium">Transportadora</th>
                 {regions.map((reg) => (
                   <th key={reg} className="px-2 py-2 font-medium">
@@ -112,10 +121,10 @@ export function RootCauseSection({ skus, matrix }: RootCauseSectionProps) {
                           onClick={() => setRouteFilter(selected ? null : key)}
                           className={`w-full rounded-lg border p-3 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 ${
                             selected
-                              ? "border-ink bg-raised/70"
+                              ? "border-ink/40 bg-raised shadow-raised"
                               : bad
-                              ? "border-leak/30 bg-leak/[0.06] hover:border-leak/60"
-                              : "border-line bg-paper/50 hover:border-ink/30"
+                              ? "border-leak/30 bg-leak/[0.08] hover:border-leak/50"
+                              : "border-line bg-canvas/70 hover:bg-raised/60"
                           }`}
                         >
                           <div className="flex items-baseline justify-between gap-2">
@@ -156,9 +165,20 @@ export function RootCauseSection({ skus, matrix }: RootCauseSectionProps) {
       {/* Libro mayor por SKU */}
       <div className="rounded-xl border border-line bg-surface p-5 shadow-card">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
-          <h3 className="text-sm font-medium text-ink">
-            Libro mayor de rentabilidad por SKU ({filteredSkus.length})
-          </h3>
+          <div className="flex items-center gap-3">
+            <h2 className="text-sm font-medium text-ink">
+              Libro mayor de rentabilidad por SKU ({filteredSkus.length})
+            </h2>
+            {highlightedSkuId && onClearHighlight && (
+              <button
+                type="button"
+                onClick={onClearHighlight}
+                className="rounded-md border border-line bg-raised px-2 py-1 font-mono text-xs text-ink"
+              >
+                Enfocado: {highlightedSkuId} ×
+              </button>
+            )}
+          </div>
           <div className="flex flex-wrap gap-2">
             {CAUSE_FILTERS.map((f) => (
               <button
@@ -167,8 +187,8 @@ export function RootCauseSection({ skus, matrix }: RootCauseSectionProps) {
                 onClick={() => setCauseFilter(f.id)}
                 className={`h-8 rounded-lg border px-3 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 ${
                   causeFilter === f.id
-                    ? "border-ink bg-ink text-paper"
-                    : "border-line bg-paper text-secondary hover:text-ink"
+                    ? "border-line bg-raised text-ink shadow-raised"
+                    : "border-transparent bg-canvas text-secondary hover:bg-raised/60 hover:text-ink"
                 }`}
               >
                 {f.label}
@@ -193,15 +213,18 @@ export function RootCauseSection({ skus, matrix }: RootCauseSectionProps) {
             <tbody>
               {filteredSkus.map((s) => {
                 const isLoss = s.real_net_margin < 0;
+                const isHighlighted = highlightedSkuId === s.sku_id;
                 const badgeStyle =
                   s.root_cause === "HEALTHY"
-                    ? "border-gain/25 bg-gain/[0.08] text-gain"
-                    : "border-leak/25 bg-leak/[0.08] text-leak";
+                    ? "border-gain/25 bg-gain/10 text-gain"
+                    : "border-leak/25 bg-leak/10 text-leak";
 
                 return (
                   <tr
                     key={s.sku_id}
-                    className="border-b border-line align-top transition-colors duration-150 hover:bg-raised/40"
+                    className={`border-b border-line align-top transition-colors duration-150 ${
+                      isHighlighted ? "bg-raised" : "hover:bg-raised/50"
+                    }`}
                   >
                     <td className="py-3 pr-3">
                       <p className="font-medium text-ink">{s.product_name}</p>
