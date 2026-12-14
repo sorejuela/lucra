@@ -1,0 +1,1227 @@
+order_id,order_date,sku_id,product_name,category,channel,region,quantity,unit_price_usd,discount_usd,shipping_charged_usd,payment_fee_pct
+ORD-20260001,2026-12-04,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,1,145.00,0.00,0.00,3.20
+ORD-20260002,2026-12-03,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Centro,2,145.00,0.00,0.00,3.40
+ORD-20260003,2026-11-24,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Norte,1,189.00,9.45,0.00,3.20
+ORD-20260004,2026-12-01,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,1,145.00,11.60,0.00,3.20
+ORD-20260005,2026-11-21,SKU-108,Soporte Ergonómico Aluminio,Oficina,Marketplace,Caribe,2,58.00,5.80,6.00,4.50
+ORD-20260006,2026-12-06,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Sur,1,129.00,0.00,6.00,3.20
+ORD-20260007,2026-11-21,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Caribe,1,34.00,0.00,0.00,3.20
+ORD-20260008,2026-11-29,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Caribe,1,78.00,0.00,0.00,3.20
+ORD-20260009,2026-11-26,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Caribe,1,78.00,0.00,0.00,3.40
+ORD-20260010,2026-11-16,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Sur,1,78.00,6.24,0.00,3.20
+ORD-20260011,2026-12-08,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Sur,1,118.00,5.90,6.00,3.20
+ORD-20260012,2026-11-30,SKU-110,Mouse Ergonómico Vertical,Periféricos,App Móvil,Caribe,1,68.00,5.44,6.00,3.40
+ORD-20260013,2026-11-17,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Caribe,2,129.00,0.00,0.00,3.20
+ORD-20260014,2026-12-01,SKU-108,Soporte Ergonómico Aluminio,Oficina,App Móvil,Norte,1,58.00,0.00,6.00,3.40
+ORD-20260015,2026-12-06,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Centro,2,118.00,11.80,0.00,3.40
+ORD-20260016,2026-12-02,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Sur,1,112.00,0.00,6.00,3.40
+ORD-20260017,2026-11-22,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Centro,1,34.00,2.72,0.00,4.50
+ORD-20260018,2026-11-17,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Sur,1,34.00,0.00,0.00,4.50
+ORD-20260019,2026-11-17,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Norte,1,118.00,0.00,6.00,3.20
+ORD-20260020,2026-12-04,SKU-112,Cargador GaN 100W Triple,Energía,Marketplace,Caribe,2,54.00,0.00,6.00,4.50
+ORD-20260021,2026-11-14,SKU-112,Cargador GaN 100W Triple,Energía,Web Directo,Centro,1,54.00,2.70,6.00,3.20
+ORD-20260022,2026-11-18,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Norte,1,118.00,0.00,6.00,3.40
+ORD-20260023,2026-11-30,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,1,145.00,11.60,0.00,3.20
+ORD-20260024,2026-11-21,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Norte,1,112.00,8.96,6.00,3.40
+ORD-20260025,2026-11-22,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Sur,1,78.00,0.00,0.00,3.20
+ORD-20260026,2026-11-30,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Caribe,2,118.00,0.00,0.00,4.50
+ORD-20260027,2026-12-04,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Sur,1,92.00,0.00,6.00,4.50
+ORD-20260028,2026-11-18,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Sur,1,118.00,0.00,6.00,3.20
+ORD-20260029,2026-11-27,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Norte,1,64.00,0.00,6.00,3.20
+ORD-20260030,2026-11-16,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Sur,1,129.00,0.00,6.00,3.20
+ORD-20260031,2026-12-13,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Caribe,2,58.00,0.00,6.00,3.20
+ORD-20260032,2026-12-07,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Caribe,3,145.00,0.00,0.00,4.50
+ORD-20260033,2026-11-27,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Caribe,1,64.00,0.00,6.00,3.20
+ORD-20260034,2026-11-23,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Caribe,1,64.00,3.20,6.00,3.40
+ORD-20260035,2026-11-30,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Caribe,1,78.00,0.00,0.00,4.50
+ORD-20260036,2026-11-25,SKU-108,Soporte Ergonómico Aluminio,Oficina,App Móvil,Centro,1,58.00,2.90,6.00,3.40
+ORD-20260037,2026-12-13,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil, sur ,2,64.00,0.00,6.00,3.40
+ORD-20260038,2026-12-05,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Sur,1,64.00,3.20,6.00,3.20
+ORD-20260039,2026-12-05,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Norte,1,58.00,0.00,6.00,3.20
+ORD-20260040,2026-11-28,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Sur,1,78.00,0.00,0.00,4.50
+ORD-20260041,2026-12-05,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Caribe,1,189.00,9.45,0.00,3.20
+ORD-20260042,2026-12-06,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Sur,1,34.00,0.00,0.00,3.40
+ORD-20260043,2026-12-09,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Centro,1,129.00,0.00,6.00,3.20
+ORD-20260044,2026-12-08,SKU-110,Mouse Ergonómico Vertical,Periféricos,App Móvil,Sur,1,68.00,5.44,6.00,3.40
+ORD-20260045,2026-11-21,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Centro,1,64.00,0.00,6.00,3.40
+ORD-20260046,2026-12-12,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Norte,1,92.00,0.00,6.00,3.40
+ORD-20260047,2026-12-10,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Caribe,1,78.00,6.24,0.00,3.40
+ORD-20260048,2026-12-10,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Sur,1,78.00,0.00,0.00,3.40
+ORD-20260049,2026-12-07,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,1,145.00,0.00,0.00,3.40
+ORD-20260050,2026-11-18,SKU-110,Mouse Ergonómico Vertical,Periféricos,Web Directo,Norte,1,68.00,3.40,6.00,3.20
+ORD-20260051,2026-11-16,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Sur,1,92.00,0.00,6.00,4.50
+ORD-20260052,2026-11-20,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Sur,1,64.00,0.00,6.00,3.20
+ORD-20260053,2026-12-03,SKU-111,Micrófono Condensador USB,Audio,Web Directo,ZONA_SUR,1,129.00,0.00,6.00,3.20
+ORD-20260054,2026-11-16,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Caribe,1,112.00,0.00,6.00,3.40
+ORD-20260055,2026-11-25,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Sur,1,92.00,0.00,6.00,3.40
+ORD-20260056,2026-12-10,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Norte,1,92.00,0.00,6.00,3.40
+ORD-20260057,2026-12-07,SKU-106,Cámara Web 4K Enfoque Auto,Video,Marketplace,Centro,1,112.00,0.00,6.00,4.50
+ORD-20260058,2026-11-24,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,1,145.00,0.00,0.00,3.20
+ORD-20260059,2026-11-21,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Sur,1,34.00,1.70,0.00,3.40
+ORD-20260060,2026-12-02,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Centro,1,78.00,6.24,0.00,4.50
+ORD-20260061,2026-11-24,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,2,145.00,0.00,0.00,3.20
+ORD-20260062,2026-11-20,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Centro,1,189.00,0.00,0.00,3.40
+ORD-20260063,2026-12-04,SKU-110,Mouse Ergonómico Vertical,Periféricos,App Móvil,Centro,2,68.00,6.80,6.00,3.40
+ORD-20260064,2026-11-29,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Norte,1,145.00,0.00,0.00,3.40
+ORD-20260065,2026-11-17,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Centro,1,112.00,8.96,6.00,3.40
+ORD-20260066,2026-11-23,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Norte,2,112.00,0.00,0.00,3.20
+ORD-20260067,2026-11-16,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,2,145.00,0.00,0.00,3.20
+ORD-20260068,2026-12-09,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Sur,1,58.00,0.00,6.00,3.20
+ORD-20260069,2026-11-19,SKU-108,Soporte Ergonómico Aluminio,Oficina,Marketplace,Sur,2,58.00,5.80,6.00,4.50
+ORD-20260070,2026-11-29,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Sur,2,78.00,12.48,0.00,3.40
+ORD-20260071,2026-11-14,SKU-112,Cargador GaN 100W Triple,Energía,Web Directo,Sur,1,54.00,0.00,6.00,3.20
+ORD-20260072,2026-11-27,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Sur,1,34.00,0.00,0.00,3.20
+ORD-20260073,2026-11-26,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Centro,1,64.00,0.00,6.00,3.20
+ORD-20260074,2026-12-01,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil, norte ,1,92.00,4.60,6.00,3.40
+ORD-20260075,2026-11-23,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Sur,1,78.00,6.24,0.00,4.50
+ORD-20260076,2026-11-16,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Caribe,1,118.00,0.00,6.00,4.50
+ORD-20260077,2026-11-29,SKU-112,Cargador GaN 100W Triple,Energía,Web Directo,Centro,1,54.00,4.32,6.00,3.20
+ORD-20260078,2026-12-11,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Caribe,1,78.00,0.00,0.00,4.50
+ORD-20260079,2026-11-18,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Centro,1,78.00,3.90,0.00,4.50
+ORD-20260080,2026-11-21,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Centro,1,64.00,3.20,6.00,3.20
+ORD-20260081,2026-11-15,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,1,145.00,7.25,0.00,3.20
+ORD-20260082,2026-11-22,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Sur,1,189.00,15.12,0.00,4.50
+ORD-20260083,2026-11-15,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Norte,1,112.00,0.00,6.00,3.20
+ORD-20260084,2026-11-17,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Sur,2,78.00,0.00,0.00,3.20
+ORD-20260085,2026-12-05,SKU-108,Soporte Ergonómico Aluminio,Oficina,Marketplace,Norte,1,58.00,4.64,6.00,4.50
+ORD-20260086,2026-11-22,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Sur,2,92.00,0.00,0.00,3.20
+ORD-20260087,2026-11-23,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Sur,1,34.00,0.00,0.00,4.50
+ORD-20260088,2026-12-02,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Sur,1,189.00,9.45,0.00,4.50
+ORD-20260089,2026-12-13,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Centro,2,112.00,0.00,0.00,3.20
+ORD-20260090,2026-12-08,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Sur,1,34.00,0.00,0.00,3.40
+ORD-20260091,2026-11-23,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Centro,1,189.00,0.00,0.00,4.50
+ORD-20260092,2026-11-29,SKU-112,Cargador GaN 100W Triple,Energía,Marketplace,Centro,2,54.00,5.40,6.00,4.50
+ORD-20260093,2026-11-26,SKU-112,Cargador GaN 100W Triple,Energía,Marketplace,Caribe,1,54.00,0.00,6.00,4.50
+ORD-20260094,2026-11-25,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Sur,1,145.00,11.60,0.00,4.50
+ORD-20260095,2026-11-23,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Norte,1,34.00,1.70,0.00,3.20
+ORD-20260096,2026-12-05,SKU-111,Micrófono Condensador USB,Audio,App Móvil,Sur,1,129.00,0.00,6.00,3.40
+ORD-20260097,2026-11-22,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Sur,1,145.00,0.00,0.00,4.50
+ORD-20260098,2026-11-15,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Norte,1,78.00,3.90,0.00,4.50
+ORD-20260099,2026-11-21,SKU-112,Cargador GaN 100W Triple,Energía,Marketplace,Sur,1,54.00,4.32,6.00,4.50
+ORD-20260100,2026-12-09,SKU-110,Mouse Ergonómico Vertical,Periféricos,Web Directo,Norte,2,68.00,0.00,0.00,3.20
+ORD-20260101,2026-11-25,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Norte,1,58.00,0.00,6.00,3.20
+ORD-20260102,2026-12-08,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Sur,1,78.00,6.24,0.00,3.20
+ORD-20260103,2026-11-15,SKU-112,Cargador GaN 100W Triple,Energía,Web Directo,Caribe,1,54.00,2.70,6.00,3.20
+ORD-20260104,2026-12-03,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Sur,1,34.00,2.72,0.00,4.50
+ORD-20260105,2026-12-08,SKU-106,Cámara Web 4K Enfoque Auto,Video,Marketplace,Caribe,1,112.00,5.60,6.00,4.50
+ORD-20260106,2026-11-22,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,ZONA_NORTE,2,78.00,0.00,0.00,3.20
+ORD-20260107,2026-12-02,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Sur,1,129.00,6.45,6.00,3.20
+ORD-20260108,2026-11-17,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Norte,1,112.00,0.00,6.00,3.20
+ORD-20260109,2026-12-09,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Sur,1,78.00,6.24,0.00,3.40
+ORD-20260110,2026-12-06,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Caribe,1,58.00,0.00,6.00,3.20
+ORD-20260111,2026-11-16,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo, norte ,1,58.00,0.00,6.00,3.20
+ORD-20260112,2026-11-15,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,1,145.00,7.25,0.00,3.20
+ORD-20260113,2026-12-05,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Sur,1,34.00,1.70,0.00,3.20
+ORD-20260114,2026-12-08,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Centro,1,118.00,0.00,6.00,3.40
+ORD-20260115,2026-12-09,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Centro,1,189.00,9.45,0.00,3.20
+ORD-20260116,2026-12-04,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Norte,1,78.00,6.24,0.00,3.20
+ORD-20260117,2026-11-21,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Centro,1,78.00,0.00,0.00,4.50
+ORD-20260118,2026-12-12,SKU-108,Soporte Ergonómico Aluminio,Oficina,App Móvil,Centro,2,58.00,0.00,6.00,3.40
+ORD-20260119,2026-12-08,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Centro,1,34.00,2.72,0.00,3.40
+ORD-20260120,2026-12-03,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Caribe,1,189.00,9.45,0.00,3.20
+ORD-20260121,2026-11-28,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Norte,2,92.00,0.00,0.00,3.20
+ORD-20260122,2026-12-07,SKU-110,Mouse Ergonómico Vertical,Periféricos,App Móvil,Centro,1,68.00,0.00,6.00,3.40
+ORD-20260123,2026-12-12,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Caribe,1,64.00,0.00,6.00,3.40
+ORD-20260124,2026-11-26,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Centro,1,78.00,0.00,0.00,4.50
+ORD-20260125,2026-11-24,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,3,145.00,21.75,0.00,3.20
+ORD-20260126,2026-12-05,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Caribe,2,34.00,0.00,0.00,4.50
+ORD-20260127,2026-11-20,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Sur,1,189.00,0.00,0.00,4.50
+ORD-20260128,2026-11-15,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Caribe,1,34.00,0.00,0.00,3.40
+ORD-20260129,2026-11-15,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Sur,1,78.00,0.00,0.00,3.20
+ORD-20260130,2026-12-12,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Marketplace,Centro,2,64.00,6.40,6.00,4.50
+ORD-20260131,2026-12-10,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Sur,2,118.00,11.80,0.00,3.20
+ORD-20260132,2026-11-23,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Centro,1,145.00,7.25,0.00,3.40
+ORD-20260133,2026-11-27,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Sur,1,145.00,0.00,0.00,4.50
+ORD-20260134,2026-11-18,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Caribe,1,145.00,7.25,0.00,4.50
+ORD-20260135,2026-11-30,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Sur,1,78.00,0.00,0.00,3.20
+ORD-20260136,2026-11-29,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Norte,1,112.00,0.00,6.00,3.20
+ORD-20260137,2026-12-05,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Sur,1,34.00,2.72,0.00,4.50
+ORD-20260138,2026-11-15,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Caribe,1,34.00,0.00,0.00,3.20
+ORD-20260139,2026-11-24,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,1,145.00,7.25,0.00,3.40
+ORD-20260140,2026-12-08,SKU-111,Micrófono Condensador USB,Audio,Marketplace,Norte,1,129.00,0.00,6.00,4.50
+ORD-20260141,2026-11-15,SKU-108,Soporte Ergonómico Aluminio,Oficina,Marketplace,Norte,1,58.00,0.00,6.00,4.50
+ORD-20260142,2026-12-12,SKU-111,Micrófono Condensador USB,Audio,App Móvil,Centro,1,129.00,0.00,6.00,3.40
+ORD-20260143,2026-11-27,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Caribe,1,112.00,0.00,6.00,3.20
+ORD-20260144,2026-11-28,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Norte,2,189.00,18.90,0.00,3.20
+ORD-20260145,2026-11-26,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Caribe,1,78.00,0.00,0.00,4.50
+ORD-20260146,2026-11-25,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Sur,1,78.00,0.00,0.00,3.40
+ORD-20260147,2026-11-24,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Centro,1,34.00,1.70,0.00,3.40
+ORD-20260148,2026-11-20,SKU-112,Cargador GaN 100W Triple,Energía,App Móvil, centro ,2,54.00,0.00,6.00,3.40
+ORD-20260149,2026-11-16,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Caribe,2,64.00,0.00,6.00,3.40
+ORD-20260150,2026-12-13,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Centro,1,34.00,0.00,0.00,3.20
+ORD-20260151,2026-11-25,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Caribe,1,92.00,0.00,6.00,4.50
+ORD-20260152,2026-11-27,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Norte,2,64.00,6.40,6.00,3.40
+ORD-20260153,2026-11-19,SKU-108,Soporte Ergonómico Aluminio,Oficina,Marketplace,Norte,1,58.00,0.00,6.00,4.50
+ORD-20260154,2026-11-30,SKU-110,Mouse Ergonómico Vertical,Periféricos,App Móvil,Caribe,1,68.00,5.44,6.00,3.40
+ORD-20260155,2026-11-19,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Sur,1,112.00,8.96,6.00,3.40
+ORD-20260156,2026-12-04,SKU-108,Soporte Ergonómico Aluminio,Oficina,App Móvil,Centro,1,58.00,4.64,6.00,3.40
+ORD-20260157,2026-11-23,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Caribe,1,92.00,0.00,6.00,3.20
+ORD-20260158,2026-12-03,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Caribe,1,145.00,0.00,0.00,4.50
+ORD-20260159,2026-11-21,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,ZONA_CENTRO,1,92.00,0.00,6.00,3.20
+ORD-20260160,2026-12-13,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Centro,1,112.00,8.96,6.00,3.40
+ORD-20260161,2026-11-30,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Centro,1,92.00,0.00,6.00,3.20
+ORD-20260162,2026-11-14,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Centro,2,64.00,6.40,6.00,3.40
+ORD-20260163,2026-11-23,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,2,145.00,23.20,0.00,3.20
+ORD-20260164,2026-11-18,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,1,118.00,0.00,6.00,3.20
+ORD-20260165,2026-11-30,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,1,145.00,11.60,0.00,3.20
+ORD-20260166,2026-11-29,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Sur,1,34.00,0.00,0.00,3.20
+ORD-20260167,2026-12-04,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Sur,3,145.00,34.80,0.00,4.50
+ORD-20260168,2026-11-26,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Caribe,1,145.00,0.00,0.00,4.50
+ORD-20260169,2026-12-13,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Caribe,1,92.00,7.36,6.00,3.40
+ORD-20260170,2026-11-19,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Centro,1,92.00,0.00,6.00,3.40
+ORD-20260171,2026-11-23,SKU-108,Soporte Ergonómico Aluminio,Oficina,App Móvil,Sur,1,58.00,2.90,6.00,3.40
+ORD-20260172,2026-12-02,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Sur,2,34.00,0.00,0.00,4.50
+ORD-20260173,2026-12-04,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Centro,1,118.00,9.44,6.00,3.40
+ORD-20260174,2026-11-15,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Sur,1,34.00,1.70,0.00,3.20
+ORD-20260175,2026-12-01,SKU-112,Cargador GaN 100W Triple,Energía,Marketplace,Norte,1,54.00,2.70,6.00,4.50
+ORD-20260176,2026-11-15,SKU-110,Mouse Ergonómico Vertical,Periféricos,App Móvil,Norte,1,68.00,0.00,6.00,3.40
+ORD-20260177,2026-11-15,SKU-112,Cargador GaN 100W Triple,Energía,Marketplace,Centro,1,54.00,0.00,6.00,4.50
+ORD-20260178,2026-11-24,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Caribe,1,189.00,0.00,0.00,3.40
+ORD-20260179,2026-12-07,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Centro,1,92.00,0.00,6.00,3.40
+ORD-20260180,2026-12-10,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Centro,1,78.00,0.00,0.00,3.20
+ORD-20260181,2026-11-24,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Sur,1,189.00,0.00,0.00,3.40
+ORD-20260182,2026-12-12,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Sur,1,34.00,0.00,0.00,4.50
+ORD-20260183,2026-12-07,SKU-112,Cargador GaN 100W Triple,Energía,Marketplace,Centro,1,54.00,4.32,6.00,4.50
+ORD-20260184,2026-12-11,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Centro,1,58.00,4.64,6.00,3.20
+ORD-20260185,2026-11-18,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil, caribe ,1,145.00,11.60,0.00,3.40
+ORD-20260186,2026-11-15,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Sur,1,112.00,0.00,6.00,3.20
+ORD-20260187,2026-12-06,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,3,145.00,21.75,0.00,3.20
+ORD-20260188,2026-11-28,SKU-110,Mouse Ergonómico Vertical,Periféricos,App Móvil,Caribe,1,68.00,5.44,6.00,3.40
+ORD-20260189,2026-11-21,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Sur,2,64.00,10.24,6.00,3.20
+ORD-20260190,2026-12-13,SKU-110,Mouse Ergonómico Vertical,Periféricos,App Móvil,Sur,1,68.00,5.44,6.00,3.40
+ORD-20260191,2026-12-03,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,2,145.00,0.00,0.00,3.20
+ORD-20260192,2026-11-18,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Centro,1,92.00,0.00,6.00,3.40
+ORD-20260193,2026-11-18,SKU-112,Cargador GaN 100W Triple,Energía,Web Directo,Centro,1,54.00,4.32,6.00,3.20
+ORD-20260194,2026-12-01,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Caribe,2,92.00,14.72,0.00,3.40
+ORD-20260195,2026-12-01,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Caribe,1,92.00,4.60,6.00,3.40
+ORD-20260196,2026-11-26,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Norte,1,118.00,0.00,6.00,4.50
+ORD-20260197,2026-12-03,SKU-106,Cámara Web 4K Enfoque Auto,Video,Marketplace,Caribe,1,112.00,8.96,6.00,4.50
+ORD-20260198,2026-11-14,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Norte,1,118.00,5.90,6.00,3.40
+ORD-20260199,2026-12-01,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Centro,1,189.00,0.00,0.00,3.40
+ORD-20260200,2026-12-07,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Caribe,2,92.00,9.20,0.00,3.20
+ORD-20260201,2026-12-13,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Sur,1,112.00,0.00,6.00,3.20
+ORD-20260202,2026-12-07,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Sur,1,34.00,0.00,0.00,4.50
+ORD-20260203,2026-11-30,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Caribe,3,145.00,0.00,0.00,3.40
+ORD-20260204,2026-11-15,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Sur,1,112.00,5.60,6.00,3.40
+ORD-20260205,2026-11-23,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Caribe,2,145.00,0.00,0.00,4.50
+ORD-20260206,2026-11-22,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Norte,2,58.00,0.00,6.00,3.20
+ORD-20260207,2026-12-11,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Norte,1,34.00,1.70,0.00,3.20
+ORD-20260208,2026-12-04,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Sur,2,58.00,9.28,6.00,3.20
+ORD-20260209,2026-11-29,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Caribe,1,118.00,9.44,6.00,3.20
+ORD-20260210,2026-11-20,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Sur,1,112.00,0.00,6.00,3.20
+ORD-20260211,2026-11-26,SKU-108,Soporte Ergonómico Aluminio,Oficina,App Móvil,Norte,2,58.00,9.28,6.00,3.40
+ORD-20260212,2026-11-24,SKU-106,Cámara Web 4K Enfoque Auto,Video,Marketplace,ZONA_SUR,1,112.00,0.00,6.00,4.50
+ORD-20260213,2026-12-01,SKU-111,Micrófono Condensador USB,Audio,App Móvil,Centro,1,129.00,0.00,6.00,3.40
+ORD-20260214,2026-11-18,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Sur,1,78.00,0.00,0.00,3.20
+ORD-20260215,2026-11-17,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Centro,1,145.00,7.25,0.00,3.40
+ORD-20260216,2026-11-24,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Marketplace,Norte,1,64.00,5.12,6.00,4.50
+ORD-20260217,2026-11-19,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,1,145.00,7.25,0.00,3.20
+ORD-20260218,2026-11-29,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Norte,1,112.00,5.60,6.00,3.20
+ORD-20260219,2026-11-27,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Caribe,2,64.00,0.00,6.00,3.20
+ORD-20260220,2026-11-24,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Sur,1,189.00,0.00,0.00,3.40
+ORD-20260221,2026-12-02,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Caribe,1,118.00,0.00,6.00,4.50
+ORD-20260222,2026-12-10,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo, caribe ,1,34.00,1.70,0.00,3.20
+ORD-20260223,2026-11-16,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Sur,1,78.00,3.90,0.00,3.40
+ORD-20260224,2026-12-13,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,2,145.00,23.20,0.00,3.20
+ORD-20260225,2026-11-27,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Norte,1,145.00,11.60,0.00,3.40
+ORD-20260226,2026-12-05,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Centro,1,112.00,0.00,6.00,3.20
+ORD-20260227,2026-11-23,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Sur,1,189.00,0.00,0.00,3.20
+ORD-20260228,2026-12-06,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Caribe,2,145.00,0.00,0.00,3.40
+ORD-20260229,2026-12-01,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Centro,1,78.00,0.00,0.00,3.40
+ORD-20260230,2026-11-27,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Sur,1,78.00,0.00,0.00,4.50
+ORD-20260231,2026-11-17,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Caribe,1,118.00,9.44,6.00,3.40
+ORD-20260232,2026-12-10,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Caribe,2,34.00,0.00,0.00,3.40
+ORD-20260233,2026-11-27,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Sur,1,112.00,8.96,6.00,3.40
+ORD-20260234,2026-11-23,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,1,145.00,0.00,0.00,3.20
+ORD-20260235,2026-11-30,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Sur,1,34.00,1.70,0.00,3.40
+ORD-20260236,2026-12-01,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Sur,1,189.00,9.45,0.00,4.50
+ORD-20260237,2026-11-25,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Sur,1,92.00,0.00,6.00,3.20
+ORD-20260238,2026-11-15,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Centro,1,78.00,0.00,0.00,3.20
+ORD-20260239,2026-12-11,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Sur,1,34.00,0.00,0.00,3.20
+ORD-20260240,2026-12-01,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Caribe,1,145.00,11.60,0.00,3.40
+ORD-20260241,2026-11-22,SKU-110,Mouse Ergonómico Vertical,Periféricos,Web Directo,Norte,2,68.00,0.00,0.00,3.20
+ORD-20260242,2026-12-04,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Centro,1,118.00,0.00,6.00,3.40
+ORD-20260243,2026-11-29,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Norte,1,189.00,9.45,0.00,3.40
+ORD-20260244,2026-11-27,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Centro,1,64.00,5.12,6.00,3.20
+ORD-20260245,2026-12-08,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Norte,2,145.00,0.00,0.00,3.20
+ORD-20260246,2026-12-06,SKU-110,Mouse Ergonómico Vertical,Periféricos,Marketplace,Caribe,1,68.00,0.00,6.00,4.50
+ORD-20260247,2026-12-04,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Sur,1,189.00,0.00,0.00,3.40
+ORD-20260248,2026-11-14,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Caribe,2,34.00,0.00,0.00,3.20
+ORD-20260249,2026-11-25,SKU-110,Mouse Ergonómico Vertical,Periféricos,Marketplace,Norte,1,68.00,0.00,6.00,4.50
+ORD-20260250,2026-12-04,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,1,145.00,7.25,0.00,3.40
+ORD-20260251,2026-12-08,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,1,145.00,0.00,0.00,3.20
+ORD-20260252,2026-12-06,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,3,145.00,34.80,0.00,3.20
+ORD-20260253,2026-11-29,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Norte,2,34.00,0.00,0.00,3.20
+ORD-20260254,2026-12-01,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Caribe,2,34.00,0.00,0.00,4.50
+ORD-20260255,2026-11-26,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Sur,1,92.00,4.60,6.00,3.20
+ORD-20260256,2026-11-16,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Norte,1,92.00,4.60,6.00,3.40
+ORD-20260257,2026-12-06,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Caribe,1,78.00,3.90,0.00,3.20
+ORD-20260258,2026-12-06,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,1,145.00,0.00,0.00,3.40
+ORD-20260259,2026-11-14,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo, centro ,1,189.00,15.12,0.00,3.20
+ORD-20260260,2026-12-02,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Centro,2,145.00,0.00,0.00,4.50
+ORD-20260261,2026-11-29,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Caribe,1,78.00,0.00,0.00,4.50
+ORD-20260262,2026-11-27,SKU-110,Mouse Ergonómico Vertical,Periféricos,App Móvil,Centro,2,68.00,0.00,0.00,3.40
+ORD-20260263,2026-11-26,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Sur,1,145.00,0.00,0.00,4.50
+ORD-20260264,2026-11-21,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Sur,1,92.00,0.00,6.00,4.50
+ORD-20260265,2026-11-27,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,ZONA_SUR,2,145.00,0.00,0.00,3.40
+ORD-20260266,2026-11-17,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Caribe,1,118.00,0.00,6.00,4.50
+ORD-20260267,2026-12-12,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Caribe,1,78.00,0.00,0.00,3.20
+ORD-20260268,2026-11-18,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Centro,1,118.00,0.00,6.00,4.50
+ORD-20260269,2026-12-08,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Norte,1,112.00,5.60,6.00,3.20
+ORD-20260270,2026-11-22,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Norte,1,64.00,5.12,6.00,3.20
+ORD-20260271,2026-11-25,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Norte,1,78.00,0.00,0.00,4.50
+ORD-20260272,2026-11-17,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Caribe,1,92.00,0.00,6.00,3.20
+ORD-20260273,2026-12-10,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Caribe,1,145.00,0.00,0.00,3.40
+ORD-20260274,2026-11-27,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Centro,1,64.00,0.00,6.00,3.40
+ORD-20260275,2026-11-15,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Sur,1,112.00,8.96,6.00,3.40
+ORD-20260276,2026-12-12,SKU-108,Soporte Ergonómico Aluminio,Oficina,App Móvil,Centro,2,58.00,0.00,6.00,3.40
+ORD-20260277,2026-11-25,SKU-110,Mouse Ergonómico Vertical,Periféricos,Web Directo,Centro,1,68.00,0.00,6.00,3.20
+ORD-20260278,2026-11-29,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Sur,2,92.00,0.00,0.00,4.50
+ORD-20260279,2026-12-02,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Marketplace,Sur,1,64.00,0.00,6.00,4.50
+ORD-20260280,2026-12-02,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Caribe,3,145.00,34.80,0.00,3.40
+ORD-20260281,2026-11-19,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Norte,1,92.00,7.36,6.00,3.20
+ORD-20260282,2026-11-19,SKU-110,Mouse Ergonómico Vertical,Periféricos,Web Directo,Caribe,1,68.00,5.44,6.00,3.20
+ORD-20260283,2026-11-25,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Caribe,1,34.00,0.00,0.00,3.20
+ORD-20260284,2026-12-04,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Sur,1,189.00,15.12,0.00,4.50
+ORD-20260285,2026-12-07,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Centro,1,34.00,2.72,0.00,4.50
+ORD-20260286,2026-11-24,SKU-110,Mouse Ergonómico Vertical,Periféricos,App Móvil,Caribe,1,68.00,3.40,6.00,3.40
+ORD-20260287,2026-12-12,SKU-111,Micrófono Condensador USB,Audio,App Móvil,Caribe,1,129.00,0.00,6.00,3.40
+ORD-20260288,2026-12-07,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Sur,2,145.00,14.50,0.00,4.50
+ORD-20260289,2026-12-02,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Caribe,1,34.00,0.00,0.00,3.20
+ORD-20260290,2026-12-12,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Sur,1,78.00,0.00,0.00,4.50
+ORD-20260291,2026-12-03,SKU-110,Mouse Ergonómico Vertical,Periféricos,Web Directo,Norte,1,68.00,0.00,6.00,3.20
+ORD-20260292,2026-11-23,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Norte,1,189.00,9.45,0.00,3.40
+ORD-20260293,2026-12-04,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Norte,1,112.00,0.00,6.00,3.20
+ORD-20260294,2026-12-12,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Norte,1,34.00,1.70,0.00,3.20
+ORD-20260295,2026-12-10,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Norte,1,118.00,0.00,6.00,3.40
+ORD-20260296,2026-11-15,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil, caribe ,1,64.00,3.20,6.00,3.40
+ORD-20260297,2026-12-06,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,1,145.00,11.60,0.00,3.40
+ORD-20260298,2026-11-20,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Marketplace,Norte,1,64.00,3.20,6.00,4.50
+ORD-20260299,2026-12-13,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Caribe,1,34.00,2.72,0.00,3.40
+ORD-20260300,2026-11-30,SKU-108,Soporte Ergonómico Aluminio,Oficina,App Móvil,Norte,1,58.00,4.64,6.00,3.40
+ORD-20260301,2026-12-09,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Centro,1,189.00,9.45,0.00,3.20
+ORD-20260302,2026-11-18,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Sur,1,112.00,0.00,6.00,3.20
+ORD-20260303,2026-11-14,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Sur,1,189.00,0.00,0.00,4.50
+ORD-20260304,2026-12-10,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Sur,1,189.00,9.45,0.00,3.20
+ORD-20260305,2026-12-10,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Caribe,1,145.00,7.25,0.00,3.40
+ORD-20260306,2026-11-20,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Marketplace,Centro,1,64.00,0.00,6.00,4.50
+ORD-20260307,2026-12-05,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,2,145.00,14.50,0.00,3.20
+ORD-20260308,2026-12-10,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Sur,1,34.00,2.72,0.00,3.20
+ORD-20260309,2026-11-22,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Sur,1,34.00,0.00,0.00,4.50
+ORD-20260310,2026-12-03,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Centro,2,64.00,6.40,6.00,3.40
+ORD-20260311,2026-12-05,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Sur,1,92.00,0.00,6.00,3.20
+ORD-20260312,2026-11-16,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Centro,1,189.00,0.00,0.00,3.20
+ORD-20260313,2026-12-09,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Centro,1,64.00,0.00,6.00,3.20
+ORD-20260314,2026-12-07,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,2,145.00,0.00,0.00,3.20
+ORD-20260315,2026-11-30,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Norte,1,189.00,0.00,0.00,3.40
+ORD-20260316,2026-11-19,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Caribe,1,129.00,0.00,6.00,3.20
+ORD-20260317,2026-12-02,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Caribe,1,189.00,15.12,0.00,4.50
+ORD-20260318,2026-12-11,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,ZONA_SUR,1,34.00,0.00,0.00,4.50
+ORD-20260319,2026-11-18,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Sur,1,189.00,0.00,0.00,3.40
+ORD-20260320,2026-12-08,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,2,145.00,14.50,0.00,3.20
+ORD-20260321,2026-11-14,SKU-110,Mouse Ergonómico Vertical,Periféricos,Web Directo,Sur,1,68.00,0.00,6.00,3.20
+ORD-20260322,2026-11-17,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Sur,1,78.00,0.00,0.00,4.50
+ORD-20260323,2026-11-24,SKU-112,Cargador GaN 100W Triple,Energía,Web Directo,Centro,1,54.00,2.70,6.00,3.20
+ORD-20260324,2026-12-02,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Norte,1,92.00,4.60,6.00,4.50
+ORD-20260325,2026-11-15,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Sur,1,34.00,1.70,0.00,3.40
+ORD-20260326,2026-12-05,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Sur,1,34.00,0.00,0.00,3.40
+ORD-20260327,2026-12-03,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Centro,1,145.00,0.00,0.00,3.20
+ORD-20260328,2026-11-23,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,3,145.00,21.75,0.00,3.40
+ORD-20260329,2026-12-05,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Caribe,1,92.00,0.00,6.00,3.20
+ORD-20260330,2026-11-15,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Centro,1,145.00,0.00,0.00,3.20
+ORD-20260331,2026-11-18,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Centro,1,34.00,2.72,0.00,3.20
+ORD-20260332,2026-11-26,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Centro,2,78.00,7.80,0.00,3.40
+ORD-20260333,2026-12-11,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace, sur ,2,145.00,14.50,0.00,4.50
+ORD-20260334,2026-12-12,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Norte,1,78.00,6.24,0.00,3.20
+ORD-20260335,2026-11-30,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Sur,1,92.00,0.00,6.00,3.40
+ORD-20260336,2026-12-01,SKU-110,Mouse Ergonómico Vertical,Periféricos,Marketplace,Sur,1,68.00,5.44,6.00,4.50
+ORD-20260337,2026-11-24,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Caribe,1,118.00,5.90,6.00,3.20
+ORD-20260338,2026-11-29,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Norte,1,78.00,0.00,0.00,3.40
+ORD-20260339,2026-12-03,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Caribe,1,34.00,1.70,0.00,3.40
+ORD-20260340,2026-12-08,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Centro,1,112.00,0.00,6.00,3.40
+ORD-20260341,2026-11-23,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Centro,1,92.00,4.60,6.00,4.50
+ORD-20260342,2026-11-20,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Caribe,1,118.00,0.00,6.00,3.20
+ORD-20260343,2026-12-02,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Caribe,1,145.00,11.60,0.00,3.40
+ORD-20260344,2026-11-29,SKU-111,Micrófono Condensador USB,Audio,App Móvil,Sur,2,129.00,0.00,0.00,3.40
+ORD-20260345,2026-11-24,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Centro,2,92.00,0.00,0.00,4.50
+ORD-20260346,2026-11-18,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Sur,1,78.00,6.24,0.00,3.20
+ORD-20260347,2026-12-03,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Caribe,2,34.00,0.00,0.00,3.20
+ORD-20260348,2026-12-01,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Sur,1,92.00,7.36,6.00,3.20
+ORD-20260349,2026-11-26,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Sur,1,145.00,0.00,0.00,4.50
+ORD-20260350,2026-11-23,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,1,118.00,9.44,6.00,3.20
+ORD-20260351,2026-11-26,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Sur,1,118.00,0.00,6.00,3.20
+ORD-20260352,2026-12-01,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Caribe,1,145.00,7.25,0.00,4.50
+ORD-20260353,2026-12-02,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Sur,1,92.00,0.00,6.00,4.50
+ORD-20260354,2026-11-15,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Centro,1,78.00,0.00,0.00,3.40
+ORD-20260355,2026-12-03,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Caribe,2,145.00,14.50,0.00,3.40
+ORD-20260356,2026-11-30,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,1,145.00,0.00,0.00,3.40
+ORD-20260357,2026-11-30,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Sur,1,92.00,0.00,6.00,3.40
+ORD-20260358,2026-11-21,SKU-111,Micrófono Condensador USB,Audio,Marketplace,Sur,1,129.00,0.00,6.00,4.50
+ORD-20260359,2026-12-09,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Centro,1,92.00,0.00,6.00,3.40
+ORD-20260360,2026-12-04,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Sur,2,145.00,14.50,0.00,4.50
+ORD-20260361,2026-12-04,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Norte,1,64.00,0.00,6.00,3.20
+ORD-20260362,2026-12-02,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Caribe,1,64.00,3.20,6.00,3.20
+ORD-20260363,2026-12-07,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Sur,1,112.00,0.00,6.00,3.40
+ORD-20260364,2026-12-13,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Centro,1,78.00,6.24,0.00,3.20
+ORD-20260365,2026-11-23,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Caribe,1,34.00,0.00,0.00,3.40
+ORD-20260366,2026-11-14,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Centro,1,112.00,0.00,6.00,3.20
+ORD-20260367,2026-12-11,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Norte,1,92.00,0.00,6.00,4.50
+ORD-20260368,2026-12-13,SKU-112,Cargador GaN 100W Triple,Energía,Web Directo,Centro,1,54.00,0.00,6.00,3.20
+ORD-20260369,2026-12-05,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Norte,1,34.00,0.00,0.00,4.50
+ORD-20260370,2026-12-02,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo, caribe ,2,112.00,0.00,0.00,3.20
+ORD-20260371,2026-11-25,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,ZONA_CARIBE,3,145.00,0.00,0.00,3.20
+ORD-20260372,2026-12-11,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Caribe,1,64.00,0.00,6.00,3.40
+ORD-20260373,2026-12-02,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Sur,1,112.00,0.00,6.00,3.20
+ORD-20260374,2026-11-21,SKU-110,Mouse Ergonómico Vertical,Periféricos,Web Directo,Sur,2,68.00,10.88,6.00,3.20
+ORD-20260375,2026-12-09,SKU-112,Cargador GaN 100W Triple,Energía,Web Directo,Sur,1,54.00,0.00,6.00,3.20
+ORD-20260376,2026-11-29,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Norte,1,129.00,0.00,6.00,3.20
+ORD-20260377,2026-12-13,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Norte,2,92.00,14.72,0.00,3.20
+ORD-20260378,2026-11-19,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Centro,1,78.00,0.00,0.00,4.50
+ORD-20260379,2026-12-10,SKU-110,Mouse Ergonómico Vertical,Periféricos,App Móvil,Centro,1,68.00,5.44,6.00,3.40
+ORD-20260380,2026-11-20,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Centro,2,145.00,0.00,0.00,4.50
+ORD-20260381,2026-11-20,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Sur,1,112.00,0.00,6.00,3.20
+ORD-20260382,2026-11-18,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Sur,1,145.00,11.60,0.00,4.50
+ORD-20260383,2026-11-23,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Norte,1,129.00,6.45,6.00,3.20
+ORD-20260384,2026-11-19,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Centro,1,112.00,5.60,6.00,3.40
+ORD-20260385,2026-11-20,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Caribe,1,92.00,7.36,6.00,4.50
+ORD-20260386,2026-12-01,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Norte,1,92.00,7.36,6.00,3.20
+ORD-20260387,2026-11-30,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Caribe,1,78.00,3.90,0.00,3.20
+ORD-20260388,2026-12-10,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Norte,1,34.00,0.00,0.00,3.20
+ORD-20260389,2026-11-20,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Caribe,1,145.00,11.60,0.00,3.40
+ORD-20260390,2026-12-02,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Caribe,1,118.00,0.00,6.00,3.20
+ORD-20260391,2026-11-29,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Centro,1,118.00,9.44,6.00,4.50
+ORD-20260392,2026-11-21,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Sur,1,78.00,3.90,0.00,3.20
+ORD-20260393,2026-11-19,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Sur,1,78.00,3.90,0.00,4.50
+ORD-20260394,2026-12-03,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,3,145.00,34.80,0.00,3.40
+ORD-20260395,2026-11-20,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Caribe,1,64.00,5.12,6.00,3.20
+ORD-20260396,2026-11-21,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Caribe,1,34.00,1.70,0.00,3.20
+ORD-20260397,2026-12-06,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Norte,1,145.00,11.60,0.00,4.50
+ORD-20260398,2026-11-28,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Sur,1,129.00,0.00,6.00,3.20
+ORD-20260399,2026-11-22,SKU-110,Mouse Ergonómico Vertical,Periféricos,App Móvil,Caribe,1,68.00,3.40,6.00,3.40
+ORD-20260400,2026-12-12,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Norte,1,112.00,0.00,6.00,3.20
+ORD-20260401,2026-11-14,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Centro,1,34.00,0.00,0.00,3.20
+ORD-20260402,2026-12-02,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Caribe,1,118.00,5.90,6.00,4.50
+ORD-20260403,2026-11-20,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Marketplace,Caribe,1,64.00,0.00,6.00,4.50
+ORD-20260404,2026-12-11,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Norte,1,92.00,4.60,6.00,3.40
+ORD-20260405,2026-12-08,SKU-110,Mouse Ergonómico Vertical,Periféricos,App Móvil,Centro,1,68.00,0.00,6.00,3.40
+ORD-20260406,2026-11-26,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Sur,1,64.00,5.12,6.00,3.20
+ORD-20260407,2026-11-25,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo, centro ,1,112.00,5.60,6.00,3.20
+ORD-20260408,2026-12-06,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Centro,1,58.00,4.64,6.00,3.20
+ORD-20260409,2026-12-09,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,1,118.00,0.00,6.00,3.20
+ORD-20260410,2026-12-11,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Sur,1,34.00,0.00,0.00,3.40
+ORD-20260411,2026-11-20,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Centro,1,64.00,0.00,6.00,3.20
+ORD-20260412,2026-11-27,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,3,145.00,34.80,0.00,3.20
+ORD-20260413,2026-12-07,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Norte,1,78.00,0.00,0.00,3.20
+ORD-20260414,2026-12-02,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Caribe,1,78.00,0.00,0.00,3.20
+ORD-20260415,2026-12-08,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Marketplace,Centro,1,64.00,3.20,6.00,4.50
+ORD-20260416,2026-12-07,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Norte,1,34.00,0.00,0.00,3.20
+ORD-20260417,2026-11-17,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Norte,1,118.00,0.00,6.00,4.50
+ORD-20260418,2026-12-10,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Norte,1,118.00,5.90,6.00,4.50
+ORD-20260419,2026-12-06,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Sur,1,92.00,7.36,6.00,3.40
+ORD-20260420,2026-11-16,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Centro,1,78.00,0.00,0.00,3.20
+ORD-20260421,2026-11-14,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Sur,1,34.00,1.70,0.00,3.20
+ORD-20260422,2026-11-27,SKU-110,Mouse Ergonómico Vertical,Periféricos,App Móvil,Centro,1,68.00,3.40,6.00,3.40
+ORD-20260423,2026-12-08,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Sur,1,58.00,4.64,6.00,3.20
+ORD-20260424,2026-11-17,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,ZONA_SUR,1,34.00,0.00,0.00,3.40
+ORD-20260425,2026-11-17,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Norte,1,189.00,0.00,0.00,3.20
+ORD-20260426,2026-11-29,SKU-112,Cargador GaN 100W Triple,Energía,Web Directo,Centro,1,54.00,0.00,6.00,3.20
+ORD-20260427,2026-12-12,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Caribe,2,64.00,0.00,6.00,3.20
+ORD-20260428,2026-12-07,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Centro,2,58.00,0.00,6.00,3.20
+ORD-20260429,2026-11-30,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,1,145.00,0.00,0.00,3.20
+ORD-20260430,2026-11-14,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Sur,1,145.00,0.00,0.00,4.50
+ORD-20260431,2026-11-25,SKU-108,Soporte Ergonómico Aluminio,Oficina,App Móvil,Centro,1,58.00,0.00,6.00,3.40
+ORD-20260432,2026-11-18,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Caribe,1,34.00,2.72,0.00,3.20
+ORD-20260433,2026-11-14,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Sur,1,34.00,1.70,0.00,4.50
+ORD-20260434,2026-11-19,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Centro,1,92.00,7.36,6.00,4.50
+ORD-20260435,2026-12-10,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Centro,1,118.00,5.90,6.00,3.40
+ORD-20260436,2026-11-21,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Norte,2,189.00,0.00,0.00,4.50
+ORD-20260437,2026-11-27,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Norte,1,34.00,0.00,0.00,3.20
+ORD-20260438,2026-12-02,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Sur,1,34.00,2.72,0.00,3.40
+ORD-20260439,2026-12-13,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,2,118.00,0.00,0.00,3.20
+ORD-20260440,2026-11-15,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Centro,1,64.00,0.00,6.00,3.20
+ORD-20260441,2026-12-01,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Norte,1,78.00,0.00,0.00,3.40
+ORD-20260442,2026-12-05,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Sur,2,92.00,0.00,0.00,3.20
+ORD-20260443,2026-11-28,SKU-111,Micrófono Condensador USB,Audio,Marketplace,Caribe,1,129.00,0.00,6.00,4.50
+ORD-20260444,2026-12-02,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil, centro ,1,92.00,0.00,6.00,3.40
+ORD-20260445,2026-11-23,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Centro,2,112.00,0.00,0.00,3.20
+ORD-20260446,2026-12-13,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Centro,2,112.00,0.00,0.00,3.20
+ORD-20260447,2026-11-22,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Marketplace,Norte,1,64.00,0.00,6.00,4.50
+ORD-20260448,2026-12-10,SKU-110,Mouse Ergonómico Vertical,Periféricos,App Móvil,Sur,1,68.00,5.44,6.00,3.40
+ORD-20260449,2026-12-10,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Caribe,1,78.00,6.24,0.00,4.50
+ORD-20260450,2026-11-24,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Norte,1,92.00,0.00,6.00,3.20
+ORD-20260451,2026-11-16,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,1,118.00,0.00,6.00,3.20
+ORD-20260452,2026-11-30,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Sur,1,78.00,0.00,0.00,3.40
+ORD-20260453,2026-11-30,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Norte,1,118.00,9.44,6.00,3.20
+ORD-20260454,2026-11-25,SKU-106,Cámara Web 4K Enfoque Auto,Video,Marketplace,Norte,1,112.00,8.96,6.00,4.50
+ORD-20260455,2026-12-10,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Sur,1,118.00,0.00,6.00,3.40
+ORD-20260456,2026-12-10,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Centro,1,189.00,9.45,0.00,3.20
+ORD-20260457,2026-12-08,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,1,118.00,0.00,6.00,3.20
+ORD-20260458,2026-11-23,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Sur,1,118.00,0.00,6.00,3.20
+ORD-20260459,2026-11-17,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,2,145.00,14.50,0.00,3.20
+ORD-20260460,2026-11-28,SKU-106,Cámara Web 4K Enfoque Auto,Video,Marketplace,Sur,1,112.00,0.00,6.00,4.50
+ORD-20260461,2026-11-23,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Caribe,1,118.00,0.00,6.00,4.50
+ORD-20260462,2026-11-22,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,1,118.00,5.90,6.00,3.20
+ORD-20260463,2026-11-21,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Centro,1,112.00,5.60,6.00,3.40
+ORD-20260464,2026-11-20,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Centro,1,64.00,0.00,6.00,3.40
+ORD-20260465,2026-12-13,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Norte,2,145.00,0.00,0.00,3.40
+ORD-20260466,2026-11-27,SKU-111,Micrófono Condensador USB,Audio,Marketplace,Centro,1,129.00,0.00,6.00,4.50
+ORD-20260467,2026-12-03,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Sur,1,112.00,0.00,6.00,3.40
+ORD-20260468,2026-12-11,SKU-106,Cámara Web 4K Enfoque Auto,Video,Marketplace,Sur,1,112.00,5.60,6.00,4.50
+ORD-20260469,2026-11-14,SKU-111,Micrófono Condensador USB,Audio,App Móvil,Caribe,1,129.00,0.00,6.00,3.40
+ORD-20260470,2026-11-29,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Caribe,2,34.00,0.00,0.00,3.20
+ORD-20260471,2026-12-07,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Centro,1,112.00,0.00,6.00,3.40
+ORD-20260472,2026-11-21,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Centro,1,92.00,7.36,6.00,3.40
+ORD-20260473,2026-11-23,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Centro,1,58.00,0.00,6.00,3.20
+ORD-20260474,2026-12-07,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Norte,1,92.00,7.36,6.00,4.50
+ORD-20260475,2026-12-12,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Centro,1,34.00,0.00,0.00,3.20
+ORD-20260476,2026-11-16,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Centro,1,92.00,0.00,6.00,3.40
+ORD-20260477,2026-12-05,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Marketplace,ZONA_NORTE,1,64.00,0.00,6.00,4.50
+ORD-20260478,2026-11-19,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Centro,1,145.00,0.00,0.00,3.40
+ORD-20260479,2026-11-29,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Sur,1,118.00,0.00,6.00,3.20
+ORD-20260480,2026-12-01,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Norte,1,64.00,0.00,6.00,3.20
+ORD-20260481,2026-12-13,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo, centro ,3,145.00,0.00,0.00,3.20
+ORD-20260482,2026-11-28,SKU-108,Soporte Ergonómico Aluminio,Oficina,Marketplace,Centro,1,58.00,0.00,6.00,4.50
+ORD-20260483,2026-11-16,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Norte,1,189.00,15.12,0.00,3.20
+ORD-20260484,2026-12-07,SKU-112,Cargador GaN 100W Triple,Energía,App Móvil,Centro,1,54.00,4.32,6.00,3.40
+ORD-20260485,2026-11-22,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Caribe,1,92.00,7.36,6.00,3.20
+ORD-20260486,2026-11-21,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Caribe,1,34.00,0.00,0.00,3.20
+ORD-20260487,2026-11-24,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Caribe,1,189.00,0.00,0.00,3.40
+ORD-20260488,2026-11-24,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Sur,1,189.00,0.00,0.00,3.20
+ORD-20260489,2026-12-09,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Centro,1,145.00,11.60,0.00,3.20
+ORD-20260490,2026-11-30,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Sur,1,189.00,0.00,0.00,3.40
+ORD-20260491,2026-11-18,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Norte,2,189.00,0.00,0.00,3.40
+ORD-20260492,2026-11-24,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Centro,1,34.00,0.00,0.00,4.50
+ORD-20260493,2026-11-25,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Sur,2,58.00,0.00,6.00,3.20
+ORD-20260494,2026-12-07,SKU-110,Mouse Ergonómico Vertical,Periféricos,Marketplace,Centro,1,68.00,0.00,6.00,4.50
+ORD-20260495,2026-11-15,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Sur,1,92.00,0.00,6.00,3.20
+ORD-20260496,2026-12-08,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Sur,1,34.00,0.00,0.00,3.20
+ORD-20260497,2026-11-22,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,1,145.00,11.60,0.00,3.40
+ORD-20260498,2026-11-23,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Centro,1,112.00,5.60,6.00,3.20
+ORD-20260499,2026-11-19,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Caribe,1,34.00,1.70,0.00,3.40
+ORD-20260500,2026-12-09,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Caribe,1,92.00,0.00,6.00,3.20
+ORD-20260501,2026-12-05,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Caribe,1,34.00,0.00,0.00,4.50
+ORD-20260502,2026-12-13,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Caribe,2,34.00,0.00,0.00,3.20
+ORD-20260503,2026-12-02,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Centro,2,145.00,0.00,0.00,4.50
+ORD-20260504,2026-11-27,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Centro,1,118.00,0.00,6.00,3.40
+ORD-20260505,2026-11-24,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Norte,1,92.00,7.36,6.00,3.20
+ORD-20260506,2026-12-10,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Centro,1,78.00,6.24,0.00,3.40
+ORD-20260507,2026-12-10,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Sur,2,145.00,0.00,0.00,4.50
+ORD-20260508,2026-11-24,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Sur,1,189.00,9.45,0.00,4.50
+ORD-20260509,2026-11-30,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Norte,1,78.00,6.24,0.00,3.20
+ORD-20260510,2026-12-11,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,2,145.00,14.50,0.00,3.40
+ORD-20260511,2026-12-13,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Centro,1,78.00,0.00,0.00,4.50
+ORD-20260512,2026-11-18,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,1,145.00,11.60,0.00,3.20
+ORD-20260513,2026-11-28,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Norte,1,78.00,3.90,0.00,3.20
+ORD-20260514,2026-12-02,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Caribe,1,78.00,0.00,0.00,3.40
+ORD-20260515,2026-12-11,SKU-112,Cargador GaN 100W Triple,Energía,Web Directo,Sur,1,54.00,4.32,6.00,3.20
+ORD-20260516,2026-12-04,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Sur,1,92.00,7.36,6.00,4.50
+ORD-20260517,2026-11-24,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Caribe,1,78.00,0.00,0.00,3.20
+ORD-20260518,2026-12-02,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace, norte ,3,145.00,34.80,0.00,4.50
+ORD-20260519,2026-11-22,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Sur,1,118.00,0.00,6.00,3.20
+ORD-20260520,2026-12-09,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Sur,1,118.00,9.44,6.00,3.20
+ORD-20260521,2026-12-10,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Sur,3,145.00,0.00,0.00,4.50
+ORD-20260522,2026-12-10,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Centro,1,145.00,11.60,0.00,3.20
+ORD-20260523,2026-12-11,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Centro,1,78.00,0.00,0.00,3.20
+ORD-20260524,2026-11-27,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Sur,1,112.00,0.00,6.00,3.20
+ORD-20260525,2026-11-20,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Sur,2,92.00,0.00,0.00,3.20
+ORD-20260526,2026-11-25,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,1,118.00,0.00,6.00,3.20
+ORD-20260527,2026-12-04,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Caribe,1,145.00,7.25,0.00,3.40
+ORD-20260528,2026-12-06,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,1,118.00,5.90,6.00,3.20
+ORD-20260529,2026-11-24,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Sur,1,118.00,5.90,6.00,3.20
+ORD-20260530,2026-11-16,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,ZONA_CARIBE,1,92.00,4.60,6.00,3.20
+ORD-20260531,2026-11-17,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Norte,2,145.00,0.00,0.00,4.50
+ORD-20260532,2026-11-22,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,1,145.00,7.25,0.00,3.20
+ORD-20260533,2026-12-01,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Centro,1,118.00,0.00,6.00,4.50
+ORD-20260534,2026-11-15,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Caribe,1,34.00,0.00,0.00,3.40
+ORD-20260535,2026-12-01,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,1,145.00,0.00,0.00,3.40
+ORD-20260536,2026-12-07,SKU-112,Cargador GaN 100W Triple,Energía,Marketplace,Norte,1,54.00,0.00,6.00,4.50
+ORD-20260537,2026-11-15,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Sur,1,189.00,15.12,0.00,3.20
+ORD-20260538,2026-11-21,SKU-111,Micrófono Condensador USB,Audio,App Móvil,Norte,1,129.00,6.45,6.00,3.40
+ORD-20260539,2026-11-19,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Caribe,1,34.00,2.72,0.00,3.20
+ORD-20260540,2026-12-03,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Norte,1,58.00,2.90,6.00,3.20
+ORD-20260541,2026-12-09,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Norte,1,118.00,0.00,6.00,3.20
+ORD-20260542,2026-11-21,SKU-111,Micrófono Condensador USB,Audio,Marketplace,Norte,1,129.00,10.32,6.00,4.50
+ORD-20260543,2026-11-19,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Sur,1,129.00,6.45,6.00,3.20
+ORD-20260544,2026-11-21,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Sur,1,129.00,6.45,6.00,3.20
+ORD-20260545,2026-11-14,SKU-106,Cámara Web 4K Enfoque Auto,Video,Marketplace,Norte,2,112.00,17.92,0.00,4.50
+ORD-20260546,2026-12-04,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Centro,1,34.00,1.70,0.00,4.50
+ORD-20260547,2026-11-23,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Centro,1,118.00,5.90,6.00,4.50
+ORD-20260548,2026-11-14,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Norte,2,92.00,14.72,0.00,3.40
+ORD-20260549,2026-11-17,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Norte,1,189.00,9.45,0.00,4.50
+ORD-20260550,2026-11-18,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Sur,1,118.00,5.90,6.00,3.20
+ORD-20260551,2026-11-15,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Norte,1,34.00,1.70,0.00,4.50
+ORD-20260552,2026-12-09,SKU-108,Soporte Ergonómico Aluminio,Oficina,App Móvil,Caribe,2,58.00,9.28,6.00,3.40
+ORD-20260553,2026-11-20,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Caribe,1,112.00,0.00,6.00,3.40
+ORD-20260554,2026-11-27,SKU-112,Cargador GaN 100W Triple,Energía,Marketplace,Norte,1,54.00,0.00,6.00,4.50
+ORD-20260555,2026-11-28,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil, norte ,1,92.00,4.60,6.00,3.40
+ORD-20260556,2026-11-14,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Centro,1,92.00,7.36,6.00,4.50
+ORD-20260557,2026-12-09,SKU-110,Mouse Ergonómico Vertical,Periféricos,Web Directo,Sur,1,68.00,0.00,6.00,3.20
+ORD-20260558,2026-12-03,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Sur,1,92.00,0.00,6.00,3.20
+ORD-20260559,2026-11-15,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,2,145.00,0.00,0.00,3.20
+ORD-20260560,2026-11-21,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Sur,1,92.00,0.00,6.00,4.50
+ORD-20260561,2026-11-27,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Norte,1,189.00,15.12,0.00,3.40
+ORD-20260562,2026-11-28,SKU-106,Cámara Web 4K Enfoque Auto,Video,Marketplace,Sur,2,112.00,0.00,0.00,4.50
+ORD-20260563,2026-11-16,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,2,145.00,0.00,0.00,3.40
+ORD-20260564,2026-12-13,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,1,145.00,0.00,0.00,3.40
+ORD-20260565,2026-12-04,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Sur,1,189.00,9.45,0.00,4.50
+ORD-20260566,2026-12-02,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,1,145.00,7.25,0.00,3.20
+ORD-20260567,2026-12-13,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,1,145.00,0.00,0.00,3.20
+ORD-20260568,2026-12-01,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Caribe,2,34.00,3.40,0.00,3.20
+ORD-20260569,2026-11-29,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Caribe,2,58.00,9.28,6.00,3.20
+ORD-20260570,2026-12-08,SKU-112,Cargador GaN 100W Triple,Energía,App Móvil,Sur,1,54.00,2.70,6.00,3.40
+ORD-20260571,2026-12-01,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Norte,2,145.00,0.00,0.00,3.20
+ORD-20260572,2026-12-09,SKU-111,Micrófono Condensador USB,Audio,App Móvil,Centro,1,129.00,6.45,6.00,3.40
+ORD-20260573,2026-11-24,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Centro,1,112.00,5.60,6.00,3.40
+ORD-20260574,2026-11-25,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Caribe,2,189.00,18.90,0.00,3.20
+ORD-20260575,2026-12-12,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Caribe,1,78.00,0.00,0.00,3.40
+ORD-20260576,2026-11-16,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Sur,1,129.00,0.00,6.00,3.20
+ORD-20260577,2026-12-10,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Centro,1,78.00,6.24,0.00,4.50
+ORD-20260578,2026-11-18,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Caribe,2,118.00,0.00,0.00,3.20
+ORD-20260579,2026-12-08,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Caribe,1,189.00,15.12,0.00,3.40
+ORD-20260580,2026-12-06,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Centro,1,64.00,0.00,6.00,3.20
+ORD-20260581,2026-11-19,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Sur,2,145.00,0.00,0.00,4.50
+ORD-20260582,2026-12-03,SKU-108,Soporte Ergonómico Aluminio,Oficina,Marketplace,Centro,2,58.00,0.00,6.00,4.50
+ORD-20260583,2026-12-10,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,ZONA_CENTRO,1,145.00,7.25,0.00,4.50
+ORD-20260584,2026-12-10,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Caribe,1,118.00,9.44,6.00,4.50
+ORD-20260585,2026-12-13,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,3,145.00,0.00,0.00,3.20
+ORD-20260586,2026-12-08,SKU-112,Cargador GaN 100W Triple,Energía,App Móvil,Norte,1,54.00,0.00,6.00,3.40
+ORD-20260587,2026-11-20,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Norte,2,145.00,0.00,0.00,4.50
+ORD-20260588,2026-12-09,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Sur,1,34.00,0.00,0.00,4.50
+ORD-20260589,2026-11-20,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Norte,1,112.00,0.00,6.00,3.20
+ORD-20260590,2026-12-11,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Sur,1,92.00,0.00,6.00,3.40
+ORD-20260591,2026-11-23,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Sur,1,118.00,0.00,6.00,3.40
+ORD-20260592,2026-11-28,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace, norte ,1,34.00,1.70,0.00,4.50
+ORD-20260593,2026-11-17,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Centro,1,92.00,0.00,6.00,3.20
+ORD-20260594,2026-11-23,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Caribe,1,34.00,1.70,0.00,3.20
+ORD-20260595,2026-11-25,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Caribe,1,118.00,5.90,6.00,3.20
+ORD-20260596,2026-11-17,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Caribe,1,58.00,0.00,6.00,3.20
+ORD-20260597,2026-11-27,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Centro,1,34.00,0.00,0.00,3.40
+ORD-20260598,2026-12-03,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Caribe,1,129.00,6.45,6.00,3.20
+ORD-20260599,2026-12-07,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Norte,2,145.00,14.50,0.00,4.50
+ORD-20260600,2026-11-16,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Sur,1,34.00,0.00,0.00,3.20
+ORD-20260601,2026-12-01,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Caribe,1,92.00,0.00,6.00,3.20
+ORD-20260602,2026-11-19,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Caribe,1,112.00,5.60,6.00,3.40
+ORD-20260603,2026-12-01,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Sur,1,34.00,2.72,0.00,4.50
+ORD-20260604,2026-11-23,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Norte,1,189.00,0.00,0.00,4.50
+ORD-20260605,2026-11-17,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Caribe,1,78.00,0.00,0.00,3.20
+ORD-20260606,2026-11-17,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Norte,1,189.00,9.45,0.00,3.20
+ORD-20260607,2026-11-14,SKU-112,Cargador GaN 100W Triple,Energía,App Móvil,Centro,1,54.00,2.70,6.00,3.40
+ORD-20260608,2026-12-05,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Sur,1,189.00,9.45,0.00,3.20
+ORD-20260609,2026-11-22,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,1,145.00,0.00,0.00,3.20
+ORD-20260610,2026-11-16,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Sur,1,34.00,2.72,0.00,3.20
+ORD-20260611,2026-11-19,SKU-110,Mouse Ergonómico Vertical,Periféricos,Web Directo,Sur,1,68.00,3.40,6.00,3.20
+ORD-20260612,2026-12-04,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Sur,1,92.00,7.36,6.00,3.20
+ORD-20260613,2026-11-18,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Sur,2,58.00,0.00,6.00,3.20
+ORD-20260614,2026-11-22,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Centro,1,34.00,0.00,0.00,3.20
+ORD-20260615,2026-11-27,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Norte,1,34.00,0.00,0.00,3.20
+ORD-20260616,2026-12-07,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Norte,2,92.00,14.72,0.00,3.20
+ORD-20260617,2026-12-12,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,2,145.00,0.00,0.00,3.20
+ORD-20260618,2026-12-03,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Caribe,1,145.00,7.25,0.00,3.40
+ORD-20260619,2026-11-28,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Caribe,1,78.00,0.00,0.00,3.40
+ORD-20260620,2026-12-13,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,1,145.00,11.60,0.00,3.20
+ORD-20260621,2026-12-04,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Centro,1,129.00,0.00,6.00,3.20
+ORD-20260622,2026-12-13,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Norte,2,118.00,0.00,0.00,3.20
+ORD-20260623,2026-12-08,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Caribe,1,34.00,1.70,0.00,3.20
+ORD-20260624,2026-12-13,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Caribe,1,64.00,0.00,6.00,3.40
+ORD-20260625,2026-11-15,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Centro,1,34.00,0.00,0.00,3.40
+ORD-20260626,2026-11-21,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Caribe,2,92.00,14.72,0.00,4.50
+ORD-20260627,2026-11-18,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Sur,2,118.00,0.00,0.00,4.50
+ORD-20260628,2026-11-21,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Norte,2,145.00,0.00,0.00,3.40
+ORD-20260629,2026-11-15,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo, centro ,1,78.00,0.00,0.00,3.20
+ORD-20260630,2026-12-13,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Sur,1,92.00,0.00,6.00,3.40
+ORD-20260631,2026-11-18,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Norte,1,78.00,0.00,0.00,4.50
+ORD-20260632,2026-11-21,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Caribe,1,112.00,5.60,6.00,3.40
+ORD-20260633,2026-11-20,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Caribe,1,34.00,0.00,0.00,3.20
+ORD-20260634,2026-12-03,SKU-111,Micrófono Condensador USB,Audio,App Móvil,Caribe,1,129.00,0.00,6.00,3.40
+ORD-20260635,2026-12-12,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Sur,1,112.00,0.00,6.00,3.40
+ORD-20260636,2026-11-22,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,ZONA_NORTE,1,145.00,0.00,0.00,4.50
+ORD-20260637,2026-12-08,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Centro,1,129.00,6.45,6.00,3.20
+ORD-20260638,2026-11-28,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Centro,1,145.00,0.00,0.00,3.20
+ORD-20260639,2026-11-25,SKU-112,Cargador GaN 100W Triple,Energía,Web Directo,Sur,1,54.00,0.00,6.00,3.20
+ORD-20260640,2026-12-07,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Centro,2,92.00,14.72,0.00,3.40
+ORD-20260641,2026-11-16,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,1,118.00,0.00,6.00,3.20
+ORD-20260642,2026-11-17,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Marketplace,Norte,1,64.00,3.20,6.00,4.50
+ORD-20260643,2026-11-15,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Caribe,1,34.00,2.72,0.00,3.40
+ORD-20260644,2026-11-15,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Centro,1,58.00,0.00,6.00,3.20
+ORD-20260645,2026-11-20,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Caribe,1,145.00,0.00,0.00,4.50
+ORD-20260646,2026-12-12,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Centro,1,34.00,2.72,0.00,4.50
+ORD-20260647,2026-11-27,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,1,145.00,7.25,0.00,3.20
+ORD-20260648,2026-11-30,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Sur,1,34.00,1.70,0.00,3.20
+ORD-20260649,2026-11-30,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Sur,1,78.00,6.24,0.00,4.50
+ORD-20260650,2026-11-25,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Norte,1,118.00,5.90,6.00,3.20
+ORD-20260651,2026-12-06,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Sur,1,189.00,15.12,0.00,3.40
+ORD-20260652,2026-11-16,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Sur,2,58.00,9.28,6.00,3.20
+ORD-20260653,2026-12-05,SKU-111,Micrófono Condensador USB,Audio,App Móvil,Sur,1,129.00,10.32,6.00,3.40
+ORD-20260654,2026-11-16,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Norte,1,145.00,0.00,0.00,3.20
+ORD-20260655,2026-12-10,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Sur,1,112.00,5.60,6.00,3.20
+ORD-20260656,2026-11-29,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Caribe,1,92.00,7.36,6.00,3.20
+ORD-20260657,2026-12-06,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Centro,1,78.00,6.24,0.00,3.40
+ORD-20260658,2026-12-03,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Caribe,2,129.00,0.00,0.00,3.20
+ORD-20260659,2026-12-04,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Centro,1,78.00,0.00,0.00,4.50
+ORD-20260660,2026-11-28,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Norte,2,118.00,18.88,0.00,3.20
+ORD-20260661,2026-11-26,SKU-111,Micrófono Condensador USB,Audio,App Móvil,Caribe,1,129.00,6.45,6.00,3.40
+ORD-20260662,2026-11-16,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Centro,1,34.00,0.00,0.00,3.40
+ORD-20260663,2026-11-15,SKU-112,Cargador GaN 100W Triple,Energía,App Móvil,Centro,1,54.00,0.00,6.00,3.40
+ORD-20260664,2026-11-21,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,1,145.00,0.00,0.00,3.20
+ORD-20260665,2026-12-11,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Sur,1,92.00,4.60,6.00,4.50
+ORD-20260666,2026-12-03,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo, caribe ,2,58.00,0.00,6.00,3.20
+ORD-20260667,2026-11-23,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Caribe,1,34.00,0.00,0.00,4.50
+ORD-20260668,2026-11-27,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Norte,2,58.00,0.00,6.00,3.20
+ORD-20260669,2026-12-05,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Sur,1,118.00,0.00,6.00,4.50
+ORD-20260670,2026-11-30,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Centro,1,58.00,0.00,6.00,3.20
+ORD-20260671,2026-11-19,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Centro,1,78.00,0.00,0.00,4.50
+ORD-20260672,2026-12-12,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Centro,1,92.00,7.36,6.00,3.40
+ORD-20260673,2026-11-22,SKU-110,Mouse Ergonómico Vertical,Periféricos,Web Directo,Sur,1,68.00,0.00,6.00,3.20
+ORD-20260674,2026-12-12,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Marketplace,Sur,1,64.00,0.00,6.00,4.50
+ORD-20260675,2026-11-30,SKU-112,Cargador GaN 100W Triple,Energía,App Móvil,Centro,1,54.00,4.32,6.00,3.40
+ORD-20260676,2026-12-07,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Centro,1,78.00,0.00,0.00,4.50
+ORD-20260677,2026-12-02,SKU-108,Soporte Ergonómico Aluminio,Oficina,Marketplace,Centro,2,58.00,9.28,6.00,4.50
+ORD-20260678,2026-11-21,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Centro,1,189.00,0.00,0.00,3.40
+ORD-20260679,2026-11-20,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Centro,1,64.00,3.20,6.00,3.40
+ORD-20260680,2026-11-16,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Centro,1,78.00,3.90,0.00,3.40
+ORD-20260681,2026-11-29,SKU-108,Soporte Ergonómico Aluminio,Oficina,App Móvil,Centro,1,58.00,2.90,6.00,3.40
+ORD-20260682,2026-11-20,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Norte,1,92.00,0.00,6.00,3.40
+ORD-20260683,2026-11-30,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,3,145.00,21.75,0.00,3.20
+ORD-20260684,2026-11-20,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Sur,1,118.00,0.00,6.00,3.40
+ORD-20260685,2026-11-24,SKU-108,Soporte Ergonómico Aluminio,Oficina,App Móvil,Centro,1,58.00,0.00,6.00,3.40
+ORD-20260686,2026-12-07,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Sur,1,189.00,0.00,0.00,3.20
+ORD-20260687,2026-12-11,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Norte,2,145.00,0.00,0.00,4.50
+ORD-20260688,2026-12-01,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Norte,1,112.00,5.60,6.00,3.20
+ORD-20260689,2026-11-14,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,ZONA_NORTE,2,118.00,18.88,0.00,4.50
+ORD-20260690,2026-11-29,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Norte,1,64.00,5.12,6.00,3.20
+ORD-20260691,2026-11-23,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,1,145.00,7.25,0.00,3.20
+ORD-20260692,2026-11-18,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Centro,1,78.00,0.00,0.00,4.50
+ORD-20260693,2026-12-08,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Caribe,1,92.00,7.36,6.00,3.20
+ORD-20260694,2026-12-01,SKU-111,Micrófono Condensador USB,Audio,App Móvil,Sur,1,129.00,0.00,6.00,3.40
+ORD-20260695,2026-11-18,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Caribe,1,78.00,3.90,0.00,3.40
+ORD-20260696,2026-12-03,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Caribe,1,189.00,9.45,0.00,4.50
+ORD-20260697,2026-11-20,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Centro,1,112.00,8.96,6.00,3.40
+ORD-20260698,2026-11-22,SKU-110,Mouse Ergonómico Vertical,Periféricos,Marketplace,Norte,1,68.00,0.00,6.00,4.50
+ORD-20260699,2026-11-24,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Centro,1,189.00,0.00,0.00,3.20
+ORD-20260700,2026-11-27,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Sur,1,112.00,0.00,6.00,3.20
+ORD-20260701,2026-11-28,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Sur,1,34.00,0.00,0.00,4.50
+ORD-20260702,2026-11-25,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Centro,1,129.00,0.00,6.00,3.20
+ORD-20260703,2026-12-09,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo, centro ,1,34.00,0.00,0.00,3.20
+ORD-20260704,2026-12-10,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Norte,1,34.00,0.00,0.00,3.40
+ORD-20260705,2026-11-19,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Centro,1,145.00,11.60,0.00,3.20
+ORD-20260706,2026-12-05,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Caribe,2,145.00,23.20,0.00,3.40
+ORD-20260707,2026-11-15,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Centro,2,64.00,0.00,6.00,3.20
+ORD-20260708,2026-11-21,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,2,145.00,14.50,0.00,3.20
+ORD-20260709,2026-11-27,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Caribe,1,129.00,0.00,6.00,3.20
+ORD-20260710,2026-12-04,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Caribe,1,129.00,0.00,6.00,3.20
+ORD-20260711,2026-12-08,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Centro,1,112.00,0.00,6.00,3.20
+ORD-20260712,2026-12-06,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Centro,3,145.00,0.00,0.00,3.20
+ORD-20260713,2026-11-23,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Centro,1,64.00,5.12,6.00,3.20
+ORD-20260714,2026-12-12,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Norte,1,112.00,0.00,6.00,3.40
+ORD-20260715,2026-12-06,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Caribe,1,145.00,11.60,0.00,3.40
+ORD-20260716,2026-11-18,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Centro,2,189.00,0.00,0.00,4.50
+ORD-20260717,2026-11-24,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Caribe,1,189.00,0.00,0.00,3.40
+ORD-20260718,2026-11-20,SKU-112,Cargador GaN 100W Triple,Energía,Web Directo,Sur,1,54.00,0.00,6.00,3.20
+ORD-20260719,2026-12-11,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Caribe,1,112.00,0.00,6.00,3.20
+ORD-20260720,2026-11-14,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Caribe,1,34.00,1.70,0.00,3.20
+ORD-20260721,2026-11-26,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Caribe,1,118.00,0.00,6.00,3.20
+ORD-20260722,2026-12-08,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Caribe,1,78.00,0.00,0.00,3.20
+ORD-20260723,2026-11-14,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Centro,1,118.00,0.00,6.00,4.50
+ORD-20260724,2026-11-21,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Centro,1,78.00,6.24,0.00,3.40
+ORD-20260725,2026-11-18,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Norte,1,58.00,4.64,6.00,3.20
+ORD-20260726,2026-12-11,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Sur,1,92.00,0.00,6.00,3.20
+ORD-20260727,2026-11-16,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Sur,1,58.00,2.90,6.00,3.20
+ORD-20260728,2026-11-19,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Centro,1,189.00,9.45,0.00,3.40
+ORD-20260729,2026-11-20,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Norte,2,118.00,0.00,0.00,3.20
+ORD-20260730,2026-11-16,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Norte,1,145.00,11.60,0.00,3.20
+ORD-20260731,2026-11-27,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Centro,1,78.00,3.90,0.00,3.20
+ORD-20260732,2026-12-09,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Norte,1,118.00,9.44,6.00,3.20
+ORD-20260733,2026-12-08,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Centro,1,34.00,2.72,0.00,4.50
+ORD-20260734,2026-11-26,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Caribe,1,129.00,10.32,6.00,3.20
+ORD-20260735,2026-12-07,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Norte,1,118.00,5.90,6.00,3.40
+ORD-20260736,2026-11-27,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Sur,1,58.00,4.64,6.00,3.20
+ORD-20260737,2026-11-14,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Sur,1,92.00,4.60,6.00,3.20
+ORD-20260738,2026-12-02,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,3,145.00,0.00,0.00,3.20
+ORD-20260739,2026-11-20,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Norte,1,129.00,0.00,6.00,3.20
+ORD-20260740,2026-12-05,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil, norte ,1,112.00,0.00,6.00,3.40
+ORD-20260741,2026-12-05,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Centro,1,92.00,0.00,6.00,3.20
+ORD-20260742,2026-11-27,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,ZONA_NORTE,2,92.00,0.00,0.00,4.50
+ORD-20260743,2026-12-03,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Centro,1,112.00,5.60,6.00,3.40
+ORD-20260744,2026-12-03,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Marketplace,Centro,2,64.00,6.40,6.00,4.50
+ORD-20260745,2026-11-28,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Caribe,1,189.00,0.00,0.00,3.20
+ORD-20260746,2026-12-13,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Caribe,1,34.00,0.00,0.00,3.40
+ORD-20260747,2026-12-07,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Centro,1,34.00,2.72,0.00,4.50
+ORD-20260748,2026-11-24,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Norte,1,78.00,0.00,0.00,3.20
+ORD-20260749,2026-11-26,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Centro,1,64.00,0.00,6.00,3.20
+ORD-20260750,2026-12-05,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Caribe,1,118.00,0.00,6.00,4.50
+ORD-20260751,2026-12-07,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Norte,1,78.00,0.00,0.00,3.40
+ORD-20260752,2026-11-28,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Caribe,1,34.00,0.00,0.00,3.40
+ORD-20260753,2026-11-26,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Caribe,1,58.00,0.00,6.00,3.20
+ORD-20260754,2026-12-12,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Caribe,2,145.00,0.00,0.00,3.40
+ORD-20260755,2026-11-26,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Norte,1,129.00,0.00,6.00,3.20
+ORD-20260756,2026-12-10,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Sur,1,189.00,9.45,0.00,4.50
+ORD-20260757,2026-12-09,SKU-112,Cargador GaN 100W Triple,Energía,Marketplace,Caribe,1,54.00,4.32,6.00,4.50
+ORD-20260758,2026-12-12,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Caribe,1,34.00,0.00,0.00,3.20
+ORD-20260759,2026-11-30,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Caribe,1,112.00,0.00,6.00,3.40
+ORD-20260760,2026-11-18,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Centro,1,78.00,0.00,0.00,3.20
+ORD-20260761,2026-11-24,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,2,145.00,14.50,0.00,3.20
+ORD-20260762,2026-11-24,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Centro,2,118.00,0.00,0.00,3.40
+ORD-20260763,2026-11-19,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Norte,2,78.00,0.00,0.00,3.20
+ORD-20260764,2026-11-21,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Centro,1,92.00,0.00,6.00,3.20
+ORD-20260765,2026-12-04,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Caribe,1,118.00,0.00,6.00,4.50
+ORD-20260766,2026-12-09,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Sur,1,92.00,0.00,6.00,3.20
+ORD-20260767,2026-11-23,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Centro,1,92.00,0.00,6.00,3.20
+ORD-20260768,2026-11-30,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Centro,1,58.00,2.90,6.00,3.20
+ORD-20260769,2026-11-16,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Norte,2,78.00,12.48,0.00,3.20
+ORD-20260770,2026-12-06,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Sur,1,92.00,4.60,6.00,3.40
+ORD-20260771,2026-12-06,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Centro,1,34.00,0.00,0.00,4.50
+ORD-20260772,2026-12-08,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Caribe,1,145.00,0.00,0.00,3.40
+ORD-20260773,2026-12-06,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Caribe,1,189.00,0.00,0.00,3.20
+ORD-20260774,2026-12-02,SKU-108,Soporte Ergonómico Aluminio,Oficina,App Móvil,Centro,1,58.00,2.90,6.00,3.40
+ORD-20260775,2026-11-16,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Centro,1,58.00,2.90,6.00,3.20
+ORD-20260776,2026-11-30,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Centro,1,129.00,0.00,6.00,3.20
+ORD-20260777,2026-12-13,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo, caribe ,1,112.00,5.60,6.00,3.20
+ORD-20260778,2026-11-17,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,3,145.00,0.00,0.00,3.40
+ORD-20260779,2026-11-29,SKU-108,Soporte Ergonómico Aluminio,Oficina,App Móvil,Sur,1,58.00,0.00,6.00,3.40
+ORD-20260780,2026-12-03,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,1,145.00,7.25,0.00,3.20
+ORD-20260781,2026-11-17,SKU-110,Mouse Ergonómico Vertical,Periféricos,Marketplace,Centro,1,68.00,0.00,6.00,4.50
+ORD-20260782,2026-11-20,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,3,145.00,0.00,0.00,3.20
+ORD-20260783,2026-12-03,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Sur,1,92.00,4.60,6.00,3.20
+ORD-20260784,2026-12-03,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Norte,1,118.00,9.44,6.00,3.40
+ORD-20260785,2026-12-11,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Caribe,2,92.00,14.72,0.00,3.40
+ORD-20260786,2026-11-17,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Sur,1,78.00,3.90,0.00,4.50
+ORD-20260787,2026-12-05,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Centro,2,145.00,0.00,0.00,3.40
+ORD-20260788,2026-12-03,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,3,145.00,21.75,0.00,3.40
+ORD-20260789,2026-11-16,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,2,145.00,0.00,0.00,3.20
+ORD-20260790,2026-11-20,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Caribe,1,64.00,0.00,6.00,3.20
+ORD-20260791,2026-12-11,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Norte,2,92.00,9.20,0.00,4.50
+ORD-20260792,2026-12-09,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Norte,1,64.00,0.00,6.00,3.40
+ORD-20260793,2026-11-29,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Caribe,1,189.00,0.00,0.00,4.50
+ORD-20260794,2026-11-15,SKU-111,Micrófono Condensador USB,Audio,App Móvil,Sur,2,129.00,0.00,0.00,3.40
+ORD-20260795,2026-11-24,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,ZONA_CENTRO,1,78.00,0.00,0.00,3.20
+ORD-20260796,2026-12-01,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Norte,1,78.00,0.00,0.00,3.40
+ORD-20260797,2026-11-28,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Sur,1,34.00,0.00,0.00,3.20
+ORD-20260798,2026-12-09,SKU-112,Cargador GaN 100W Triple,Energía,Web Directo,Norte,2,54.00,0.00,6.00,3.20
+ORD-20260799,2026-11-17,SKU-112,Cargador GaN 100W Triple,Energía,Marketplace,Sur,1,54.00,2.70,6.00,4.50
+ORD-20260800,2026-12-04,SKU-108,Soporte Ergonómico Aluminio,Oficina,App Móvil,Sur,2,58.00,0.00,6.00,3.40
+ORD-20260801,2026-11-28,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Norte,1,78.00,6.24,0.00,3.40
+ORD-20260802,2026-12-09,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Centro,2,112.00,0.00,0.00,3.40
+ORD-20260803,2026-11-26,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Centro,1,112.00,8.96,6.00,3.40
+ORD-20260804,2026-12-08,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Sur,1,118.00,0.00,6.00,4.50
+ORD-20260805,2026-11-20,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Norte,1,34.00,0.00,0.00,4.50
+ORD-20260806,2026-12-05,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,3,145.00,0.00,0.00,3.40
+ORD-20260807,2026-11-25,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Centro,1,112.00,0.00,6.00,3.40
+ORD-20260808,2026-12-03,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Sur,1,112.00,5.60,6.00,3.40
+ORD-20260809,2026-11-22,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Caribe,1,34.00,0.00,0.00,3.20
+ORD-20260810,2026-12-04,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Sur,1,64.00,3.20,6.00,3.20
+ORD-20260811,2026-11-17,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Sur,1,34.00,0.00,0.00,3.20
+ORD-20260812,2026-11-26,SKU-112,Cargador GaN 100W Triple,Energía,Marketplace,Norte,2,54.00,0.00,6.00,4.50
+ORD-20260813,2026-11-25,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Caribe,1,34.00,0.00,0.00,3.40
+ORD-20260814,2026-12-09,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo, sur ,2,92.00,0.00,0.00,3.20
+ORD-20260815,2026-11-26,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Centro,2,112.00,0.00,0.00,3.40
+ORD-20260816,2026-11-28,SKU-112,Cargador GaN 100W Triple,Energía,Web Directo,Sur,1,54.00,2.70,6.00,3.20
+ORD-20260817,2026-12-11,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Sur,2,145.00,0.00,0.00,4.50
+ORD-20260818,2026-12-01,SKU-111,Micrófono Condensador USB,Audio,Marketplace,Caribe,1,129.00,10.32,6.00,4.50
+ORD-20260819,2026-12-12,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Norte,1,92.00,0.00,6.00,3.20
+ORD-20260820,2026-12-05,SKU-111,Micrófono Condensador USB,Audio,App Móvil,Caribe,2,129.00,20.64,0.00,3.40
+ORD-20260821,2026-11-25,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Centro,2,64.00,6.40,6.00,3.20
+ORD-20260822,2026-12-01,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Caribe,1,64.00,0.00,6.00,3.40
+ORD-20260823,2026-12-04,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Caribe,2,92.00,9.20,0.00,4.50
+ORD-20260824,2026-12-12,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Sur,1,34.00,0.00,0.00,3.20
+ORD-20260825,2026-12-08,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Centro,1,34.00,1.70,0.00,3.20
+ORD-20260826,2026-11-28,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,1,145.00,0.00,0.00,3.20
+ORD-20260827,2026-11-19,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Caribe,2,34.00,0.00,0.00,4.50
+ORD-20260828,2026-12-08,SKU-108,Soporte Ergonómico Aluminio,Oficina,Marketplace,Caribe,1,58.00,2.90,6.00,4.50
+ORD-20260829,2026-11-30,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Caribe,1,145.00,7.25,0.00,4.50
+ORD-20260830,2026-11-16,SKU-108,Soporte Ergonómico Aluminio,Oficina,App Móvil,Centro,1,58.00,0.00,6.00,3.40
+ORD-20260831,2026-12-10,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Centro,1,78.00,6.24,0.00,3.20
+ORD-20260832,2026-11-21,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,1,145.00,0.00,0.00,3.20
+ORD-20260833,2026-11-21,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,1,118.00,0.00,6.00,3.20
+ORD-20260834,2026-11-21,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Norte,1,189.00,0.00,0.00,3.20
+ORD-20260835,2026-11-22,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Centro,1,129.00,0.00,6.00,3.20
+ORD-20260836,2026-11-25,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Sur,1,58.00,0.00,6.00,3.20
+ORD-20260837,2026-12-03,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,3,145.00,0.00,0.00,3.40
+ORD-20260838,2026-11-24,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Centro,1,189.00,0.00,0.00,3.40
+ORD-20260839,2026-12-08,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Marketplace,Caribe,2,64.00,6.40,6.00,4.50
+ORD-20260840,2026-12-13,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Sur,1,129.00,0.00,6.00,3.20
+ORD-20260841,2026-12-05,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Centro,1,92.00,7.36,6.00,3.20
+ORD-20260842,2026-11-14,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Centro,2,145.00,23.20,0.00,4.50
+ORD-20260843,2026-11-23,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Sur,1,34.00,0.00,0.00,3.20
+ORD-20260844,2026-11-22,SKU-110,Mouse Ergonómico Vertical,Periféricos,Marketplace,Norte,2,68.00,0.00,0.00,4.50
+ORD-20260845,2026-11-24,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Caribe,2,145.00,14.50,0.00,3.40
+ORD-20260846,2026-12-10,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Sur,1,189.00,0.00,0.00,3.20
+ORD-20260847,2026-12-07,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Caribe,1,34.00,2.72,0.00,3.40
+ORD-20260848,2026-12-04,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,ZONA_SUR,1,64.00,3.20,6.00,3.20
+ORD-20260849,2026-11-19,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Centro,1,118.00,0.00,6.00,3.40
+ORD-20260850,2026-11-16,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,1,145.00,7.25,0.00,3.40
+ORD-20260851,2026-11-17,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace, norte ,2,78.00,0.00,0.00,4.50
+ORD-20260852,2026-12-09,SKU-112,Cargador GaN 100W Triple,Energía,App Móvil,Caribe,1,54.00,0.00,6.00,3.40
+ORD-20260853,2026-12-10,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,1,145.00,0.00,0.00,3.20
+ORD-20260854,2026-11-27,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,1,145.00,0.00,0.00,3.20
+ORD-20260855,2026-11-21,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Caribe,1,145.00,0.00,0.00,3.40
+ORD-20260856,2026-12-03,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Centro,2,118.00,18.88,0.00,3.40
+ORD-20260857,2026-12-13,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Caribe,1,118.00,0.00,6.00,4.50
+ORD-20260858,2026-12-09,SKU-112,Cargador GaN 100W Triple,Energía,Web Directo,Caribe,1,54.00,0.00,6.00,3.20
+ORD-20260859,2026-11-29,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Sur,1,34.00,0.00,0.00,3.20
+ORD-20260860,2026-11-26,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Caribe,2,145.00,0.00,0.00,4.50
+ORD-20260861,2026-11-25,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Caribe,2,112.00,0.00,0.00,3.20
+ORD-20260862,2026-11-18,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Centro,2,64.00,0.00,6.00,3.20
+ORD-20260863,2026-11-26,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Sur,1,58.00,0.00,6.00,3.20
+ORD-20260864,2026-11-25,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Sur,1,145.00,7.25,0.00,4.50
+ORD-20260865,2026-11-28,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Sur,1,58.00,0.00,6.00,3.20
+ORD-20260866,2026-12-05,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Centro,1,129.00,10.32,6.00,3.20
+ORD-20260867,2026-11-16,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Caribe,1,92.00,7.36,6.00,3.20
+ORD-20260868,2026-11-16,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Centro,1,64.00,3.20,6.00,3.40
+ORD-20260869,2026-11-17,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,2,145.00,0.00,0.00,3.20
+ORD-20260870,2026-12-13,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,3,145.00,34.80,0.00,3.40
+ORD-20260871,2026-11-25,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Caribe,1,58.00,2.90,6.00,3.20
+ORD-20260872,2026-12-12,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Norte,1,58.00,4.64,6.00,3.20
+ORD-20260873,2026-11-18,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Norte,1,34.00,0.00,0.00,4.50
+ORD-20260874,2026-11-30,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Sur,1,92.00,0.00,6.00,4.50
+ORD-20260875,2026-12-12,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Caribe,1,34.00,2.72,0.00,4.50
+ORD-20260876,2026-11-14,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Caribe,2,145.00,0.00,0.00,4.50
+ORD-20260877,2026-11-16,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Caribe,1,145.00,0.00,0.00,4.50
+ORD-20260878,2026-11-29,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Caribe,1,145.00,0.00,0.00,4.50
+ORD-20260879,2026-11-22,SKU-110,Mouse Ergonómico Vertical,Periféricos,Marketplace,Caribe,1,68.00,0.00,6.00,4.50
+ORD-20260880,2026-11-17,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Norte,1,189.00,9.45,0.00,3.20
+ORD-20260881,2026-12-12,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Norte,1,64.00,3.20,6.00,3.20
+ORD-20260882,2026-12-03,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Sur,1,92.00,0.00,6.00,3.20
+ORD-20260883,2026-11-15,SKU-112,Cargador GaN 100W Triple,Energía,Marketplace,Sur,1,54.00,2.70,6.00,4.50
+ORD-20260884,2026-12-05,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Centro,1,78.00,0.00,0.00,3.20
+ORD-20260885,2026-12-05,SKU-110,Mouse Ergonómico Vertical,Periféricos,Marketplace,Norte,1,68.00,3.40,6.00,4.50
+ORD-20260886,2026-11-29,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Sur,1,92.00,0.00,6.00,3.40
+ORD-20260887,2026-12-03,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Sur,1,118.00,0.00,6.00,3.20
+ORD-20260888,2026-11-17,SKU-108,Soporte Ergonómico Aluminio,Oficina,App Móvil, sur ,1,58.00,2.90,6.00,3.40
+ORD-20260889,2026-11-17,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Caribe,1,145.00,0.00,0.00,3.40
+ORD-20260890,2026-11-23,SKU-110,Mouse Ergonómico Vertical,Periféricos,App Móvil,Centro,2,68.00,6.80,6.00,3.40
+ORD-20260891,2026-12-08,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Caribe,1,189.00,15.12,0.00,3.20
+ORD-20260892,2026-11-27,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Caribe,2,34.00,0.00,0.00,4.50
+ORD-20260893,2026-12-13,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Centro,1,78.00,0.00,0.00,4.50
+ORD-20260894,2026-11-20,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,1,118.00,5.90,6.00,3.20
+ORD-20260895,2026-12-10,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Caribe,1,34.00,0.00,0.00,4.50
+ORD-20260896,2026-12-09,SKU-110,Mouse Ergonómico Vertical,Periféricos,Marketplace,Sur,1,68.00,0.00,6.00,4.50
+ORD-20260897,2026-11-24,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Sur,1,118.00,5.90,6.00,3.40
+ORD-20260898,2026-12-04,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Sur,1,78.00,0.00,0.00,3.20
+ORD-20260899,2026-12-10,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Caribe,2,58.00,0.00,6.00,3.20
+ORD-20260900,2026-12-06,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Caribe,1,92.00,0.00,6.00,3.20
+ORD-20260901,2026-12-12,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,ZONA_NORTE,2,118.00,11.80,0.00,3.40
+ORD-20260902,2026-12-04,SKU-112,Cargador GaN 100W Triple,Energía,Marketplace,Caribe,1,54.00,0.00,6.00,4.50
+ORD-20260903,2026-12-11,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Caribe,1,78.00,0.00,0.00,3.40
+ORD-20260904,2026-11-26,SKU-110,Mouse Ergonómico Vertical,Periféricos,Web Directo,Sur,1,68.00,0.00,6.00,3.20
+ORD-20260905,2026-11-24,SKU-112,Cargador GaN 100W Triple,Energía,App Móvil,Centro,1,54.00,0.00,6.00,3.40
+ORD-20260906,2026-11-14,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Sur,1,92.00,0.00,6.00,3.20
+ORD-20260907,2026-11-16,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Centro,1,189.00,9.45,0.00,3.40
+ORD-20260908,2026-12-05,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Sur,2,64.00,10.24,6.00,3.20
+ORD-20260909,2026-11-28,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Sur,1,78.00,6.24,0.00,3.40
+ORD-20260910,2026-12-12,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,2,145.00,23.20,0.00,3.20
+ORD-20260911,2026-12-05,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Norte,1,78.00,0.00,0.00,3.20
+ORD-20260912,2026-12-01,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,1,145.00,11.60,0.00,3.20
+ORD-20260913,2026-12-02,SKU-110,Mouse Ergonómico Vertical,Periféricos,Web Directo,Centro,1,68.00,0.00,6.00,3.20
+ORD-20260914,2026-11-27,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,2,145.00,0.00,0.00,3.40
+ORD-20260915,2026-12-13,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Norte,2,92.00,14.72,0.00,3.20
+ORD-20260916,2026-12-10,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Marketplace,Sur,1,64.00,3.20,6.00,4.50
+ORD-20260917,2026-11-28,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Sur,2,92.00,14.72,0.00,4.50
+ORD-20260918,2026-11-24,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Sur,1,64.00,0.00,6.00,3.20
+ORD-20260919,2026-11-17,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,1,145.00,7.25,0.00,3.40
+ORD-20260920,2026-12-02,SKU-110,Mouse Ergonómico Vertical,Periféricos,Web Directo,Caribe,1,68.00,0.00,6.00,3.20
+ORD-20260921,2026-11-24,SKU-108,Soporte Ergonómico Aluminio,Oficina,Marketplace,Centro,1,58.00,0.00,6.00,4.50
+ORD-20260922,2026-11-20,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Norte,1,34.00,0.00,0.00,3.20
+ORD-20260923,2026-12-02,SKU-108,Soporte Ergonómico Aluminio,Oficina,Marketplace,Centro,1,58.00,2.90,6.00,4.50
+ORD-20260924,2026-11-25,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Centro,1,78.00,3.90,0.00,3.20
+ORD-20260925,2026-12-02,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil, centro ,1,34.00,0.00,0.00,3.40
+ORD-20260926,2026-11-28,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Norte,1,189.00,0.00,0.00,3.20
+ORD-20260927,2026-11-25,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,2,145.00,0.00,0.00,3.20
+ORD-20260928,2026-12-04,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Norte,1,118.00,9.44,6.00,4.50
+ORD-20260929,2026-12-06,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Sur,1,34.00,0.00,0.00,3.40
+ORD-20260930,2026-12-03,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Norte,1,189.00,15.12,0.00,4.50
+ORD-20260931,2026-12-05,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Centro,3,145.00,0.00,0.00,3.20
+ORD-20260932,2026-12-08,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Sur,2,64.00,6.40,6.00,3.40
+ORD-20260933,2026-12-10,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Centro,1,118.00,0.00,6.00,4.50
+ORD-20260934,2026-12-01,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,1,118.00,0.00,6.00,3.20
+ORD-20260935,2026-12-12,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Centro,1,64.00,0.00,6.00,3.40
+ORD-20260936,2026-11-14,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Sur,2,118.00,0.00,0.00,3.20
+ORD-20260937,2026-12-05,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Caribe,2,92.00,0.00,0.00,4.50
+ORD-20260938,2026-11-22,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Norte,1,189.00,15.12,0.00,3.20
+ORD-20260939,2026-11-14,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Sur,1,92.00,0.00,6.00,3.20
+ORD-20260940,2026-11-23,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Norte,1,145.00,0.00,0.00,3.40
+ORD-20260941,2026-11-18,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Centro,2,189.00,30.24,0.00,3.40
+ORD-20260942,2026-12-02,SKU-110,Mouse Ergonómico Vertical,Periféricos,Marketplace,Centro,1,68.00,0.00,6.00,4.50
+ORD-20260943,2026-12-13,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Centro,1,189.00,0.00,0.00,3.40
+ORD-20260944,2026-12-01,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Centro,1,118.00,5.90,6.00,4.50
+ORD-20260945,2026-11-30,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Centro,2,78.00,7.80,0.00,3.40
+ORD-20260946,2026-12-08,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Sur,1,78.00,0.00,0.00,3.20
+ORD-20260947,2026-11-15,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Centro,1,58.00,4.64,6.00,3.20
+ORD-20260948,2026-11-23,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Sur,2,112.00,17.92,0.00,3.20
+ORD-20260949,2026-11-29,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,2,145.00,0.00,0.00,3.20
+ORD-20260950,2026-12-03,SKU-110,Mouse Ergonómico Vertical,Periféricos,Web Directo,Centro,1,68.00,0.00,6.00,3.20
+ORD-20260951,2026-11-19,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Marketplace,Caribe,1,64.00,3.20,6.00,4.50
+ORD-20260952,2026-11-18,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Sur,1,64.00,5.12,6.00,3.40
+ORD-20260953,2026-12-05,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,1,118.00,5.90,6.00,3.20
+ORD-20260954,2026-11-23,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,ZONA_SUR,2,145.00,0.00,0.00,3.20
+ORD-20260955,2026-11-19,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Caribe,1,189.00,15.12,0.00,3.20
+ORD-20260956,2026-12-02,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Sur,1,189.00,0.00,0.00,3.20
+ORD-20260957,2026-11-29,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Norte,1,112.00,8.96,6.00,3.40
+ORD-20260958,2026-12-03,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Norte,1,64.00,0.00,6.00,3.40
+ORD-20260959,2026-11-21,SKU-112,Cargador GaN 100W Triple,Energía,Web Directo,Caribe,1,54.00,0.00,6.00,3.20
+ORD-20260960,2026-11-22,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Caribe,1,145.00,11.60,0.00,4.50
+ORD-20260961,2026-12-02,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Norte,1,112.00,0.00,6.00,3.40
+ORD-20260962,2026-11-14,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace, caribe ,1,34.00,0.00,0.00,4.50
+ORD-20260963,2026-12-13,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Centro,1,58.00,2.90,6.00,3.20
+ORD-20260964,2026-11-28,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Centro,1,78.00,6.24,0.00,3.20
+ORD-20260965,2026-11-14,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Caribe,2,118.00,0.00,0.00,3.20
+ORD-20260966,2026-11-21,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Caribe,1,64.00,0.00,6.00,3.20
+ORD-20260967,2026-11-15,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Centro,1,189.00,0.00,0.00,4.50
+ORD-20260968,2026-11-15,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Norte,2,118.00,0.00,0.00,4.50
+ORD-20260969,2026-11-16,SKU-110,Mouse Ergonómico Vertical,Periféricos,App Móvil,Centro,1,68.00,0.00,6.00,3.40
+ORD-20260970,2026-12-09,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Caribe,1,64.00,0.00,6.00,3.20
+ORD-20260971,2026-11-29,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,2,145.00,14.50,0.00,3.20
+ORD-20260972,2026-12-13,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,2,145.00,23.20,0.00,3.20
+ORD-20260973,2026-11-19,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Centro,1,189.00,0.00,0.00,4.50
+ORD-20260974,2026-11-22,SKU-111,Micrófono Condensador USB,Audio,Marketplace,Norte,1,129.00,0.00,6.00,4.50
+ORD-20260975,2026-12-04,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Caribe,1,118.00,0.00,6.00,3.40
+ORD-20260976,2026-11-16,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Norte,2,118.00,18.88,0.00,3.20
+ORD-20260977,2026-11-21,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Sur,1,34.00,1.70,0.00,3.20
+ORD-20260978,2026-11-16,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,1,145.00,7.25,0.00,3.20
+ORD-20260979,2026-11-15,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Centro,1,92.00,0.00,6.00,3.40
+ORD-20260980,2026-11-14,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Caribe,1,189.00,0.00,0.00,3.20
+ORD-20260981,2026-12-01,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Sur,1,92.00,0.00,6.00,3.40
+ORD-20260982,2026-11-14,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Sur,1,189.00,15.12,0.00,4.50
+ORD-20260983,2026-12-09,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Caribe,1,34.00,0.00,0.00,3.20
+ORD-20260984,2026-11-28,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,2,145.00,14.50,0.00,3.40
+ORD-20260985,2026-11-28,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Sur,1,118.00,0.00,6.00,4.50
+ORD-20260986,2026-11-17,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Centro,1,34.00,0.00,0.00,3.20
+ORD-20260987,2026-11-22,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Caribe,2,145.00,0.00,0.00,3.40
+ORD-20260988,2026-11-25,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Sur,1,64.00,0.00,6.00,3.20
+ORD-20260989,2026-12-12,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Sur,2,34.00,0.00,0.00,3.40
+ORD-20260990,2026-12-03,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Centro,1,118.00,9.44,6.00,3.40
+ORD-20260991,2026-12-07,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Caribe,2,145.00,0.00,0.00,4.50
+ORD-20260992,2026-11-30,SKU-108,Soporte Ergonómico Aluminio,Oficina,App Móvil,Sur,1,58.00,0.00,6.00,3.40
+ORD-20260993,2026-11-25,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Centro,2,118.00,11.80,0.00,3.40
+ORD-20260994,2026-11-16,SKU-110,Mouse Ergonómico Vertical,Periféricos,Web Directo,Sur,1,68.00,3.40,6.00,3.20
+ORD-20260995,2026-12-13,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Sur,1,78.00,0.00,0.00,3.20
+ORD-20260996,2026-12-02,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Caribe,1,92.00,4.60,6.00,3.20
+ORD-20260997,2026-11-15,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Norte,1,64.00,5.12,6.00,3.20
+ORD-20260998,2026-12-06,SKU-106,Cámara Web 4K Enfoque Auto,Video,Marketplace,Sur,1,112.00,0.00,6.00,4.50
+ORD-20260999,2026-12-13,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo, centro ,1,189.00,9.45,0.00,3.20
+ORD-20261000,2026-12-02,SKU-110,Mouse Ergonómico Vertical,Periféricos,Marketplace,Caribe,1,68.00,5.44,6.00,4.50
+ORD-20261001,2026-11-30,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Centro,1,34.00,1.70,0.00,3.20
+ORD-20261002,2026-12-13,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Centro,1,78.00,0.00,0.00,3.20
+ORD-20261003,2026-12-02,SKU-110,Mouse Ergonómico Vertical,Periféricos,Web Directo,Centro,1,68.00,0.00,6.00,3.20
+ORD-20261004,2026-11-22,SKU-112,Cargador GaN 100W Triple,Energía,App Móvil,Sur,2,54.00,0.00,6.00,3.40
+ORD-20261005,2026-12-12,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,2,145.00,14.50,0.00,3.20
+ORD-20261006,2026-11-28,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Caribe,1,92.00,0.00,6.00,3.20
+ORD-20261007,2026-11-17,SKU-112,Cargador GaN 100W Triple,Energía,Web Directo,ZONA_CARIBE,1,54.00,0.00,6.00,3.20
+ORD-20261008,2026-12-13,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Centro,2,145.00,0.00,0.00,3.40
+ORD-20261009,2026-12-04,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Centro,1,145.00,0.00,0.00,4.50
+ORD-20261010,2026-11-18,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Caribe,2,118.00,0.00,0.00,4.50
+ORD-20261011,2026-12-06,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Centro,1,118.00,5.90,6.00,3.40
+ORD-20261012,2026-12-05,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Sur,1,92.00,4.60,6.00,3.20
+ORD-20261013,2026-11-28,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Sur,1,189.00,0.00,0.00,3.20
+ORD-20261014,2026-11-29,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Caribe,1,64.00,0.00,6.00,3.40
+ORD-20261015,2026-12-08,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Sur,1,189.00,9.45,0.00,4.50
+ORD-20261016,2026-11-23,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Norte,2,78.00,0.00,0.00,3.40
+ORD-20261017,2026-12-07,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,2,145.00,0.00,0.00,3.20
+ORD-20261018,2026-12-10,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Caribe,1,92.00,0.00,6.00,4.50
+ORD-20261019,2026-11-14,SKU-108,Soporte Ergonómico Aluminio,Oficina,Marketplace,Centro,1,58.00,0.00,6.00,4.50
+ORD-20261020,2026-11-22,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Caribe,1,58.00,0.00,6.00,3.20
+ORD-20261021,2026-11-27,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Caribe,2,145.00,0.00,0.00,4.50
+ORD-20261022,2026-11-27,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Norte,1,92.00,0.00,6.00,3.20
+ORD-20261023,2026-11-27,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Centro,2,112.00,0.00,0.00,3.40
+ORD-20261024,2026-12-06,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,3,145.00,0.00,0.00,3.20
+ORD-20261025,2026-11-16,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Centro,3,145.00,0.00,0.00,3.40
+ORD-20261026,2026-12-02,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Norte,1,58.00,0.00,6.00,3.20
+ORD-20261027,2026-11-14,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Norte,1,118.00,5.90,6.00,3.40
+ORD-20261028,2026-12-01,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Caribe,1,64.00,0.00,6.00,3.20
+ORD-20261029,2026-11-28,SKU-110,Mouse Ergonómico Vertical,Periféricos,App Móvil,Norte,2,68.00,10.88,6.00,3.40
+ORD-20261030,2026-11-17,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Centro,2,78.00,12.48,0.00,3.40
+ORD-20261031,2026-12-09,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Sur,1,112.00,5.60,6.00,3.20
+ORD-20261032,2026-12-06,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Norte,1,64.00,0.00,6.00,3.20
+ORD-20261033,2026-12-01,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Norte,1,92.00,0.00,6.00,3.40
+ORD-20261034,2026-11-20,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Caribe,2,118.00,0.00,0.00,3.40
+ORD-20261035,2026-12-05,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Sur,1,118.00,0.00,6.00,3.20
+ORD-20261036,2026-11-26,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo, sur ,1,189.00,15.12,0.00,3.20
+ORD-20261037,2026-11-16,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Sur,1,129.00,0.00,6.00,3.20
+ORD-20261038,2026-11-29,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Centro,1,189.00,9.45,0.00,3.40
+ORD-20261039,2026-11-16,SKU-110,Mouse Ergonómico Vertical,Periféricos,Marketplace,Caribe,2,68.00,0.00,0.00,4.50
+ORD-20261040,2026-11-22,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Sur,1,34.00,0.00,0.00,3.20
+ORD-20261041,2026-11-20,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Caribe,2,112.00,0.00,0.00,3.20
+ORD-20261042,2026-12-02,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Norte,1,189.00,0.00,0.00,3.20
+ORD-20261043,2026-12-06,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Centro,1,34.00,0.00,0.00,3.40
+ORD-20261044,2026-11-19,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Caribe,1,92.00,0.00,6.00,4.50
+ORD-20261045,2026-12-11,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Norte,2,64.00,6.40,6.00,3.20
+ORD-20261046,2026-12-11,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Sur,1,118.00,0.00,6.00,4.50
+ORD-20261047,2026-11-30,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Sur,1,145.00,0.00,0.00,3.40
+ORD-20261048,2026-12-03,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Centro,1,118.00,0.00,6.00,3.40
+ORD-20261049,2026-12-06,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Caribe,1,145.00,0.00,0.00,4.50
+ORD-20261050,2026-12-09,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Sur,1,145.00,0.00,0.00,4.50
+ORD-20261051,2026-12-08,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Centro,1,58.00,0.00,6.00,3.20
+ORD-20261052,2026-11-20,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,1,118.00,5.90,6.00,3.20
+ORD-20261053,2026-12-04,SKU-107,Set Termo Térmico 2-Pack,Hogar,App Móvil,Centro,2,34.00,0.00,0.00,3.40
+ORD-20261054,2026-12-05,SKU-108,Soporte Ergonómico Aluminio,Oficina,App Móvil,Norte,1,58.00,0.00,6.00,3.40
+ORD-20261055,2026-12-13,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,1,145.00,11.60,0.00,3.20
+ORD-20261056,2026-12-06,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,3,145.00,21.75,0.00,3.20
+ORD-20261057,2026-11-19,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Norte,1,92.00,4.60,6.00,4.50
+ORD-20261058,2026-11-22,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Sur,1,34.00,0.00,0.00,3.20
+ORD-20261059,2026-11-27,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Caribe,1,58.00,4.64,6.00,3.20
+ORD-20261060,2026-11-20,SKU-111,Micrófono Condensador USB,Audio,App Móvil,ZONA_SUR,1,129.00,0.00,6.00,3.40
+ORD-20261061,2026-11-19,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Sur,1,92.00,0.00,6.00,3.20
+ORD-20261062,2026-12-01,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Centro,1,64.00,3.20,6.00,3.20
+ORD-20261063,2026-12-10,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Centro,2,92.00,0.00,0.00,3.20
+ORD-20261064,2026-12-07,SKU-110,Mouse Ergonómico Vertical,Periféricos,Web Directo,Sur,1,68.00,5.44,6.00,3.20
+ORD-20261065,2026-12-10,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,1,145.00,0.00,0.00,3.20
+ORD-20261066,2026-11-18,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Centro,2,189.00,18.90,0.00,3.20
+ORD-20261067,2026-11-16,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Sur,1,189.00,0.00,0.00,3.20
+ORD-20261068,2026-12-04,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Centro,1,129.00,0.00,6.00,3.20
+ORD-20261069,2026-12-08,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Centro,1,92.00,0.00,6.00,3.20
+ORD-20261070,2026-11-14,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Caribe,1,189.00,15.12,0.00,3.20
+ORD-20261071,2026-12-11,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Centro,2,92.00,0.00,0.00,3.40
+ORD-20261072,2026-11-19,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Centro,1,189.00,0.00,0.00,3.20
+ORD-20261073,2026-11-17,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace, centro ,1,145.00,0.00,0.00,4.50
+ORD-20261074,2026-12-02,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Norte,1,92.00,0.00,6.00,3.20
+ORD-20261075,2026-11-27,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Norte,1,78.00,0.00,0.00,3.40
+ORD-20261076,2026-11-23,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Centro,1,112.00,0.00,6.00,3.40
+ORD-20261077,2026-12-06,SKU-108,Soporte Ergonómico Aluminio,Oficina,App Móvil,Centro,1,58.00,0.00,6.00,3.40
+ORD-20261078,2026-12-05,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Sur,2,145.00,0.00,0.00,4.50
+ORD-20261079,2026-12-10,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Centro,1,92.00,4.60,6.00,3.40
+ORD-20261080,2026-11-18,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Sur,1,92.00,4.60,6.00,3.40
+ORD-20261081,2026-12-01,SKU-112,Cargador GaN 100W Triple,Energía,App Móvil,Norte,1,54.00,0.00,6.00,3.40
+ORD-20261082,2026-12-02,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Sur,1,145.00,0.00,0.00,4.50
+ORD-20261083,2026-12-13,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Centro,2,92.00,9.20,0.00,3.20
+ORD-20261084,2026-12-08,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Sur,1,58.00,0.00,6.00,3.20
+ORD-20261085,2026-12-05,SKU-111,Micrófono Condensador USB,Audio,App Móvil,Sur,1,129.00,6.45,6.00,3.40
+ORD-20261086,2026-11-28,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,1,145.00,0.00,0.00,3.20
+ORD-20261087,2026-11-27,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Norte,1,118.00,9.44,6.00,3.40
+ORD-20261088,2026-11-21,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Sur,2,145.00,0.00,0.00,4.50
+ORD-20261089,2026-11-19,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Sur,1,92.00,0.00,6.00,3.20
+ORD-20261090,2026-11-28,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Sur,2,118.00,11.80,0.00,4.50
+ORD-20261091,2026-12-13,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,3,145.00,0.00,0.00,3.20
+ORD-20261092,2026-11-22,SKU-110,Mouse Ergonómico Vertical,Periféricos,App Móvil,Centro,1,68.00,5.44,6.00,3.40
+ORD-20261093,2026-11-26,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Sur,1,64.00,5.12,6.00,3.20
+ORD-20261094,2026-11-22,SKU-108,Soporte Ergonómico Aluminio,Oficina,App Móvil,Sur,1,58.00,0.00,6.00,3.40
+ORD-20261095,2026-11-17,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Sur,1,189.00,0.00,0.00,3.40
+ORD-20261096,2026-12-06,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,1,118.00,9.44,6.00,3.20
+ORD-20261097,2026-11-23,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Norte,1,129.00,6.45,6.00,3.20
+ORD-20261098,2026-11-23,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Marketplace,Centro,1,64.00,5.12,6.00,4.50
+ORD-20261099,2026-12-11,SKU-112,Cargador GaN 100W Triple,Energía,Web Directo,Centro,1,54.00,0.00,6.00,3.20
+ORD-20261100,2026-12-11,SKU-111,Micrófono Condensador USB,Audio,App Móvil,Sur,2,129.00,12.90,0.00,3.40
+ORD-20261101,2026-11-20,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Centro,1,118.00,0.00,6.00,4.50
+ORD-20261102,2026-12-11,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Sur,2,64.00,0.00,6.00,3.40
+ORD-20261103,2026-12-01,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Marketplace,Centro,1,64.00,3.20,6.00,4.50
+ORD-20261104,2026-12-13,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Centro,1,34.00,0.00,0.00,3.20
+ORD-20261105,2026-12-10,SKU-110,Mouse Ergonómico Vertical,Periféricos,Web Directo,Caribe,1,68.00,0.00,6.00,3.20
+ORD-20261106,2026-12-12,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Centro,1,58.00,0.00,6.00,3.20
+ORD-20261107,2026-11-29,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Norte,1,189.00,9.45,0.00,4.50
+ORD-20261108,2026-11-14,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,App Móvil,Centro,1,118.00,0.00,6.00,3.40
+ORD-20261109,2026-12-01,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,1,118.00,5.90,6.00,3.20
+ORD-20261110,2026-11-30,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo, norte ,1,92.00,0.00,6.00,3.20
+ORD-20261111,2026-11-19,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Norte,1,118.00,0.00,6.00,3.20
+ORD-20261112,2026-11-20,SKU-106,Cámara Web 4K Enfoque Auto,Video,Marketplace,Norte,1,112.00,0.00,6.00,4.50
+ORD-20261113,2026-12-04,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,ZONA_CENTRO,1,112.00,0.00,6.00,3.20
+ORD-20261114,2026-12-07,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Sur,1,189.00,9.45,0.00,3.20
+ORD-20261115,2026-11-25,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Centro,1,34.00,0.00,0.00,3.20
+ORD-20261116,2026-11-27,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Centro,1,58.00,0.00,6.00,3.20
+ORD-20261117,2026-11-24,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Caribe,1,34.00,0.00,0.00,4.50
+ORD-20261118,2026-11-22,SKU-112,Cargador GaN 100W Triple,Energía,Web Directo,Sur,1,54.00,0.00,6.00,3.20
+ORD-20261119,2026-12-12,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Centro,1,58.00,0.00,6.00,3.20
+ORD-20261120,2026-11-21,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Centro,1,189.00,0.00,0.00,3.40
+ORD-20261121,2026-11-24,SKU-111,Micrófono Condensador USB,Audio,App Móvil,Centro,1,129.00,0.00,6.00,3.40
+ORD-20261122,2026-12-06,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Sur,2,118.00,11.80,0.00,3.20
+ORD-20261123,2026-11-30,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Sur,2,78.00,0.00,0.00,4.50
+ORD-20261124,2026-12-02,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,1,145.00,11.60,0.00,3.20
+ORD-20261125,2026-11-20,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Sur,1,58.00,2.90,6.00,3.20
+ORD-20261126,2026-12-04,SKU-106,Cámara Web 4K Enfoque Auto,Video,App Móvil,Centro,1,112.00,5.60,6.00,3.40
+ORD-20261127,2026-11-14,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Sur,1,145.00,11.60,0.00,4.50
+ORD-20261128,2026-12-12,SKU-110,Mouse Ergonómico Vertical,Periféricos,Marketplace,Caribe,1,68.00,0.00,6.00,4.50
+ORD-20261129,2026-11-16,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Centro,1,189.00,0.00,0.00,3.20
+ORD-20261130,2026-11-14,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Caribe,1,145.00,7.25,0.00,4.50
+ORD-20261131,2026-11-20,SKU-108,Soporte Ergonómico Aluminio,Oficina,Marketplace,Sur,1,58.00,4.64,6.00,4.50
+ORD-20261132,2026-11-29,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Centro,2,58.00,0.00,6.00,3.20
+ORD-20261133,2026-11-28,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Sur,1,145.00,0.00,0.00,4.50
+ORD-20261134,2026-12-04,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Sur,1,34.00,0.00,0.00,4.50
+ORD-20261135,2026-11-14,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Centro,2,145.00,0.00,0.00,4.50
+ORD-20261136,2026-11-27,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Centro,1,64.00,0.00,6.00,3.40
+ORD-20261137,2026-11-14,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Centro,1,92.00,0.00,6.00,4.50
+ORD-20261138,2026-12-11,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Sur,2,145.00,23.20,0.00,4.50
+ORD-20261139,2026-11-17,SKU-112,Cargador GaN 100W Triple,Energía,Marketplace,Centro,1,54.00,2.70,6.00,4.50
+ORD-20261140,2026-12-12,SKU-110,Mouse Ergonómico Vertical,Periféricos,Web Directo,Norte,1,68.00,5.44,6.00,3.20
+ORD-20261141,2026-11-21,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Caribe,1,92.00,0.00,6.00,3.40
+ORD-20261142,2026-11-19,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Centro,1,58.00,4.64,6.00,3.20
+ORD-20261143,2026-11-25,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Sur,2,34.00,3.40,0.00,3.20
+ORD-20261144,2026-11-15,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Norte,1,64.00,3.20,6.00,3.20
+ORD-20261145,2026-11-20,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Centro,1,92.00,7.36,6.00,3.40
+ORD-20261146,2026-12-11,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Centro,1,92.00,0.00,6.00,3.40
+ORD-20261147,2026-12-01,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo, sur ,1,145.00,11.60,0.00,3.20
+ORD-20261148,2026-11-16,SKU-112,Cargador GaN 100W Triple,Energía,Marketplace,Caribe,1,54.00,4.32,6.00,4.50
+ORD-20261149,2026-12-07,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Sur,1,189.00,15.12,0.00,4.50
+ORD-20261150,2026-11-19,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Centro,2,145.00,0.00,0.00,3.40
+ORD-20261151,2026-11-26,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Caribe,2,189.00,18.90,0.00,4.50
+ORD-20261152,2026-11-23,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Sur,1,118.00,5.90,6.00,3.20
+ORD-20261153,2026-11-27,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Norte,2,78.00,0.00,0.00,3.20
+ORD-20261154,2026-11-18,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Norte,1,118.00,0.00,6.00,3.20
+ORD-20261155,2026-12-05,SKU-104,Lámpara Minimalista Vidrio,Iluminación,App Móvil,Caribe,1,78.00,0.00,0.00,3.40
+ORD-20261156,2026-11-15,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Caribe,1,78.00,6.24,0.00,3.20
+ORD-20261157,2026-11-21,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Norte,1,92.00,0.00,6.00,4.50
+ORD-20261158,2026-11-27,SKU-101,Audífonos ANC Studio Pro,Audio,Marketplace,Centro,2,145.00,0.00,0.00,4.50
+ORD-20261159,2026-11-25,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Centro,2,145.00,14.50,0.00,3.20
+ORD-20261160,2026-12-03,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Marketplace,Centro,1,64.00,3.20,6.00,4.50
+ORD-20261161,2026-12-02,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Caribe,1,145.00,11.60,0.00,3.40
+ORD-20261162,2026-12-02,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Marketplace,Norte,1,64.00,3.20,6.00,4.50
+ORD-20261163,2026-11-24,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Caribe,2,145.00,0.00,0.00,3.40
+ORD-20261164,2026-11-28,SKU-108,Soporte Ergonómico Aluminio,Oficina,App Móvil,Centro,1,58.00,0.00,6.00,3.40
+ORD-20261165,2026-12-08,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Marketplace,Caribe,2,189.00,0.00,0.00,4.50
+ORD-20261166,2026-11-23,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,ZONA_CARIBE,2,145.00,14.50,0.00,3.20
+ORD-20261167,2026-11-25,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Centro,1,189.00,0.00,0.00,3.20
+ORD-20261168,2026-12-01,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Centro,1,189.00,0.00,0.00,3.40
+ORD-20261169,2026-11-22,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,1,145.00,7.25,0.00,3.20
+ORD-20261170,2026-12-03,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Norte,2,112.00,0.00,0.00,3.20
+ORD-20261171,2026-12-10,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Centro,1,34.00,0.00,0.00,3.20
+ORD-20261172,2026-11-28,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Centro,1,78.00,6.24,0.00,3.20
+ORD-20261173,2026-12-06,SKU-108,Soporte Ergonómico Aluminio,Oficina,Web Directo,Centro,1,58.00,0.00,6.00,3.20
+ORD-20261174,2026-12-06,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,3,145.00,34.80,0.00,3.20
+ORD-20261175,2026-11-29,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Norte,2,92.00,0.00,0.00,3.20
+ORD-20261176,2026-12-02,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,App Móvil,Centro,1,64.00,0.00,6.00,3.40
+ORD-20261177,2026-12-12,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,App Móvil,Caribe,1,189.00,0.00,0.00,3.40
+ORD-20261178,2026-12-03,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Marketplace,Sur,2,92.00,0.00,0.00,4.50
+ORD-20261179,2026-12-02,SKU-108,Soporte Ergonómico Aluminio,Oficina,Marketplace,Centro,1,58.00,4.64,6.00,4.50
+ORD-20261180,2026-12-02,SKU-101,Audífonos ANC Studio Pro,Audio,App Móvil,Caribe,2,145.00,0.00,0.00,3.40
+ORD-20261181,2026-11-14,SKU-107,Set Termo Térmico 2-Pack,Hogar,Web Directo,Sur,1,34.00,1.70,0.00,3.20
+ORD-20261182,2026-11-29,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Sur,1,145.00,7.25,0.00,3.20
+ORD-20261183,2026-11-25,SKU-112,Cargador GaN 100W Triple,Energía,Marketplace,Sur,1,54.00,4.32,6.00,4.50
+ORD-20261184,2026-11-25,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo, norte ,3,145.00,0.00,0.00,3.20
+ORD-20261185,2026-11-16,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Norte,1,129.00,0.00,6.00,3.20
+ORD-20261186,2026-12-02,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Marketplace,Centro,2,118.00,18.88,0.00,4.50
+ORD-20261187,2026-12-12,SKU-111,Micrófono Condensador USB,Audio,Web Directo,Caribe,1,129.00,0.00,6.00,3.20
+ORD-20261188,2026-11-29,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Norte,1,118.00,5.90,6.00,3.20
+ORD-20261189,2026-12-05,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Centro,1,112.00,5.60,6.00,3.20
+ORD-20261190,2026-12-13,SKU-107,Set Termo Térmico 2-Pack,Hogar,Marketplace,Caribe,1,34.00,0.00,0.00,4.50
+ORD-20261191,2026-11-30,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Web Directo,Centro,1,78.00,3.90,0.00,3.20
+ORD-20261192,2026-11-16,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Centro,1,92.00,4.60,6.00,3.40
+ORD-20261193,2026-11-30,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Marketplace,Norte,1,64.00,5.12,6.00,4.50
+ORD-20261194,2026-11-23,SKU-104,Lámpara Minimalista Vidrio,Iluminación,Marketplace,Centro,1,78.00,3.90,0.00,4.50
+ORD-20261195,2026-11-15,SKU-110,Mouse Ergonómico Vertical,Periféricos,Marketplace,Norte,2,68.00,0.00,0.00,4.50
+ORD-20261196,2026-11-15,SKU-110,Mouse Ergonómico Vertical,Periféricos,Marketplace,Norte,1,68.00,0.00,6.00,4.50
+ORD-20261197,2026-11-26,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Web Directo,Centro,2,64.00,0.00,6.00,3.20
+ORD-20261198,2026-12-06,SKU-109,Hub USB-C 8 en 1 Gigabit,Conectividad,Marketplace,Sur,1,64.00,0.00,6.00,4.50
+ORD-20261199,2026-12-12,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Sur,1,118.00,5.90,6.00,3.20
+ORD-20261200,2026-11-17,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,1,145.00,0.00,0.00,3.20
+ORD-20260001,2026-12-04,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,1,145.00,0.00,0.00,3.20
+ORD-20260041,2026-12-05,SKU-103,"Monitor Portátil USB-C 15""",Pantallas,Web Directo,Caribe,1,189.00,9.45,0.00,3.20
+ORD-20260081,2026-11-15,SKU-101,Audífonos ANC Studio Pro,Audio,Web Directo,Caribe,1,145.00,7.25,0.00,3.20
+ORD-20260121,2026-11-28,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Norte,2,92.00,0.00,0.00,3.20
+ORD-20260161,2026-11-30,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Centro,1,92.00,0.00,6.00,3.20
+ORD-20260201,2026-12-13,SKU-106,Cámara Web 4K Enfoque Auto,Video,Web Directo,Sur,1,112.00,0.00,6.00,3.20
+ORD-20260241,2026-11-22,SKU-110,Mouse Ergonómico Vertical,Periféricos,Web Directo,Norte,2,68.00,0.00,0.00,3.20
+ORD-20260281,2026-11-19,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,Web Directo,Norte,1,92.00,7.36,6.00,3.20
+ORD-BAD-9000,2026-11-22,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,-1,118.00,0.00,6.00,3.20
+ORD-BAD-9001,2026-11-22,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,1,0.00,0.00,6.00,3.20
+ORD-BAD-9002,2026-11-22,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,-1,118.00,0.00,6.00,3.20
+ORD-BAD-9003,2026-11-22,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,1,0.00,0.00,6.00,3.20
+ORD-BAD-9004,2026-11-22,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,-1,118.00,0.00,6.00,3.20
+ORD-BAD-9005,2026-11-22,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,1,0.00,0.00,6.00,3.20
+ORD-BAD-9006,2026-11-22,SKU-102,Teclado Mecánico Compacto TKL,Periféricos,Web Directo,Centro,-1,118.00,0.00,6.00,3.20
+ORD-ORPH-9100,2026-11-25,SKU-LEGACY-90,Accesorio Descontinuado,Legacy,Marketplace,Norte,1,49.00,0.00,6.00,4.50
+ORD-ORPH-9101,2026-11-25,SKU-LEGACY-91,Accesorio Descontinuado,Legacy,Marketplace,Norte,1,49.00,0.00,6.00,4.50
+ORD-ORPH-9102,2026-11-25,SKU-LEGACY-92,Accesorio Descontinuado,Legacy,Marketplace,Norte,1,49.00,0.00,6.00,4.50
+ORD-ORPH-9103,2026-11-25,SKU-LEGACY-93,Accesorio Descontinuado,Legacy,Marketplace,Norte,1,49.00,0.00,6.00,4.50
+ORD-ORPH-9104,2026-11-25,SKU-LEGACY-94,Accesorio Descontinuado,Legacy,Marketplace,Norte,1,49.00,0.00,6.00,4.50
+ORD-ORPH-9105,2026-11-25,SKU-LEGACY-95,Accesorio Descontinuado,Legacy,Marketplace,Norte,1,49.00,0.00,6.00,4.50
+ORD-NOSHIP-9200,2026-11-28,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Sur,1,92.00,0.00,6.00,3.40
+ORD-NOSHIP-9201,2026-11-28,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Sur,1,92.00,0.00,6.00,3.40
+ORD-NOSHIP-9202,2026-11-28,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Sur,1,92.00,0.00,6.00,3.40
+ORD-NOSHIP-9203,2026-11-28,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Sur,1,92.00,0.00,6.00,3.40
+ORD-NOSHIP-9204,2026-11-28,SKU-105,Mochila Ejecutiva Impermeable,Accesorios,App Móvil,Sur,1,92.00,0.00,6.00,3.40

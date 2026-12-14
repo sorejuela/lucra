@@ -1,0 +1,127 @@
+{
+  "currency": "USD",
+  "source": "erp_maestro_costos",
+  "scenario": "mes_optimizado",
+  "items": [
+    {
+      "sku_id": "SKU-101",
+      "product_name": "Audífonos ANC Studio Pro",
+      "category": "Audio",
+      "unit_cost_usd": 74.0,
+      "packaging_cost_usd": 4.0,
+      "fulfillment_cost_usd": 4.5,
+      "return_restock_loss_pct": 58.0,
+      "is_free_shipping_promo": false
+    },
+    {
+      "sku_id": "SKU-102",
+      "product_name": "Teclado Mecánico Compacto TKL",
+      "category": "Periféricos",
+      "unit_cost_usd": 48.0,
+      "packaging_cost_usd": 2.8,
+      "fulfillment_cost_usd": 3.5,
+      "return_restock_loss_pct": 18.0,
+      "is_free_shipping_promo": false
+    },
+    {
+      "sku_id": "SKU-103",
+      "product_name": "Monitor Portátil USB-C 15\"",
+      "category": "Pantallas",
+      "unit_cost_usd": 92.0,
+      "packaging_cost_usd": 4.5,
+      "fulfillment_cost_usd": 4.5,
+      "return_restock_loss_pct": 24.0,
+      "is_free_shipping_promo": false
+    },
+    {
+      "sku_id": "SKU-104",
+      "product_name": "Lámpara Minimalista Vidrio",
+      "category": "Iluminación",
+      "unit_cost_usd": 38.0,
+      "packaging_cost_usd": 3.5,
+      "fulfillment_cost_usd": 3.5,
+      "return_restock_loss_pct": 78.0,
+      "is_free_shipping_promo": false
+    },
+    {
+      "sku_id": "SKU-105",
+      "product_name": "Mochila Ejecutiva Impermeable",
+      "category": "Accesorios",
+      "unit_cost_usd": 36.0,
+      "packaging_cost_usd": 2.1,
+      "fulfillment_cost_usd": 3.0,
+      "return_restock_loss_pct": 14.0,
+      "is_free_shipping_promo": false
+    },
+    {
+      "sku_id": "SKU-106",
+      "product_name": "Cámara Web 4K Enfoque Auto",
+      "category": "Video",
+      "unit_cost_usd": 45.0,
+      "packaging_cost_usd": 2.4,
+      "fulfillment_cost_usd": 3.2,
+      "return_restock_loss_pct": 20.0,
+      "is_free_shipping_promo": false
+    },
+    {
+      "sku_id": "SKU-107",
+      "product_name": "Set Termo Térmico 2-Pack",
+      "category": "Hogar",
+      "unit_cost_usd": 18.0,
+      "packaging_cost_usd": 2.1,
+      "fulfillment_cost_usd": 2.8,
+      "return_restock_loss_pct": 25.0,
+      "is_free_shipping_promo": false
+    },
+    {
+      "sku_id": "SKU-108",
+      "product_name": "Soporte Ergonómico Aluminio",
+      "category": "Oficina",
+      "unit_cost_usd": 21.0,
+      "packaging_cost_usd": 1.9,
+      "fulfillment_cost_usd": 2.6,
+      "return_restock_loss_pct": 12.0,
+      "is_free_shipping_promo": false
+    },
+    {
+      "sku_id": "SKU-109",
+      "product_name": "Hub USB-C 8 en 1 Gigabit",
+      "category": "Conectividad",
+      "unit_cost_usd": 24.0,
+      "packaging_cost_usd": 1.6,
+      "fulfillment_cost_usd": 2.4,
+      "return_restock_loss_pct": 15.0,
+      "is_free_shipping_promo": false
+    },
+    {
+      "sku_id": "SKU-110",
+      "product_name": "Mouse Ergonómico Vertical",
+      "category": "Periféricos",
+      "unit_cost_usd": 25.0,
+      "packaging_cost_usd": 1.7,
+      "fulfillment_cost_usd": 2.5,
+      "return_restock_loss_pct": 15.0,
+      "is_free_shipping_promo": false
+    },
+    {
+      "sku_id": "SKU-111",
+      "product_name": "Micrófono Condensador USB",
+      "category": "Audio",
+      "unit_cost_usd": 52.0,
+      "packaging_cost_usd": 3.0,
+      "fulfillment_cost_usd": 3.4,
+      "return_restock_loss_pct": 19.0,
+      "is_free_shipping_promo": false
+    },
+    {
+      "sku_id": "SKU-112",
+      "product_name": "Cargador GaN 100W Triple",
+      "category": "Energía",
+      "unit_cost_usd": 20.0,
+      "packaging_cost_usd": 1.5,
+      "fulfillment_cost_usd": 2.3,
+      "return_restock_loss_pct": 14.0,
+      "is_free_shipping_promo": false
+    }
+  ]
+}

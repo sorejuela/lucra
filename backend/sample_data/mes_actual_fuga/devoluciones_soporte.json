@@ -1,0 +1,2571 @@
+{
+  "source": "crm_soporte",
+  "scenario": "mes_actual_fuga",
+  "records": [
+    {
+      "ticket_id": "TCK-70001",
+      "order_id": "ORD-20260001",
+      "return_flag": true,
+      "refund_amount_usd": 145.0,
+      "reverse_shipping_usd": 16.16,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-11"
+    },
+    {
+      "ticket_id": "TCK-70002",
+      "order_id": "ORD-20260007",
+      "return_flag": true,
+      "refund_amount_usd": 34.0,
+      "reverse_shipping_usd": 9.46,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-28"
+    },
+    {
+      "ticket_id": "TCK-70003",
+      "order_id": "ORD-20260009",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-30"
+    },
+    {
+      "ticket_id": "TCK-70004",
+      "order_id": "ORD-20260018",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-24"
+    },
+    {
+      "ticket_id": "TCK-70005",
+      "order_id": "ORD-20260019",
+      "return_flag": true,
+      "refund_amount_usd": 118.0,
+      "reverse_shipping_usd": 8.33,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-24"
+    },
+    {
+      "ticket_id": "TCK-70006",
+      "order_id": "ORD-20260025",
+      "return_flag": true,
+      "refund_amount_usd": 78.0,
+      "reverse_shipping_usd": 14.86,
+      "reason_code": "DEFECTIVE_PRODUCT",
+      "created_at": "2026-11-29"
+    },
+    {
+      "ticket_id": "TCK-70007",
+      "order_id": "ORD-20260027",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-09"
+    },
+    {
+      "ticket_id": "TCK-70008",
+      "order_id": "ORD-20260029",
+      "return_flag": true,
+      "refund_amount_usd": 64.0,
+      "reverse_shipping_usd": 6.74,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-11-30"
+    },
+    {
+      "ticket_id": "TCK-70009",
+      "order_id": "ORD-20260035",
+      "return_flag": true,
+      "refund_amount_usd": 78.0,
+      "reverse_shipping_usd": 9.3,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-05"
+    },
+    {
+      "ticket_id": "TCK-70010",
+      "order_id": "ORD-20260036",
+      "return_flag": true,
+      "refund_amount_usd": 55.1,
+      "reverse_shipping_usd": 7.11,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-01"
+    },
+    {
+      "ticket_id": "TCK-70011",
+      "order_id": "ORD-20260040",
+      "return_flag": true,
+      "refund_amount_usd": 78.0,
+      "reverse_shipping_usd": 10.25,
+      "reason_code": "DEFECTIVE_PRODUCT",
+      "created_at": "2026-12-02"
+    },
+    {
+      "ticket_id": "TCK-70012",
+      "order_id": "ORD-20260045",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-24"
+    },
+    {
+      "ticket_id": "TCK-70013",
+      "order_id": "ORD-20260048",
+      "return_flag": true,
+      "refund_amount_usd": 78.0,
+      "reverse_shipping_usd": 10.24,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-15"
+    },
+    {
+      "ticket_id": "TCK-70014",
+      "order_id": "ORD-20260054",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-20"
+    },
+    {
+      "ticket_id": "TCK-70015",
+      "order_id": "ORD-20260058",
+      "return_flag": true,
+      "refund_amount_usd": 145.0,
+      "reverse_shipping_usd": 16.16,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-01"
+    },
+    {
+      "ticket_id": "TCK-70016",
+      "order_id": "ORD-20260060",
+      "return_flag": true,
+      "refund_amount_usd": 71.76,
+      "reverse_shipping_usd": 6.38,
+      "reason_code": "DEFECTIVE_PRODUCT",
+      "created_at": "2026-12-05"
+    },
+    {
+      "ticket_id": "TCK-70017",
+      "order_id": "ORD-20260061",
+      "return_flag": true,
+      "refund_amount_usd": 290.0,
+      "reverse_shipping_usd": 15.81,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-05"
+    },
+    {
+      "ticket_id": "TCK-70018",
+      "order_id": "ORD-20260063",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-07"
+    },
+    {
+      "ticket_id": "TCK-70019",
+      "order_id": "ORD-20260072",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-07"
+    },
+    {
+      "ticket_id": "TCK-70020",
+      "order_id": "ORD-20260079",
+      "return_flag": true,
+      "refund_amount_usd": 74.1,
+      "reverse_shipping_usd": 7.17,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-11-20"
+    },
+    {
+      "ticket_id": "TCK-70021",
+      "order_id": "ORD-20260081",
+      "return_flag": true,
+      "refund_amount_usd": 137.75,
+      "reverse_shipping_usd": 16.18,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-11-23"
+    },
+    {
+      "ticket_id": "TCK-70022",
+      "order_id": "ORD-20260090",
+      "return_flag": true,
+      "refund_amount_usd": 34.0,
+      "reverse_shipping_usd": 14.66,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-16"
+    },
+    {
+      "ticket_id": "TCK-70023",
+      "order_id": "ORD-20260098",
+      "return_flag": true,
+      "refund_amount_usd": 74.1,
+      "reverse_shipping_usd": 6.49,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-11-19"
+    },
+    {
+      "ticket_id": "TCK-70024",
+      "order_id": "ORD-20260099",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-25"
+    },
+    {
+      "ticket_id": "TCK-70025",
+      "order_id": "ORD-20260102",
+      "return_flag": true,
+      "refund_amount_usd": 71.76,
+      "reverse_shipping_usd": 15.03,
+      "reason_code": "DEFECTIVE_PRODUCT",
+      "created_at": "2026-12-11"
+    },
+    {
+      "ticket_id": "TCK-70026",
+      "order_id": "ORD-20260108",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-21"
+    },
+    {
+      "ticket_id": "TCK-70027",
+      "order_id": "ORD-20260109",
+      "return_flag": true,
+      "refund_amount_usd": 71.76,
+      "reverse_shipping_usd": 15.19,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-13"
+    },
+    {
+      "ticket_id": "TCK-70028",
+      "order_id": "ORD-20260112",
+      "return_flag": true,
+      "refund_amount_usd": 137.75,
+      "reverse_shipping_usd": 15.71,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-22"
+    },
+    {
+      "ticket_id": "TCK-70029",
+      "order_id": "ORD-20260117",
+      "return_flag": true,
+      "refund_amount_usd": 78.0,
+      "reverse_shipping_usd": 6.47,
+      "reason_code": "DEFECTIVE_PRODUCT",
+      "created_at": "2026-11-23"
+    },
+    {
+      "ticket_id": "TCK-70030",
+      "order_id": "ORD-20260124",
+      "return_flag": true,
+      "refund_amount_usd": 78.0,
+      "reverse_shipping_usd": 5.71,
+      "reason_code": "DEFECTIVE_PRODUCT",
+      "created_at": "2026-11-29"
+    },
+    {
+      "ticket_id": "TCK-70031",
+      "order_id": "ORD-20260126",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-10"
+    },
+    {
+      "ticket_id": "TCK-70032",
+      "order_id": "ORD-20260129",
+      "return_flag": true,
+      "refund_amount_usd": 78.0,
+      "reverse_shipping_usd": 10.8,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-11-20"
+    },
+    {
+      "ticket_id": "TCK-70033",
+      "order_id": "ORD-20260134",
+      "return_flag": true,
+      "refund_amount_usd": 137.75,
+      "reverse_shipping_usd": 15.19,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-11-26"
+    },
+    {
+      "ticket_id": "TCK-70034",
+      "order_id": "ORD-20260135",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-07"
+    },
+    {
+      "ticket_id": "TCK-70035",
+      "order_id": "ORD-20260143",
+      "return_flag": true,
+      "refund_amount_usd": 112.0,
+      "reverse_shipping_usd": 15.5,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-07"
+    },
+    {
+      "ticket_id": "TCK-70036",
+      "order_id": "ORD-20260144",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-02"
+    },
+    {
+      "ticket_id": "TCK-70037",
+      "order_id": "ORD-20260145",
+      "return_flag": true,
+      "refund_amount_usd": 78.0,
+      "reverse_shipping_usd": 9.76,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-01"
+    },
+    {
+      "ticket_id": "TCK-70038",
+      "order_id": "ORD-20260153",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-22"
+    },
+    {
+      "ticket_id": "TCK-70039",
+      "order_id": "ORD-20260155",
+      "return_flag": true,
+      "refund_amount_usd": 103.04,
+      "reverse_shipping_usd": 15.19,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-26"
+    },
+    {
+      "ticket_id": "TCK-70040",
+      "order_id": "ORD-20260162",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-17"
+    },
+    {
+      "ticket_id": "TCK-70041",
+      "order_id": "ORD-20260163",
+      "return_flag": true,
+      "refund_amount_usd": 266.8,
+      "reverse_shipping_usd": 15.63,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-02"
+    },
+    {
+      "ticket_id": "TCK-70042",
+      "order_id": "ORD-20260168",
+      "return_flag": true,
+      "refund_amount_usd": 145.0,
+      "reverse_shipping_usd": 15.67,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-04"
+    },
+    {
+      "ticket_id": "TCK-70043",
+      "order_id": "ORD-20260171",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-27"
+    },
+    {
+      "ticket_id": "TCK-70044",
+      "order_id": "ORD-20260174",
+      "return_flag": true,
+      "refund_amount_usd": 32.3,
+      "reverse_shipping_usd": 14.69,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-11-19"
+    },
+    {
+      "ticket_id": "TCK-70045",
+      "order_id": "ORD-20260180",
+      "return_flag": true,
+      "refund_amount_usd": 78.0,
+      "reverse_shipping_usd": 7.84,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-15"
+    },
+    {
+      "ticket_id": "TCK-70046",
+      "order_id": "ORD-20260185",
+      "return_flag": true,
+      "refund_amount_usd": 133.4,
+      "reverse_shipping_usd": 16.17,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-26"
+    },
+    {
+      "ticket_id": "TCK-70047",
+      "order_id": "ORD-20260187",
+      "return_flag": true,
+      "refund_amount_usd": 413.25,
+      "reverse_shipping_usd": 18.3,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-16"
+    },
+    {
+      "ticket_id": "TCK-70048",
+      "order_id": "ORD-20260189",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-01"
+    },
+    {
+      "ticket_id": "TCK-70049",
+      "order_id": "ORD-20260190",
+      "return_flag": true,
+      "refund_amount_usd": 62.56,
+      "reverse_shipping_usd": 10.91,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-19"
+    },
+    {
+      "ticket_id": "TCK-70050",
+      "order_id": "ORD-20260194",
+      "return_flag": true,
+      "refund_amount_usd": 169.28,
+      "reverse_shipping_usd": 16.97,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-11"
+    },
+    {
+      "ticket_id": "TCK-70051",
+      "order_id": "ORD-20260198",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-19"
+    },
+    {
+      "ticket_id": "TCK-70052",
+      "order_id": "ORD-20260203",
+      "return_flag": true,
+      "refund_amount_usd": 435.0,
+      "reverse_shipping_usd": 18.78,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-07"
+    },
+    {
+      "ticket_id": "TCK-70053",
+      "order_id": "ORD-20260207",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-15"
+    },
+    {
+      "ticket_id": "TCK-70054",
+      "order_id": "ORD-20260209",
+      "return_flag": true,
+      "refund_amount_usd": 108.56,
+      "reverse_shipping_usd": 10.8,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-12-04"
+    },
+    {
+      "ticket_id": "TCK-70055",
+      "order_id": "ORD-20260216",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-29"
+    },
+    {
+      "ticket_id": "TCK-70056",
+      "order_id": "ORD-20260225",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-01"
+    },
+    {
+      "ticket_id": "TCK-70057",
+      "order_id": "ORD-20260227",
+      "return_flag": true,
+      "refund_amount_usd": 189.0,
+      "reverse_shipping_usd": 14.94,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-02"
+    },
+    {
+      "ticket_id": "TCK-70058",
+      "order_id": "ORD-20260230",
+      "return_flag": true,
+      "refund_amount_usd": 78.0,
+      "reverse_shipping_usd": 10.82,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-02"
+    },
+    {
+      "ticket_id": "TCK-70059",
+      "order_id": "ORD-20260234",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-28"
+    },
+    {
+      "ticket_id": "TCK-70060",
+      "order_id": "ORD-20260243",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-02"
+    },
+    {
+      "ticket_id": "TCK-70061",
+      "order_id": "ORD-20260246",
+      "return_flag": true,
+      "refund_amount_usd": 68.0,
+      "reverse_shipping_usd": 15.58,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-14"
+    },
+    {
+      "ticket_id": "TCK-70062",
+      "order_id": "ORD-20260248",
+      "return_flag": true,
+      "refund_amount_usd": 68.0,
+      "reverse_shipping_usd": 12.35,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-20"
+    },
+    {
+      "ticket_id": "TCK-70063",
+      "order_id": "ORD-20260249",
+      "return_flag": true,
+      "refund_amount_usd": 68.0,
+      "reverse_shipping_usd": 8.11,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-02"
+    },
+    {
+      "ticket_id": "TCK-70064",
+      "order_id": "ORD-20260252",
+      "return_flag": true,
+      "refund_amount_usd": 400.2,
+      "reverse_shipping_usd": 18.68,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-14"
+    },
+    {
+      "ticket_id": "TCK-70065",
+      "order_id": "ORD-20260255",
+      "return_flag": true,
+      "refund_amount_usd": 87.4,
+      "reverse_shipping_usd": 14.76,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-05"
+    },
+    {
+      "ticket_id": "TCK-70066",
+      "order_id": "ORD-20260257",
+      "return_flag": true,
+      "refund_amount_usd": 74.1,
+      "reverse_shipping_usd": 15.85,
+      "reason_code": "DEFECTIVE_PRODUCT",
+      "created_at": "2026-12-14"
+    },
+    {
+      "ticket_id": "TCK-70067",
+      "order_id": "ORD-20260261",
+      "return_flag": true,
+      "refund_amount_usd": 78.0,
+      "reverse_shipping_usd": 11.78,
+      "reason_code": "DEFECTIVE_PRODUCT",
+      "created_at": "2026-12-04"
+    },
+    {
+      "ticket_id": "TCK-70068",
+      "order_id": "ORD-20260264",
+      "return_flag": true,
+      "refund_amount_usd": 92.0,
+      "reverse_shipping_usd": 10.54,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-11-26"
+    },
+    {
+      "ticket_id": "TCK-70069",
+      "order_id": "ORD-20260270",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-26"
+    },
+    {
+      "ticket_id": "TCK-70070",
+      "order_id": "ORD-20260273",
+      "return_flag": true,
+      "refund_amount_usd": 145.0,
+      "reverse_shipping_usd": 16.12,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-20"
+    },
+    {
+      "ticket_id": "TCK-70071",
+      "order_id": "ORD-20260279",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-05"
+    },
+    {
+      "ticket_id": "TCK-70072",
+      "order_id": "ORD-20260286",
+      "return_flag": true,
+      "refund_amount_usd": 64.6,
+      "reverse_shipping_usd": 16.0,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-03"
+    },
+    {
+      "ticket_id": "TCK-70073",
+      "order_id": "ORD-20260288",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-17"
+    },
+    {
+      "ticket_id": "TCK-70074",
+      "order_id": "ORD-20260290",
+      "return_flag": true,
+      "refund_amount_usd": 78.0,
+      "reverse_shipping_usd": 15.25,
+      "reason_code": "DEFECTIVE_PRODUCT",
+      "created_at": "2026-12-15"
+    },
+    {
+      "ticket_id": "TCK-70075",
+      "order_id": "ORD-20260297",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-10"
+    },
+    {
+      "ticket_id": "TCK-70076",
+      "order_id": "ORD-20260306",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-22"
+    },
+    {
+      "ticket_id": "TCK-70077",
+      "order_id": "ORD-20260315",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-03"
+    },
+    {
+      "ticket_id": "TCK-70078",
+      "order_id": "ORD-20260320",
+      "return_flag": true,
+      "refund_amount_usd": 275.5,
+      "reverse_shipping_usd": 16.96,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-15"
+    },
+    {
+      "ticket_id": "TCK-70079",
+      "order_id": "ORD-20260322",
+      "return_flag": true,
+      "refund_amount_usd": 78.0,
+      "reverse_shipping_usd": 8.79,
+      "reason_code": "DEFECTIVE_PRODUCT",
+      "created_at": "2026-11-21"
+    },
+    {
+      "ticket_id": "TCK-70080",
+      "order_id": "ORD-20260324",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-07"
+    },
+    {
+      "ticket_id": "TCK-70081",
+      "order_id": "ORD-20260325",
+      "return_flag": true,
+      "refund_amount_usd": 32.3,
+      "reverse_shipping_usd": 14.31,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-23"
+    },
+    {
+      "ticket_id": "TCK-70082",
+      "order_id": "ORD-20260330",
+      "return_flag": true,
+      "refund_amount_usd": 145.0,
+      "reverse_shipping_usd": 5.74,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-11-18"
+    },
+    {
+      "ticket_id": "TCK-70083",
+      "order_id": "ORD-20260332",
+      "return_flag": true,
+      "refund_amount_usd": 148.2,
+      "reverse_shipping_usd": 8.95,
+      "reason_code": "DEFECTIVE_PRODUCT",
+      "created_at": "2026-11-30"
+    },
+    {
+      "ticket_id": "TCK-70084",
+      "order_id": "ORD-20260333",
+      "return_flag": true,
+      "refund_amount_usd": 275.5,
+      "reverse_shipping_usd": 15.93,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-19"
+    },
+    {
+      "ticket_id": "TCK-70085",
+      "order_id": "ORD-20260337",
+      "return_flag": true,
+      "refund_amount_usd": 112.1,
+      "reverse_shipping_usd": 15.44,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-04"
+    },
+    {
+      "ticket_id": "TCK-70086",
+      "order_id": "ORD-20260342",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-24"
+    },
+    {
+      "ticket_id": "TCK-70087",
+      "order_id": "ORD-20260346",
+      "return_flag": true,
+      "refund_amount_usd": 71.76,
+      "reverse_shipping_usd": 9.06,
+      "reason_code": "DEFECTIVE_PRODUCT",
+      "created_at": "2026-11-22"
+    },
+    {
+      "ticket_id": "TCK-70088",
+      "order_id": "ORD-20260351",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-30"
+    },
+    {
+      "ticket_id": "TCK-70089",
+      "order_id": "ORD-20260354",
+      "return_flag": true,
+      "refund_amount_usd": 78.0,
+      "reverse_shipping_usd": 6.13,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-11-18"
+    },
+    {
+      "ticket_id": "TCK-70090",
+      "order_id": "ORD-20260356",
+      "return_flag": true,
+      "refund_amount_usd": 145.0,
+      "reverse_shipping_usd": 15.14,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-09"
+    },
+    {
+      "ticket_id": "TCK-70091",
+      "order_id": "ORD-20260360",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-08"
+    },
+    {
+      "ticket_id": "TCK-70092",
+      "order_id": "ORD-20260362",
+      "return_flag": true,
+      "refund_amount_usd": 60.8,
+      "reverse_shipping_usd": 15.2,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-12-05"
+    },
+    {
+      "ticket_id": "TCK-70093",
+      "order_id": "ORD-20260364",
+      "return_flag": true,
+      "refund_amount_usd": 71.76,
+      "reverse_shipping_usd": 6.44,
+      "reason_code": "DEFECTIVE_PRODUCT",
+      "created_at": "2026-12-15"
+    },
+    {
+      "ticket_id": "TCK-70094",
+      "order_id": "ORD-20260369",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-08"
+    },
+    {
+      "ticket_id": "TCK-70095",
+      "order_id": "ORD-20260378",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-21"
+    },
+    {
+      "ticket_id": "TCK-70096",
+      "order_id": "ORD-20260387",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-04"
+    },
+    {
+      "ticket_id": "TCK-70097",
+      "order_id": "ORD-20260389",
+      "return_flag": true,
+      "refund_amount_usd": 133.4,
+      "reverse_shipping_usd": 15.91,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-29"
+    },
+    {
+      "ticket_id": "TCK-70098",
+      "order_id": "ORD-20260394",
+      "return_flag": true,
+      "refund_amount_usd": 400.2,
+      "reverse_shipping_usd": 17.9,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-11"
+    },
+    {
+      "ticket_id": "TCK-70099",
+      "order_id": "ORD-20260396",
+      "return_flag": true,
+      "refund_amount_usd": 32.3,
+      "reverse_shipping_usd": 15.61,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-11-24"
+    },
+    {
+      "ticket_id": "TCK-70100",
+      "order_id": "ORD-20260403",
+      "return_flag": true,
+      "refund_amount_usd": 64.0,
+      "reverse_shipping_usd": 9.76,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-11-24"
+    },
+    {
+      "ticket_id": "TCK-70101",
+      "order_id": "ORD-20260405",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-11"
+    },
+    {
+      "ticket_id": "TCK-70102",
+      "order_id": "ORD-20260412",
+      "return_flag": true,
+      "refund_amount_usd": 400.2,
+      "reverse_shipping_usd": 18.45,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-06"
+    },
+    {
+      "ticket_id": "TCK-70103",
+      "order_id": "ORD-20260414",
+      "return_flag": true,
+      "refund_amount_usd": 78.0,
+      "reverse_shipping_usd": 15.5,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-12"
+    },
+    {
+      "ticket_id": "TCK-70104",
+      "order_id": "ORD-20260423",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-13"
+    },
+    {
+      "ticket_id": "TCK-70105",
+      "order_id": "ORD-20260427",
+      "return_flag": true,
+      "refund_amount_usd": 128.0,
+      "reverse_shipping_usd": 17.59,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-19"
+    },
+    {
+      "ticket_id": "TCK-70106",
+      "order_id": "ORD-20260432",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-23"
+    },
+    {
+      "ticket_id": "TCK-70107",
+      "order_id": "ORD-20260438",
+      "return_flag": true,
+      "refund_amount_usd": 31.28,
+      "reverse_shipping_usd": 14.57,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-09"
+    },
+    {
+      "ticket_id": "TCK-70108",
+      "order_id": "ORD-20260441",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-04"
+    },
+    {
+      "ticket_id": "TCK-70109",
+      "order_id": "ORD-20260449",
+      "return_flag": true,
+      "refund_amount_usd": 71.76,
+      "reverse_shipping_usd": 9.72,
+      "reason_code": "DEFECTIVE_PRODUCT",
+      "created_at": "2026-12-15"
+    },
+    {
+      "ticket_id": "TCK-70110",
+      "order_id": "ORD-20260450",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-27"
+    },
+    {
+      "ticket_id": "TCK-70111",
+      "order_id": "ORD-20260459",
+      "return_flag": true,
+      "refund_amount_usd": 275.5,
+      "reverse_shipping_usd": 17.3,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-24"
+    },
+    {
+      "ticket_id": "TCK-70112",
+      "order_id": "ORD-20260468",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-16"
+    },
+    {
+      "ticket_id": "TCK-70113",
+      "order_id": "ORD-20260477",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-09"
+    },
+    {
+      "ticket_id": "TCK-70114",
+      "order_id": "ORD-20260486",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-26"
+    },
+    {
+      "ticket_id": "TCK-70115",
+      "order_id": "ORD-20260495",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-22"
+    },
+    {
+      "ticket_id": "TCK-70116",
+      "order_id": "ORD-20260497",
+      "return_flag": true,
+      "refund_amount_usd": 133.4,
+      "reverse_shipping_usd": 14.77,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-01"
+    },
+    {
+      "ticket_id": "TCK-70117",
+      "order_id": "ORD-20260504",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-30"
+    },
+    {
+      "ticket_id": "TCK-70118",
+      "order_id": "ORD-20260506",
+      "return_flag": true,
+      "refund_amount_usd": 71.76,
+      "reverse_shipping_usd": 7.31,
+      "reason_code": "DEFECTIVE_PRODUCT",
+      "created_at": "2026-12-13"
+    },
+    {
+      "ticket_id": "TCK-70119",
+      "order_id": "ORD-20260507",
+      "return_flag": true,
+      "refund_amount_usd": 290.0,
+      "reverse_shipping_usd": 16.0,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-20"
+    },
+    {
+      "ticket_id": "TCK-70120",
+      "order_id": "ORD-20260508",
+      "return_flag": true,
+      "refund_amount_usd": 179.55,
+      "reverse_shipping_usd": 10.95,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-11-28"
+    },
+    {
+      "ticket_id": "TCK-70121",
+      "order_id": "ORD-20260509",
+      "return_flag": true,
+      "refund_amount_usd": 71.76,
+      "reverse_shipping_usd": 7.82,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-05"
+    },
+    {
+      "ticket_id": "TCK-70122",
+      "order_id": "ORD-20260510",
+      "return_flag": true,
+      "refund_amount_usd": 275.5,
+      "reverse_shipping_usd": 15.98,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-19"
+    },
+    {
+      "ticket_id": "TCK-70123",
+      "order_id": "ORD-20260513",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-03"
+    },
+    {
+      "ticket_id": "TCK-70124",
+      "order_id": "ORD-20260517",
+      "return_flag": true,
+      "refund_amount_usd": 78.0,
+      "reverse_shipping_usd": 11.43,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-11-28"
+    },
+    {
+      "ticket_id": "TCK-70125",
+      "order_id": "ORD-20260521",
+      "return_flag": true,
+      "refund_amount_usd": 435.0,
+      "reverse_shipping_usd": 17.64,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-19"
+    },
+    {
+      "ticket_id": "TCK-70126",
+      "order_id": "ORD-20260522",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-13"
+    },
+    {
+      "ticket_id": "TCK-70127",
+      "order_id": "ORD-20260531",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-22"
+    },
+    {
+      "ticket_id": "TCK-70128",
+      "order_id": "ORD-20260535",
+      "return_flag": true,
+      "refund_amount_usd": 145.0,
+      "reverse_shipping_usd": 14.56,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-09"
+    },
+    {
+      "ticket_id": "TCK-70129",
+      "order_id": "ORD-20260540",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-07"
+    },
+    {
+      "ticket_id": "TCK-70130",
+      "order_id": "ORD-20260542",
+      "return_flag": true,
+      "refund_amount_usd": 118.68,
+      "reverse_shipping_usd": 6.43,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-11-25"
+    },
+    {
+      "ticket_id": "TCK-70131",
+      "order_id": "ORD-20260549",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-22"
+    },
+    {
+      "ticket_id": "TCK-70132",
+      "order_id": "ORD-20260558",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-07"
+    },
+    {
+      "ticket_id": "TCK-70133",
+      "order_id": "ORD-20260566",
+      "return_flag": true,
+      "refund_amount_usd": 137.75,
+      "reverse_shipping_usd": 15.5,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-11"
+    },
+    {
+      "ticket_id": "TCK-70134",
+      "order_id": "ORD-20260567",
+      "return_flag": true,
+      "refund_amount_usd": 145.0,
+      "reverse_shipping_usd": 14.3,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-23"
+    },
+    {
+      "ticket_id": "TCK-70135",
+      "order_id": "ORD-20260570",
+      "return_flag": true,
+      "refund_amount_usd": 51.3,
+      "reverse_shipping_usd": 14.29,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-15"
+    },
+    {
+      "ticket_id": "TCK-70136",
+      "order_id": "ORD-20260573",
+      "return_flag": true,
+      "refund_amount_usd": 106.4,
+      "reverse_shipping_usd": 6.55,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-11-27"
+    },
+    {
+      "ticket_id": "TCK-70137",
+      "order_id": "ORD-20260576",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-20"
+    },
+    {
+      "ticket_id": "TCK-70138",
+      "order_id": "ORD-20260585",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-16"
+    },
+    {
+      "ticket_id": "TCK-70139",
+      "order_id": "ORD-20260594",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-27"
+    },
+    {
+      "ticket_id": "TCK-70140",
+      "order_id": "ORD-20260598",
+      "return_flag": true,
+      "refund_amount_usd": 122.55,
+      "reverse_shipping_usd": 15.46,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-11"
+    },
+    {
+      "ticket_id": "TCK-70141",
+      "order_id": "ORD-20260601",
+      "return_flag": true,
+      "refund_amount_usd": 92.0,
+      "reverse_shipping_usd": 15.53,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-11"
+    },
+    {
+      "ticket_id": "TCK-70142",
+      "order_id": "ORD-20260603",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-11"
+    },
+    {
+      "ticket_id": "TCK-70143",
+      "order_id": "ORD-20260605",
+      "return_flag": true,
+      "refund_amount_usd": 78.0,
+      "reverse_shipping_usd": 15.9,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-11-20"
+    },
+    {
+      "ticket_id": "TCK-70144",
+      "order_id": "ORD-20260608",
+      "return_flag": true,
+      "refund_amount_usd": 179.55,
+      "reverse_shipping_usd": 11.01,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-13"
+    },
+    {
+      "ticket_id": "TCK-70145",
+      "order_id": "ORD-20260609",
+      "return_flag": true,
+      "refund_amount_usd": 145.0,
+      "reverse_shipping_usd": 15.81,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-02"
+    },
+    {
+      "ticket_id": "TCK-70146",
+      "order_id": "ORD-20260612",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-09"
+    },
+    {
+      "ticket_id": "TCK-70147",
+      "order_id": "ORD-20260617",
+      "return_flag": true,
+      "refund_amount_usd": 290.0,
+      "reverse_shipping_usd": 17.07,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-21"
+    },
+    {
+      "ticket_id": "TCK-70148",
+      "order_id": "ORD-20260618",
+      "return_flag": true,
+      "refund_amount_usd": 137.75,
+      "reverse_shipping_usd": 16.0,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-10"
+    },
+    {
+      "ticket_id": "TCK-70149",
+      "order_id": "ORD-20260620",
+      "return_flag": true,
+      "refund_amount_usd": 133.4,
+      "reverse_shipping_usd": 14.99,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-21"
+    },
+    {
+      "ticket_id": "TCK-70150",
+      "order_id": "ORD-20260621",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-08"
+    },
+    {
+      "ticket_id": "TCK-70151",
+      "order_id": "ORD-20260630",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-17"
+    },
+    {
+      "ticket_id": "TCK-70152",
+      "order_id": "ORD-20260639",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-29"
+    },
+    {
+      "ticket_id": "TCK-70153",
+      "order_id": "ORD-20260644",
+      "return_flag": true,
+      "refund_amount_usd": 58.0,
+      "reverse_shipping_usd": 6.68,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-11-18"
+    },
+    {
+      "ticket_id": "TCK-70154",
+      "order_id": "ORD-20260648",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-04"
+    },
+    {
+      "ticket_id": "TCK-70155",
+      "order_id": "ORD-20260657",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-09"
+    },
+    {
+      "ticket_id": "TCK-70156",
+      "order_id": "ORD-20260659",
+      "return_flag": true,
+      "refund_amount_usd": 78.0,
+      "reverse_shipping_usd": 6.09,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-06"
+    },
+    {
+      "ticket_id": "TCK-70157",
+      "order_id": "ORD-20260666",
+      "return_flag": true,
+      "refund_amount_usd": 116.0,
+      "reverse_shipping_usd": 16.64,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-12"
+    },
+    {
+      "ticket_id": "TCK-70158",
+      "order_id": "ORD-20260672",
+      "return_flag": true,
+      "refund_amount_usd": 84.64,
+      "reverse_shipping_usd": 7.7,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-12-16"
+    },
+    {
+      "ticket_id": "TCK-70159",
+      "order_id": "ORD-20260675",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-05"
+    },
+    {
+      "ticket_id": "TCK-70160",
+      "order_id": "ORD-20260684",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-24"
+    },
+    {
+      "ticket_id": "TCK-70161",
+      "order_id": "ORD-20260691",
+      "return_flag": true,
+      "refund_amount_usd": 137.75,
+      "reverse_shipping_usd": 14.23,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-30"
+    },
+    {
+      "ticket_id": "TCK-70162",
+      "order_id": "ORD-20260693",
+      "return_flag": true,
+      "refund_amount_usd": 84.64,
+      "reverse_shipping_usd": 15.71,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-12-16"
+    },
+    {
+      "ticket_id": "TCK-70163",
+      "order_id": "ORD-20260694",
+      "return_flag": true,
+      "refund_amount_usd": 129.0,
+      "reverse_shipping_usd": 14.62,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-12"
+    },
+    {
+      "ticket_id": "TCK-70164",
+      "order_id": "ORD-20260702",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-27"
+    },
+    {
+      "ticket_id": "TCK-70165",
+      "order_id": "ORD-20260711",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-11"
+    },
+    {
+      "ticket_id": "TCK-70166",
+      "order_id": "ORD-20260714",
+      "return_flag": true,
+      "refund_amount_usd": 112.0,
+      "reverse_shipping_usd": 7.72,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-12-16"
+    },
+    {
+      "ticket_id": "TCK-70167",
+      "order_id": "ORD-20260715",
+      "return_flag": true,
+      "refund_amount_usd": 133.4,
+      "reverse_shipping_usd": 15.65,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-14"
+    },
+    {
+      "ticket_id": "TCK-70168",
+      "order_id": "ORD-20260720",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-18"
+    },
+    {
+      "ticket_id": "TCK-70169",
+      "order_id": "ORD-20260722",
+      "return_flag": true,
+      "refund_amount_usd": 78.0,
+      "reverse_shipping_usd": 9.81,
+      "reason_code": "DEFECTIVE_PRODUCT",
+      "created_at": "2026-12-12"
+    },
+    {
+      "ticket_id": "TCK-70170",
+      "order_id": "ORD-20260729",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-24"
+    },
+    {
+      "ticket_id": "TCK-70171",
+      "order_id": "ORD-20260731",
+      "return_flag": true,
+      "refund_amount_usd": 74.1,
+      "reverse_shipping_usd": 6.32,
+      "reason_code": "DEFECTIVE_PRODUCT",
+      "created_at": "2026-11-30"
+    },
+    {
+      "ticket_id": "TCK-70172",
+      "order_id": "ORD-20260738",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-12"
+    },
+    {
+      "ticket_id": "TCK-70173",
+      "order_id": "ORD-20260747",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-09"
+    },
+    {
+      "ticket_id": "TCK-70174",
+      "order_id": "ORD-20260750",
+      "return_flag": true,
+      "refund_amount_usd": 118.0,
+      "reverse_shipping_usd": 15.2,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-14"
+    },
+    {
+      "ticket_id": "TCK-70175",
+      "order_id": "ORD-20260752",
+      "return_flag": true,
+      "refund_amount_usd": 34.0,
+      "reverse_shipping_usd": 15.52,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-05"
+    },
+    {
+      "ticket_id": "TCK-70176",
+      "order_id": "ORD-20260754",
+      "return_flag": true,
+      "refund_amount_usd": 290.0,
+      "reverse_shipping_usd": 16.63,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-20"
+    },
+    {
+      "ticket_id": "TCK-70177",
+      "order_id": "ORD-20260756",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-14"
+    },
+    {
+      "ticket_id": "TCK-70178",
+      "order_id": "ORD-20260763",
+      "return_flag": true,
+      "refund_amount_usd": 156.0,
+      "reverse_shipping_usd": 8.68,
+      "reason_code": "DEFECTIVE_PRODUCT",
+      "created_at": "2026-11-23"
+    },
+    {
+      "ticket_id": "TCK-70179",
+      "order_id": "ORD-20260765",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-14"
+    },
+    {
+      "ticket_id": "TCK-70180",
+      "order_id": "ORD-20260767",
+      "return_flag": true,
+      "refund_amount_usd": 92.0,
+      "reverse_shipping_usd": 7.02,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-11-26"
+    },
+    {
+      "ticket_id": "TCK-70181",
+      "order_id": "ORD-20260771",
+      "return_flag": true,
+      "refund_amount_usd": 34.0,
+      "reverse_shipping_usd": 6.27,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-12-09"
+    },
+    {
+      "ticket_id": "TCK-70182",
+      "order_id": "ORD-20260774",
+      "return_flag": true,
+      "refund_amount_usd": 55.1,
+      "reverse_shipping_usd": 6.82,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-12-05"
+    },
+    {
+      "ticket_id": "TCK-70183",
+      "order_id": "ORD-20260783",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-07"
+    },
+    {
+      "ticket_id": "TCK-70184",
+      "order_id": "ORD-20260788",
+      "return_flag": true,
+      "refund_amount_usd": 413.25,
+      "reverse_shipping_usd": 17.7,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-11"
+    },
+    {
+      "ticket_id": "TCK-70185",
+      "order_id": "ORD-20260789",
+      "return_flag": true,
+      "refund_amount_usd": 290.0,
+      "reverse_shipping_usd": 15.64,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-23"
+    },
+    {
+      "ticket_id": "TCK-70186",
+      "order_id": "ORD-20260790",
+      "return_flag": true,
+      "refund_amount_usd": 64.0,
+      "reverse_shipping_usd": 11.43,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-11-25"
+    },
+    {
+      "ticket_id": "TCK-70187",
+      "order_id": "ORD-20260792",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-12"
+    },
+    {
+      "ticket_id": "TCK-70188",
+      "order_id": "ORD-20260801",
+      "return_flag": true,
+      "refund_amount_usd": 71.76,
+      "reverse_shipping_usd": 6.9,
+      "reason_code": "DEFECTIVE_PRODUCT",
+      "created_at": "2026-12-02"
+    },
+    {
+      "ticket_id": "TCK-70189",
+      "order_id": "ORD-20260804",
+      "return_flag": true,
+      "refund_amount_usd": 118.0,
+      "reverse_shipping_usd": 14.66,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-15"
+    },
+    {
+      "ticket_id": "TCK-70190",
+      "order_id": "ORD-20260810",
+      "return_flag": true,
+      "refund_amount_usd": 60.8,
+      "reverse_shipping_usd": 15.24,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-13"
+    },
+    {
+      "ticket_id": "TCK-70191",
+      "order_id": "ORD-20260811",
+      "return_flag": true,
+      "refund_amount_usd": 34.0,
+      "reverse_shipping_usd": 10.1,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-11-22"
+    },
+    {
+      "ticket_id": "TCK-70192",
+      "order_id": "ORD-20260819",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-16"
+    },
+    {
+      "ticket_id": "TCK-70193",
+      "order_id": "ORD-20260820",
+      "return_flag": true,
+      "refund_amount_usd": 237.36,
+      "reverse_shipping_usd": 17.01,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-13"
+    },
+    {
+      "ticket_id": "TCK-70194",
+      "order_id": "ORD-20260823",
+      "return_flag": true,
+      "refund_amount_usd": 174.8,
+      "reverse_shipping_usd": 16.52,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-12-13"
+    },
+    {
+      "ticket_id": "TCK-70195",
+      "order_id": "ORD-20260824",
+      "return_flag": true,
+      "refund_amount_usd": 34.0,
+      "reverse_shipping_usd": 14.74,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-12-19"
+    },
+    {
+      "ticket_id": "TCK-70196",
+      "order_id": "ORD-20260828",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-12"
+    },
+    {
+      "ticket_id": "TCK-70197",
+      "order_id": "ORD-20260832",
+      "return_flag": true,
+      "refund_amount_usd": 145.0,
+      "reverse_shipping_usd": 14.85,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-01"
+    },
+    {
+      "ticket_id": "TCK-70198",
+      "order_id": "ORD-20260837",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-06"
+    },
+    {
+      "ticket_id": "TCK-70199",
+      "order_id": "ORD-20260846",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-14"
+    },
+    {
+      "ticket_id": "TCK-70200",
+      "order_id": "ORD-20260853",
+      "return_flag": true,
+      "refund_amount_usd": 145.0,
+      "reverse_shipping_usd": 14.31,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-19"
+    },
+    {
+      "ticket_id": "TCK-70201",
+      "order_id": "ORD-20260854",
+      "return_flag": true,
+      "refund_amount_usd": 145.0,
+      "reverse_shipping_usd": 15.49,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-04"
+    },
+    {
+      "ticket_id": "TCK-70202",
+      "order_id": "ORD-20260855",
+      "return_flag": true,
+      "refund_amount_usd": 145.0,
+      "reverse_shipping_usd": 16.2,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-29"
+    },
+    {
+      "ticket_id": "TCK-70203",
+      "order_id": "ORD-20260864",
+      "return_flag": true,
+      "refund_amount_usd": 137.75,
+      "reverse_shipping_usd": 14.37,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-04"
+    },
+    {
+      "ticket_id": "TCK-70204",
+      "order_id": "ORD-20260869",
+      "return_flag": true,
+      "refund_amount_usd": 290.0,
+      "reverse_shipping_usd": 15.62,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-26"
+    },
+    {
+      "ticket_id": "TCK-70205",
+      "order_id": "ORD-20260870",
+      "return_flag": true,
+      "refund_amount_usd": 400.2,
+      "reverse_shipping_usd": 11.48,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-12-19"
+    },
+    {
+      "ticket_id": "TCK-70206",
+      "order_id": "ORD-20260873",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-22"
+    },
+    {
+      "ticket_id": "TCK-70207",
+      "order_id": "ORD-20260876",
+      "return_flag": true,
+      "refund_amount_usd": 290.0,
+      "reverse_shipping_usd": 17.02,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-21"
+    },
+    {
+      "ticket_id": "TCK-70208",
+      "order_id": "ORD-20260878",
+      "return_flag": true,
+      "refund_amount_usd": 145.0,
+      "reverse_shipping_usd": 15.74,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-06"
+    },
+    {
+      "ticket_id": "TCK-70209",
+      "order_id": "ORD-20260882",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-08"
+    },
+    {
+      "ticket_id": "TCK-70210",
+      "order_id": "ORD-20260889",
+      "return_flag": true,
+      "refund_amount_usd": 145.0,
+      "reverse_shipping_usd": 15.42,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-24"
+    },
+    {
+      "ticket_id": "TCK-70211",
+      "order_id": "ORD-20260891",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-12"
+    },
+    {
+      "ticket_id": "TCK-70212",
+      "order_id": "ORD-20260892",
+      "return_flag": true,
+      "refund_amount_usd": 68.0,
+      "reverse_shipping_usd": 11.24,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-12-01"
+    },
+    {
+      "ticket_id": "TCK-70213",
+      "order_id": "ORD-20260893",
+      "return_flag": true,
+      "refund_amount_usd": 78.0,
+      "reverse_shipping_usd": 7.36,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-15"
+    },
+    {
+      "ticket_id": "TCK-70214",
+      "order_id": "ORD-20260898",
+      "return_flag": true,
+      "refund_amount_usd": 78.0,
+      "reverse_shipping_usd": 14.28,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-07"
+    },
+    {
+      "ticket_id": "TCK-70215",
+      "order_id": "ORD-20260899",
+      "return_flag": true,
+      "refund_amount_usd": 116.0,
+      "reverse_shipping_usd": 16.62,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-18"
+    },
+    {
+      "ticket_id": "TCK-70216",
+      "order_id": "ORD-20260900",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-11"
+    },
+    {
+      "ticket_id": "TCK-70217",
+      "order_id": "ORD-20260909",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-05"
+    },
+    {
+      "ticket_id": "TCK-70218",
+      "order_id": "ORD-20260910",
+      "return_flag": true,
+      "refund_amount_usd": 266.8,
+      "reverse_shipping_usd": 15.54,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-20"
+    },
+    {
+      "ticket_id": "TCK-70219",
+      "order_id": "ORD-20260918",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-30"
+    },
+    {
+      "ticket_id": "TCK-70220",
+      "order_id": "ORD-20260919",
+      "return_flag": true,
+      "refund_amount_usd": 137.75,
+      "reverse_shipping_usd": 14.35,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-25"
+    },
+    {
+      "ticket_id": "TCK-70221",
+      "order_id": "ORD-20260927",
+      "return_flag": true,
+      "refund_amount_usd": 290.0,
+      "reverse_shipping_usd": 15.7,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-06"
+    },
+    {
+      "ticket_id": "TCK-70222",
+      "order_id": "ORD-20260936",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-18"
+    },
+    {
+      "ticket_id": "TCK-70223",
+      "order_id": "ORD-20260945",
+      "return_flag": true,
+      "refund_amount_usd": 148.2,
+      "reverse_shipping_usd": 7.46,
+      "reason_code": "DEFECTIVE_PRODUCT",
+      "created_at": "2026-12-03"
+    },
+    {
+      "ticket_id": "TCK-70224",
+      "order_id": "ORD-20260949",
+      "return_flag": true,
+      "refund_amount_usd": 290.0,
+      "reverse_shipping_usd": 17.54,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-07"
+    },
+    {
+      "ticket_id": "TCK-70225",
+      "order_id": "ORD-20260951",
+      "return_flag": true,
+      "refund_amount_usd": 60.8,
+      "reverse_shipping_usd": 9.7,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-11-23"
+    },
+    {
+      "ticket_id": "TCK-70226",
+      "order_id": "ORD-20260953",
+      "return_flag": true,
+      "refund_amount_usd": 112.1,
+      "reverse_shipping_usd": 5.92,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-12-08"
+    },
+    {
+      "ticket_id": "TCK-70227",
+      "order_id": "ORD-20260954",
+      "return_flag": true,
+      "refund_amount_usd": 290.0,
+      "reverse_shipping_usd": 10.13,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-11-28"
+    },
+    {
+      "ticket_id": "TCK-70228",
+      "order_id": "ORD-20260960",
+      "return_flag": true,
+      "refund_amount_usd": 133.4,
+      "reverse_shipping_usd": 15.22,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-02"
+    },
+    {
+      "ticket_id": "TCK-70229",
+      "order_id": "ORD-20260963",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-16"
+    },
+    {
+      "ticket_id": "TCK-70230",
+      "order_id": "ORD-20260970",
+      "return_flag": true,
+      "refund_amount_usd": 64.0,
+      "reverse_shipping_usd": 11.71,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-12-13"
+    },
+    {
+      "ticket_id": "TCK-70231",
+      "order_id": "ORD-20260971",
+      "return_flag": true,
+      "refund_amount_usd": 275.5,
+      "reverse_shipping_usd": 16.64,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-08"
+    },
+    {
+      "ticket_id": "TCK-70232",
+      "order_id": "ORD-20260972",
+      "return_flag": true,
+      "refund_amount_usd": 266.8,
+      "reverse_shipping_usd": 16.6,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-20"
+    },
+    {
+      "ticket_id": "TCK-70233",
+      "order_id": "ORD-20260978",
+      "return_flag": true,
+      "refund_amount_usd": 137.75,
+      "reverse_shipping_usd": 15.23,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-26"
+    },
+    {
+      "ticket_id": "TCK-70234",
+      "order_id": "ORD-20260981",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-06"
+    },
+    {
+      "ticket_id": "TCK-70235",
+      "order_id": "ORD-20260987",
+      "return_flag": true,
+      "refund_amount_usd": 290.0,
+      "reverse_shipping_usd": 16.9,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-29"
+    },
+    {
+      "ticket_id": "TCK-70236",
+      "order_id": "ORD-20260989",
+      "return_flag": true,
+      "refund_amount_usd": 68.0,
+      "reverse_shipping_usd": 15.82,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-23"
+    },
+    {
+      "ticket_id": "TCK-70237",
+      "order_id": "ORD-20260990",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-05"
+    },
+    {
+      "ticket_id": "TCK-70238",
+      "order_id": "ORD-20260999",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-16"
+    },
+    {
+      "ticket_id": "TCK-70239",
+      "order_id": "ORD-20261002",
+      "return_flag": true,
+      "refund_amount_usd": 78.0,
+      "reverse_shipping_usd": 6.65,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-15"
+    },
+    {
+      "ticket_id": "TCK-70240",
+      "order_id": "ORD-20261004",
+      "return_flag": true,
+      "refund_amount_usd": 108.0,
+      "reverse_shipping_usd": 16.11,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-30"
+    },
+    {
+      "ticket_id": "TCK-70241",
+      "order_id": "ORD-20261008",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-17"
+    },
+    {
+      "ticket_id": "TCK-70242",
+      "order_id": "ORD-20261017",
+      "return_flag": true,
+      "refund_amount_usd": 290.0,
+      "reverse_shipping_usd": 16.11,
+      "reason_code": "DAMAGED_IN_TRANSIT",
+      "created_at": "2026-12-16"
+    },
+    {
+      "ticket_id": "TCK-70243",
+      "order_id": "ORD-20261026",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-06"
+    },
+    {
+      "ticket_id": "TCK-70244",
+      "order_id": "ORD-20261028",
+      "return_flag": true,
+      "refund_amount_usd": 64.0,
+      "reverse_shipping_usd": 16.02,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-08"
+    },
+    {
+      "ticket_id": "TCK-70245",
+      "order_id": "ORD-20261029",
+      "return_flag": true,
+      "refund_amount_usd": 125.12,
+      "reverse_shipping_usd": 9.52,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-12-02"
+    },
+    {
+      "ticket_id": "TCK-70246",
+      "order_id": "ORD-20261030",
+      "return_flag": true,
+      "refund_amount_usd": 143.52,
+      "reverse_shipping_usd": 7.93,
+      "reason_code": "DEFECTIVE_PRODUCT",
+      "created_at": "2026-11-20"
+    },
+    {
+      "ticket_id": "TCK-70247",
+      "order_id": "ORD-20261033",
+      "return_flag": true,
+      "refund_amount_usd": 92.0,
+      "reverse_shipping_usd": 6.87,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-12-04"
+    },
+    {
+      "ticket_id": "TCK-70248",
+      "order_id": "ORD-20261035",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-08"
+    },
+    {
+      "ticket_id": "TCK-70249",
+      "order_id": "ORD-20261044",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-22"
+    },
+    {
+      "ticket_id": "TCK-70250",
+      "order_id": "ORD-20261047",
+      "return_flag": true,
+      "refund_amount_usd": 145.0,
+      "reverse_shipping_usd": 15.08,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-07"
+    },
+    {
+      "ticket_id": "TCK-70251",
+      "order_id": "ORD-20261053",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-07"
+    },
+    {
+      "ticket_id": "TCK-70252",
+      "order_id": "ORD-20261062",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-04"
+    },
+    {
+      "ticket_id": "TCK-70253",
+      "order_id": "ORD-20261065",
+      "return_flag": true,
+      "refund_amount_usd": 145.0,
+      "reverse_shipping_usd": 14.38,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-19"
+    },
+    {
+      "ticket_id": "TCK-70254",
+      "order_id": "ORD-20261067",
+      "return_flag": true,
+      "refund_amount_usd": 189.0,
+      "reverse_shipping_usd": 14.31,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-26"
+    },
+    {
+      "ticket_id": "TCK-70255",
+      "order_id": "ORD-20261070",
+      "return_flag": true,
+      "refund_amount_usd": 173.88,
+      "reverse_shipping_usd": 11.27,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-21"
+    },
+    {
+      "ticket_id": "TCK-70256",
+      "order_id": "ORD-20261071",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-14"
+    },
+    {
+      "ticket_id": "TCK-70257",
+      "order_id": "ORD-20261078",
+      "return_flag": true,
+      "refund_amount_usd": 290.0,
+      "reverse_shipping_usd": 15.75,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-16"
+    },
+    {
+      "ticket_id": "TCK-70258",
+      "order_id": "ORD-20261080",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-22"
+    },
+    {
+      "ticket_id": "TCK-70259",
+      "order_id": "ORD-20261089",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-23"
+    },
+    {
+      "ticket_id": "TCK-70260",
+      "order_id": "ORD-20261091",
+      "return_flag": true,
+      "refund_amount_usd": 435.0,
+      "reverse_shipping_usd": 17.29,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-23"
+    },
+    {
+      "ticket_id": "TCK-70261",
+      "order_id": "ORD-20261098",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-25"
+    },
+    {
+      "ticket_id": "TCK-70262",
+      "order_id": "ORD-20261107",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-03"
+    },
+    {
+      "ticket_id": "TCK-70263",
+      "order_id": "ORD-20261115",
+      "return_flag": true,
+      "refund_amount_usd": 34.0,
+      "reverse_shipping_usd": 6.4,
+      "reason_code": "SIZE_OR_FIT",
+      "created_at": "2026-11-28"
+    },
+    {
+      "ticket_id": "TCK-70264",
+      "order_id": "ORD-20261116",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-30"
+    },
+    {
+      "ticket_id": "TCK-70265",
+      "order_id": "ORD-20261123",
+      "return_flag": true,
+      "refund_amount_usd": 156.0,
+      "reverse_shipping_usd": 11.81,
+      "reason_code": "DEFECTIVE_PRODUCT",
+      "created_at": "2026-12-04"
+    },
+    {
+      "ticket_id": "TCK-70266",
+      "order_id": "ORD-20261125",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-25"
+    },
+    {
+      "ticket_id": "TCK-70267",
+      "order_id": "ORD-20261130",
+      "return_flag": true,
+      "refund_amount_usd": 137.75,
+      "reverse_shipping_usd": 16.14,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-21"
+    },
+    {
+      "ticket_id": "TCK-70268",
+      "order_id": "ORD-20261133",
+      "return_flag": true,
+      "refund_amount_usd": 145.0,
+      "reverse_shipping_usd": 15.21,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-07"
+    },
+    {
+      "ticket_id": "TCK-70269",
+      "order_id": "ORD-20261134",
+      "return_flag": true,
+      "refund_amount_usd": 34.0,
+      "reverse_shipping_usd": 10.93,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-10"
+    },
+    {
+      "ticket_id": "TCK-70270",
+      "order_id": "ORD-20261143",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-30"
+    },
+    {
+      "ticket_id": "TCK-70271",
+      "order_id": "ORD-20261148",
+      "return_flag": true,
+      "refund_amount_usd": 49.68,
+      "reverse_shipping_usd": 16.11,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-23"
+    },
+    {
+      "ticket_id": "TCK-70272",
+      "order_id": "ORD-20261149",
+      "return_flag": true,
+      "refund_amount_usd": 173.88,
+      "reverse_shipping_usd": 14.76,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-18"
+    },
+    {
+      "ticket_id": "TCK-70273",
+      "order_id": "ORD-20261152",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-01"
+    },
+    {
+      "ticket_id": "TCK-70274",
+      "order_id": "ORD-20261161",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-12"
+    },
+    {
+      "ticket_id": "TCK-70275",
+      "order_id": "ORD-20261170",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-07"
+    },
+    {
+      "ticket_id": "TCK-70276",
+      "order_id": "ORD-20261179",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-04"
+    },
+    {
+      "ticket_id": "TCK-70277",
+      "order_id": "ORD-20261183",
+      "return_flag": true,
+      "refund_amount_usd": 49.68,
+      "reverse_shipping_usd": 15.14,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-06"
+    },
+    {
+      "ticket_id": "TCK-70278",
+      "order_id": "ORD-20261188",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-12-04"
+    },
+    {
+      "ticket_id": "TCK-70279",
+      "order_id": "ORD-20261197",
+      "return_flag": false,
+      "refund_amount_usd": 0.0,
+      "reverse_shipping_usd": 0.0,
+      "reason_code": "INQUIRY_RESOLVED",
+      "created_at": "2026-11-29"
+    },
+    {
+      "ticket_id": "TCK-70280",
+      "order_id": "ORD-20261199",
+      "return_flag": true,
+      "refund_amount_usd": 112.1,
+      "reverse_shipping_usd": 15.01,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-12-20"
+    },
+    {
+      "ticket_id": "TCK-70281",
+      "order_id": "ORD-20261200",
+      "return_flag": true,
+      "refund_amount_usd": 145.0,
+      "reverse_shipping_usd": 16.0,
+      "reason_code": "LATE_DELIVERY",
+      "created_at": "2026-11-27"
+    },
+    {
+      "ticket_id": "TCK-ORPH-9900",
+      "order_id": "ORD-UNKNOWN-9900",
+      "return_flag": true,
+      "refund_amount_usd": 55.0,
+      "reverse_shipping_usd": 8.5,
+      "reason_code": "ORPHAN_CRM_TICKET",
+      "created_at": "2026-11-29"
+    },
+    {
+      "ticket_id": "TCK-ORPH-9901",
+      "order_id": "ORD-UNKNOWN-9901",
+      "return_flag": true,
+      "refund_amount_usd": 55.0,
+      "reverse_shipping_usd": 8.5,
+      "reason_code": "ORPHAN_CRM_TICKET",
+      "created_at": "2026-11-29"
+    },
+    {
+      "ticket_id": "TCK-ORPH-9902",
+      "order_id": "ORD-UNKNOWN-9902",
+      "return_flag": true,
+      "refund_amount_usd": 55.0,
+      "reverse_shipping_usd": 8.5,
+      "reason_code": "ORPHAN_CRM_TICKET",
+      "created_at": "2026-11-29"
+    },
+    {
+      "ticket_id": "TCK-ORPH-9903",
+      "order_id": "ORD-UNKNOWN-9903",
+      "return_flag": true,
+      "refund_amount_usd": 55.0,
+      "reverse_shipping_usd": 8.5,
+      "reason_code": "ORPHAN_CRM_TICKET",
+      "created_at": "2026-11-29"
+    }
+  ]
+}

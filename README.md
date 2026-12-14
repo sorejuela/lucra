@@ -1,0 +1,134 @@
+# Lucra — Auditoría de Margen Neto Real en AWS
+
+> **Hackathon AWS desde Cero · Reto 2: Inteligencia de Datos**  
+> Plataforma serverless en AWS que unifica 4 fuentes heterogéneas de un e-commerce, sanea anomalías en cuarentena, descubre qué productos estrella destruyen margen neto y simula palancas de recuperación en tiempo real.
+
+- **Demo en vivo (AWS CloudFront HTTPS):** https://d3d25iyib67js0.cloudfront.net
+- **API pública (Amazon API Gateway HTTP v2):** https://vi7r7hme57.execute-api.us-east-1.amazonaws.com
+
+---
+
+## 1. Pregunta de negocio y hallazgo
+
+Las tiendas e-commerce registran ventas, costos, entregas y devoluciones en sistemas separados. En el ERP comercial, un producto estrella puede mostrar **> 40 % de margen bruto aparente**, mientras en realidad **pierde dinero neto** por subsidios de envío gratis, retrasos de una transportadora en regiones específicas y devoluciones.
+
+**Pregunta que resuelve Lucra de principio a fin:**
+> *¿Qué productos con alto volumen de ventas están destruyendo margen neto real al cruzar ventas, costos ERP, fletes y devoluciones, cuál es la causa raíz exacta y cuánto dinero recuperamos hoy ajustando transportadora, umbral de envío gratis o empaque?*
+
+### Casos de uso incluidos
+1. **Auditoría automática multi-fuente:** ingesta de 4 archivos de formatos distintos (`ventas_ecommerce.csv`, `costos_erp.json`, `envios_logistica.csv`, `devoluciones_soporte.json`) vía URLs prefirmadas en **Amazon S3** o ejecución directa de escenarios de prueba sin PII.
+2. **Gobernanza y cuarentena de datos:** detección de duplicados, normalización de regiones y aislamiento automático de registros rotos o huérfanos en `S3 quarantine/`.
+3. **Diagnóstico financiero + causa raíz:** contraste visual entre *Margen Aparente* y *Margen Neto Real*, cascada de erosión al centavo y matriz interactiva **Transportadora × Región**.
+4. **Simulador de decisión y exportación:** evaluación instantánea de palancas (reasignación de rutas, umbral mínimo de envío gratis, corrección de empaque/pausa de SKUs) con descarga del plan de acción en CSV y memo ejecutivo generado por **Amazon Bedrock**.
+
+---
+
+## 2. Arquitectura Serverless en AWS (8 servicios)
+
+Toda la infraestructura está definida como código en [infra/](infra/) con **Terraform** y opera 100 % *pay-per-use* sin servidores encendidos 24/7.
+
+```mermaid
+flowchart LR
+    User["Usuario / Jurado<br/>(HTTPS)"] --> CF["Amazon CloudFront + OAC"]
+    CF --> WebS3["Amazon S3<br/>Frontend React/Vite"]
+
+    User -->|API REST & Simulador| APIGW["Amazon API Gateway<br/>HTTP API v2"]
+    APIGW --> ApiLambda["AWS Lambda<br/>lucra-api (Python 3.13 arm64)"]
+
+    User -->|PUT Prefirmado| RawS3["Amazon S3 Data Lake<br/>raw/"]
+    ApiLambda -->|Dispara| SFN["AWS Step Functions<br/>lucra-audit-pipeline"]
+
+    subgraph Pipeline["Orquestación Serverless"]
+        SFN --> L1["Lambda Paso 1<br/>etl-quality"]
+        L1 -->|Anomalías| QuarS3["S3 quarantine/"]
+        L1 -->|Lote limpio| L2["Lambda Paso 2<br/>analytics-engine"]
+        L2 -->|Órdenes unificadas| CurS3["S3 curated/"]
+        L2 --> L3["Lambda Paso 3<br/>brief-bedrock"]
+        L3 --> Bedrock["Amazon Bedrock<br/>Nova Micro (Converse)"]
+    end
+
+    L1 --> DDB["Amazon DynamoDB<br/>Single-Table On-Demand"]
+    L2 --> DDB
+    L3 --> DDB
+    ApiLambda <--> DDB
+    SFN -.-> CW["Amazon CloudWatch Logs"]
+    Pipeline -.-> CW
+```
+
+### Aporte de cada servicio AWS
+
+| Servicio AWS | Rol en la arquitectura | Aporte a la rúbrica |
+| --- | --- | --- |
+| **Amazon S3** | Data lake por zonas (`raw/`, `quarantine/`, `curated/`) + bucket privado del frontend. | Linaje real de datos y separación de registros corruptos. |
+| **AWS Step Functions** | Orquesta los 3 pasos (`ValidateAndClean` → `AnalyzeMargins` → `GenerateExecutiveBrief`) con `Retry` y `Catch → MarkFailed`. | Trazabilidad visual y tolerancia a fallos. |
+| **AWS Lambda (`python3.13`, `arm64`)** | 4 funciones Graviton sin dependencias externas pesadas (solo stdlib + `boto3`). | Menor latencia de arranque y ~20 % menos costo de cómputo. |
+| **Amazon DynamoDB** | Tabla única `PAY_PER_REQUEST` (`PK=RUNS` y `PK=RUN#<id>`) para índice cronológico, KPIs y agregados. | Lecturas en milisegundos sin `Scan` ni reprocesamiento. |
+| **Amazon Bedrock** | `us.amazon.nova-micro-v1:0` vía `Converse API`, recibiendo **solo cifras ya calculadas** + fallback determinístico. | Lenguaje ejecutivo confiable sin alucinaciones matemáticas. |
+| **Amazon API Gateway (HTTP v2)** | Enrutamiento HTTPS, CORS y *throttling* (`rate=10`, `burst=20`). | Protección de costos y API limpia. |
+| **Amazon CloudFront + OAC** | Entrega HTTPS global de la SPA manteniendo el bucket web 100 % privado. | Seguridad y baja latencia. |
+| **Amazon CloudWatch Logs** | Trazabilidad centralizada con retención de 7 días. | Observabilidad controlada sin acumulación de costos. |
+
+---
+
+## 3. Cálculo financiero determinístico y FinOps
+
+Cada orden válida cruza las 4 fuentes y calcula al centavo con `decimal.Decimal`:
+
+- `Ventas Netas = (Cantidad × Precio Unitario) − Descuento`
+- `Margen Bruto Aparente = Ventas Netas − Costo Producto, Empaque y Fulfillment`
+- `Margen Neto Real = Margen Bruto Aparente − Comisión Pasarela − (Costo Transportadora − Flete Cobrado) − Costo Total de Devolución`
+
+### Eficiencia FinOps medida
+- **Costo estimado por auditoría completa (~1,200 órdenes / 4 fuentes):** ~`$0.0028 USD` (incluyendo Bedrock).
+- **Comparativa:** una arquitectura tradicional con servidor BI/ETL encendido 24/7 (~`$185/mes`) equivale a miles de auditorías bajo demanda en este modelo serverless.
+
+---
+
+## 4. Estructura del repositorio
+
+```text
+├── backend/
+│   ├── handlers/          # 4 Lambdas (etl_quality, analytics_engine, brief_bedrock, api)
+│   ├── shared/            # storage (S3/DDB + modo local), quality, analytics, brief, ddb
+│   ├── sample_data/       # 2 escenarios sintéticos calibrados sin PII
+│   ├── tests/             # Suite unittest (calidad, invariante cascada, simulador, API)
+│   └── local_server.py    # Emulador local de API Gateway + Step Functions
+├── frontend/              # React + Vite + TypeScript + Tailwind + Recharts
+├── infra/                 # Infraestructura como código completa en Terraform
+└── scripts/               # Generador determinístico de datasets y deploy del frontend
+```
+
+---
+
+## 5. Cómo ejecutar localmente, probar y desplegar
+
+### Pruebas unitarias y ejecución local
+```bash
+# 1. Regenerar datasets sintéticos calibrados (sin PII)
+python3 scripts/generate_datasets.py
+
+# 2. Correr suite de pruebas del backend
+python3 -m unittest discover -s backend/tests -v
+
+# 3. Levantar backend local (puerto 8000) y frontend (puerto 5173)
+python3 backend/local_server.py
+cd frontend && npm install && npm run dev
+```
+
+### Despliegue en AWS (Terraform + CloudFront)
+```bash
+export AWS_REGION=us-east-1
+export AWS_DEFAULT_REGION=us-east-1
+
+cd infra
+terraform init
+terraform apply -auto-approve
+
+# Compilar frontend con la URL de API Gateway, sincronizar a S3 e invalidar CloudFront
+../scripts/deploy_frontend.sh
+```
+
+### Limpieza de recursos en AWS
+```bash
+cd infra && terraform destroy -auto-approve
+```

@@ -1,0 +1,189 @@
+"""Tests unitarios e integración local del pipeline serverless de Lucra."""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+from decimal import Decimal
+from pathlib import Path
+
+BACKEND_DIR = Path(__file__).resolve().parent.parent
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
+
+from shared.analytics import analyze_orders, simulate_recovery
+from shared.ddb import from_ddb, to_ddb
+from shared.quality import validate_and_clean
+
+
+class TestLucraPipeline(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp_dir = tempfile.mkdtemp(prefix="lucra_test_")
+        os.environ["LUCRA_LOCAL_MODE"] = "1"
+        os.environ["ENABLE_BEDROCK"] = "0"
+        os.environ["LUCRA_LOCAL_RUNTIME_DIR"] = self.tmp_dir
+        # Actualizar LOCAL_RUNTIME_DIR en storage en tiempo de prueba
+        import shared.storage as st
+
+        st.LOCAL_RUNTIME_DIR = Path(self.tmp_dir)
+
+    def tearDown(self) -> None:
+        shutil.rmtree(self.tmp_dir, ignore_errors=True)
+
+    def test_ddb_roundtrip(self) -> None:
+        payload = {"a": 12.34, "b": [{"c": 0.5}, {"d": 100}]}
+        ddb_item = to_ddb(payload)
+        self.assertIsInstance(ddb_item["a"], Decimal)
+        back = from_ddb(ddb_item)
+        self.assertAlmostEqual(back["a"], 12.34, places=2)
+        self.assertEqual(back["b"][1]["d"], 100)
+
+    def test_quality_quarantine_and_normalization(self) -> None:
+        sample_dir = BACKEND_DIR / "sample_data" / "mes_actual_fuga"
+        res = validate_and_clean(
+            (sample_dir / "ventas_ecommerce.csv").read_text(encoding="utf-8"),
+            (sample_dir / "costos_erp.json").read_text(encoding="utf-8"),
+            (sample_dir / "envios_logistica.csv").read_text(encoding="utf-8"),
+            (sample_dir / "devoluciones_soporte.json").read_text(encoding="utf-8"),
+        )
+        qs = res["quality_summary"]
+        self.assertEqual(qs["valid_orders"], 1200)
+        self.assertGreaterEqual(qs["duplicates_removed"], 8)
+        self.assertGreaterEqual(qs["normalized_fields"], 10)
+        self.assertEqual(qs["quarantined_count"], 30)
+        reasons = {q["reason"] for q in res["quarantine_issues"]}
+        self.assertIn("DUPLICATE_ORDER_ID", reasons)
+        self.assertIn("INVALID_QUANTITY_OR_PRICE", reasons)
+        self.assertIn("MISSING_ERP_COST", reasons)
+        self.assertIn("MISSING_SHIPMENT", reasons)
+        self.assertIn("ORPHAN_RETURN_TICKET", reasons)
+
+    def test_analytics_waterfall_root_cause_and_simulator(self) -> None:
+        sample_dir = BACKEND_DIR / "sample_data" / "mes_actual_fuga"
+        qres = validate_and_clean(
+            (sample_dir / "ventas_ecommerce.csv").read_text(encoding="utf-8"),
+            (sample_dir / "costos_erp.json").read_text(encoding="utf-8"),
+            (sample_dir / "envios_logistica.csv").read_text(encoding="utf-8"),
+            (sample_dir / "devoluciones_soporte.json").read_text(encoding="utf-8"),
+        )
+        analysis = analyze_orders(
+            qres["clean_orders"], qres["quality_summary"], qres["quarantine_issues"], use_bedrock=False
+        )
+
+        # Invariante exacto de la cascada
+        wf = {step["step"]: step["amount"] for step in analysis["waterfall"]}
+        reconstructed = round(
+            wf["Ventas Netas"]
+            + wf["Costo Producto y Empaque"]
+            + wf["Comisiones Pasarela"]
+            + wf["Subsidio de Flete"]
+            + wf["Devoluciones y Logística Inversa"],
+            2,
+        )
+        self.assertAlmostEqual(reconstructed, wf["Margen Neto Real"], places=2)
+        self.assertAlmostEqual(wf["Margen Neto Real"], analysis["kpis"]["real_net_margin"], places=2)
+
+        # SKU-101 estrella en ventas pero margen neto negativo por transportadora/retrasos
+        top_sku = analysis["skus"][0]
+        self.assertEqual(top_sku["sku_id"], "SKU-101")
+        self.assertGreater(top_sku["apparent_gross_margin"], 15000)
+        self.assertLess(top_sku["real_net_margin"], 0)
+        self.assertEqual(top_sku["root_cause"], "CARRIER_DELAY_RETURNS")
+
+        # Simulador de recuperación
+        sim = simulate_recovery(
+            analysis,
+            {
+                "enabled_carrier_switches": ["RapiEnvio Express|Sur", "RapiEnvio Express|Caribe"],
+                "free_shipping_threshold_usd": 55,
+                "defect_fix_skus": ["SKU-104"],
+                "paused_skus": [],
+                "price_increase_pct": 0,
+            },
+        )
+        self.assertGreater(sim["projected_net_margin"], sim["baseline_net_margin"])
+        self.assertGreater(sim["recovered_usd"], 15000)
+        lever_sum = round(sum(sim["breakdown_by_lever"].values()), 2)
+        self.assertAlmostEqual(lever_sum, sim["recovered_usd"], delta=0.5)
+
+    def test_full_api_and_step_handlers(self) -> None:
+        from handlers.api import handler as api_handler, set_local_pipeline_starter
+        from handlers.brief_bedrock import handler as brief_handler
+
+        set_local_pipeline_starter(None)
+
+        # 1. Lanzar escenario demo
+        resp_demo = api_handler(
+            {
+                "requestContext": {"http": {"method": "POST"}},
+                "rawPath": "/runs/demo-scenario",
+                "body": json.dumps({"scenario": "mes_actual_fuga"}),
+            }
+        )
+        self.assertEqual(resp_demo["statusCode"], 202)
+        run_id = json.loads(resp_demo["body"])["run_id"]
+
+        # 2. Listar corridas
+        resp_list = api_handler(
+            {"requestContext": {"http": {"method": "GET"}}, "rawPath": "/runs"}
+        )
+        self.assertEqual(resp_list["statusCode"], 200)
+        runs = json.loads(resp_list["body"])["runs"]
+        self.assertEqual(len(runs), 1)
+        self.assertEqual(runs[0]["status"], "COMPLETED")
+
+        # 3. Consultar detalle completo
+        resp_get = api_handler(
+            {"requestContext": {"http": {"method": "GET"}}, "rawPath": f"/runs/{run_id}"}
+        )
+        self.assertEqual(resp_get["statusCode"], 200)
+        data = json.loads(resp_get["body"])
+        self.assertEqual(data["meta"]["brief_source"], "deterministic_fallback")
+        self.assertIn("verdict", data["meta"]["executive_brief"])
+        self.assertGreater(len(data["detail"]["skus"]), 10)
+
+        # 4. Simular vía API
+        resp_sim = api_handler(
+            {
+                "requestContext": {"http": {"method": "POST"}},
+                "rawPath": f"/runs/{run_id}/simulate",
+                "body": json.dumps(
+                    {
+                        "enabled_carrier_switches": ["RapiEnvio Express|Sur"],
+                        "free_shipping_threshold_usd": 55,
+                    }
+                ),
+            }
+        )
+        self.assertEqual(resp_sim["statusCode"], 200)
+        sim_data = json.loads(resp_sim["body"])
+        self.assertGreater(sim_data["recovered_usd"], 5000)
+
+        # 5. Exportar CSV
+        resp_exp = api_handler(
+            {"requestContext": {"http": {"method": "GET"}}, "rawPath": f"/runs/{run_id}/export"}
+        )
+        self.assertEqual(resp_exp["statusCode"], 200)
+        self.assertIn("SKU-101", resp_exp["body"])
+
+        # 6. Descargar muestra
+        resp_samp = api_handler(
+            {
+                "requestContext": {"http": {"method": "GET"}},
+                "rawPath": "/samples/mes_actual_fuga/costos_erp.json",
+            }
+        )
+        self.assertEqual(resp_samp["statusCode"], 200)
+        self.assertIn("erp_maestro_costos", resp_samp["body"])
+
+        # 7. Probar estado de fallo (Catch)
+        fail_res = brief_handler({"run_id": run_id, "action": "MARK_FAILED", "error": "Boom"})
+        self.assertEqual(fail_res["status"], "FAILED")
+
+
+if __name__ == "__main__":
+    unittest.main()
