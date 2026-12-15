@@ -158,7 +158,7 @@ export function PipelineFlowDiagram({ meta }: PipelineFlowDiagramProps) {
             <text x="170" y="187" fill={quarantined > 0 ? "#E5A037" : "#85858B"} fontSize="10" fontFamily="JetBrains Mono, monospace">
               S3 QUARANTINE/
             </text>
-            <text x="170" y="206" fill="#EDEDED" fontSize="11" fontFamily="JetBrains Mono, monospace">
+            <text x="170" y="206" fill="#EDEDED" fontSize="10" fontFamily="JetBrains Mono, monospace">
               {quarantined} anomalías aisladas
             </text>
           </g>
@@ -179,7 +179,7 @@ export function PipelineFlowDiagram({ meta }: PipelineFlowDiagramProps) {
             <text x="348" y="187" fill="#4CC38A" fontSize="10" fontFamily="JetBrains Mono, monospace">
               CURATED + DYNAMODB
             </text>
-            <text x="348" y="206" fill="#EDEDED" fontSize="11" fontFamily="JetBrains Mono, monospace">
+            <text x="348" y="206" fill="#EDEDED" fontSize="10" fontFamily="JetBrains Mono, monospace">
               {validOrders.toLocaleString("en-US")} órdenes limpias
             </text>
           </g>
@@ -200,7 +200,7 @@ export function PipelineFlowDiagram({ meta }: PipelineFlowDiagramProps) {
             <text x="526" y="187" fill="#4CC38A" fontSize="10" fontFamily="JetBrains Mono, monospace">
               AMAZON BEDROCK
             </text>
-            <text x="526" y="206" fill="#EDEDED" fontSize="11" fontFamily="JetBrains Mono, monospace">
+            <text x="526" y="206" fill="#EDEDED" fontSize="10" fontFamily="JetBrains Mono, monospace">
               {isBedrock ? "Nova Lite · Verificado" : "Fallback determinístico"}
             </text>
           </g>
@@ -220,7 +220,14 @@ export function PipelineFlowDiagram({ meta }: PipelineFlowDiagramProps) {
           </g>
 
           {/* Etiquetas de ramas Sí / No */}
-          <text x="802" y="42" fill={snsTriggered ? "#E5A037" : "#85858B"} fontSize="10" fontFamily="JetBrains Mono, monospace">
+          <text
+            x="820"
+            y="34"
+            textAnchor="end"
+            fill={snsTriggered ? "#E5A037" : "#85858B"}
+            fontSize="10"
+            fontFamily="JetBrains Mono, monospace"
+          >
             Sí ({fmtUsd(leak)})
           </text>
           <text x="756" y="148" fill={!snsTriggered ? "#4CC38A" : "#85858B"} fontSize="10" fontFamily="JetBrains Mono, monospace">
