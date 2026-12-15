@@ -221,7 +221,6 @@ export function App() {
               detail={currentRun.detail}
               onNavigateTab={setActiveTab}
               onInspectSku={handleInspectSku}
-              onOpenNewAudit={() => setDrawerOpen(true)}
             />
           ) : activeTab === "routes" ? (
             <RootCauseSection

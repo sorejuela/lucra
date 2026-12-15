@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, Database, FileSpreadsheet, Sparkles, UploadCloud } from "lucide-react";
+import { ArrowRight, CheckCircle2, Database, FileSpreadsheet, ShieldCheck, UploadCloud } from "lucide-react";
 import { fmtPct, fmtUsd, fmtUsdExact } from "../lib/format";
 import type { FullRunResponse } from "../types";
 
@@ -68,13 +68,13 @@ export function LandingHero({
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={onOpenNewAudit}
-              className="inline-flex h-9 items-center gap-2 rounded-xl border border-white/80 bg-white/70 px-3.5 text-xs font-medium text-ink shadow-raised transition-colors duration-150 hover:bg-white"
+              className="inline-flex h-9 items-center gap-2 rounded-xl border border-white/80 bg-white/70 px-4 text-xs font-medium text-ink shadow-raised transition-colors duration-150 hover:bg-white"
             >
-              <UploadCloud size={15} strokeWidth={1.6} className="text-secondary" />
+              <UploadCloud size={16} strokeWidth={1.5} className="text-secondary" />
               <span>Subir mis archivos</span>
             </button>
             <button
@@ -83,7 +83,7 @@ export function LandingHero({
               className="liquid-pill-dark inline-flex h-9 items-center gap-2 rounded-xl px-4 text-xs font-medium transition-colors duration-150"
             >
               <span>Abrir consola</span>
-              <ArrowRight size={15} strokeWidth={1.6} />
+              <ArrowRight size={16} strokeWidth={1.5} />
             </button>
           </div>
         </header>
@@ -92,15 +92,15 @@ export function LandingHero({
         <section className="liquid-glass relative overflow-hidden rounded-3xl px-6 py-10 sm:px-10 sm:py-12">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/75 px-3 py-1 font-mono text-[11px] text-secondary shadow-raised">
+              <p className="inline-flex items-center gap-2 font-mono text-xs text-muted">
                 <span className="h-2 w-2 rounded-full bg-gain" />
                 <span>
                   10 servicios AWS serverless ·{" "}
                   {meta?.finops ? fmtUsdExact(meta.finops.total_run_usd) : "$0.0006"} por auditoría
                 </span>
-              </div>
+              </p>
 
-              <h1 className="mt-5 text-3xl font-semibold leading-[1.12] tracking-[-0.025em] text-ink sm:text-5xl">
+              <h1 className="mt-4 text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-ink sm:text-5xl">
                 Tus productos más vendidos pueden estar perdiendo dinero real
               </h1>
 
@@ -110,24 +110,24 @@ export function LandingHero({
                   Ventas, Costos ERP, Envíos y Devoluciones
                 </strong>{" "}
                 — en AWS para detectar fugas ocultas de margen neto, simular cuánto recuperas hoy y
-                consultar cifras verificadas con Amazon Bedrock.
+                consultar cifras verificadas con Amazon Bedrock
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={onEnterApp}
-                  className="liquid-pill-dark inline-flex h-11 items-center gap-2 rounded-2xl px-6 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/30"
+                  className="liquid-pill-dark inline-flex h-11 items-center gap-2 rounded-xl px-6 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/30"
                 >
                   <span>Explorar auditoría en vivo</span>
-                  <ArrowRight size={16} strokeWidth={1.75} />
+                  <ArrowRight size={16} strokeWidth={1.5} />
                 </button>
                 <button
                   type="button"
                   onClick={onOpenNewAudit}
-                  className="inline-flex h-11 items-center gap-2 rounded-2xl border border-white/85 bg-white/75 px-5 text-sm font-medium text-ink shadow-raised transition-colors duration-150 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
+                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/85 bg-white/75 px-5 text-sm font-medium text-ink shadow-raised transition-colors duration-150 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
                 >
-                  <UploadCloud size={16} strokeWidth={1.6} className="text-secondary" />
+                  <UploadCloud size={16} strokeWidth={1.5} className="text-secondary" />
                   <span>Subir mis 4 archivos a S3</span>
                 </button>
               </div>
@@ -138,32 +138,32 @@ export function LandingHero({
               <div className="rounded-2xl border border-white/85 bg-white/75 p-5 shadow-float">
                 <div className="flex items-center justify-between border-b border-line pb-3">
                   <div>
-                    <p className="font-mono text-[11px] text-muted">AUDITORÍA EN VIVO · DYNAMODB</p>
-                    <p className="mt-0.5 text-sm font-semibold text-ink">
+                    <p className="font-mono text-xs text-muted">Auditoría en vivo · DynamoDB</p>
+                    <p className="mt-0.5 text-sm font-medium text-ink">
                       {meta?.label || "Escenario e-commerce · Diciembre"}
                     </p>
                   </div>
-                  <span className="rounded-full border border-leak/25 bg-leak/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-leak">
+                  <span className="rounded-md border border-leak/25 bg-leak/10 px-2 py-0.5 font-mono text-xs font-medium text-leak">
                     {kpis ? `${kpis.leaking_skus_count} SKUs en fuga` : "Fuga detectada"}
                   </span>
                 </div>
 
                 <div className="mt-4 grid grid-cols-2 gap-3">
                   <div className="rounded-xl border border-line bg-white/70 p-3">
-                    <p className="text-[11px] text-muted">Margen aparente (ERP)</p>
-                    <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-ink">
+                    <p className="text-xs text-muted">Margen aparente (ERP)</p>
+                    <p className="mt-1 font-mono text-xl font-medium tabular-nums text-ink">
                       {kpis ? fmtUsd(kpis.apparent_gross_margin) : "$71,244"}
                     </p>
-                    <p className="mt-0.5 font-mono text-[11px] text-secondary">
+                    <p className="mt-1 font-mono text-xs text-secondary">
                       {kpis ? fmtPct(kpis.apparent_margin_pct) : "48.0%"} en papel
                     </p>
                   </div>
                   <div className="rounded-xl border border-leak/20 bg-leak/[0.06] p-3">
-                    <p className="text-[11px] text-muted">Margen neto real</p>
-                    <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-leak">
+                    <p className="text-xs text-muted">Margen neto real</p>
+                    <p className="mt-1 font-mono text-xl font-medium tabular-nums text-leak">
                       {kpis ? fmtUsd(kpis.real_net_margin) : "$22,553"}
                     </p>
-                    <p className="mt-0.5 font-mono text-[11px] text-leak">
+                    <p className="mt-1 font-mono text-xs text-leak">
                       {kpis ? `-${fmtUsd(kpis.margin_gap_usd)} ocultos` : "-$48,691 ocultos"}
                     </p>
                   </div>
@@ -175,20 +175,20 @@ export function LandingHero({
                       <span className="font-medium text-ink">
                         #1 en ventas: {topLeak.product_name}
                       </span>
-                      <span className="font-mono font-semibold text-leak">
+                      <span className="font-mono font-medium text-leak">
                         {fmtUsd(topLeak.real_net_margin)}
                       </span>
                     </div>
-                    <p className="mt-1 text-[11px] text-secondary">
+                    <p className="mt-1 text-xs text-secondary">
                       Vende {fmtUsd(topLeak.gross_revenue)}, pero pierde dinero por{" "}
                       {topLeak.root_cause_label.toLowerCase()} en {topLeak.dominant_carrier_region}
                     </p>
                   </div>
                 )}
 
-                <div className="mt-3 flex items-center justify-between rounded-xl border border-gain/25 bg-gain/10 px-3.5 py-2.5">
+                <div className="mt-3 flex items-center justify-between rounded-xl border border-gain/25 bg-gain/10 px-4 py-3">
                   <span className="text-xs font-medium text-ink">Recuperación simulada hoy</span>
-                  <span className="font-mono text-base font-semibold tabular-nums text-gain">
+                  <span className="font-mono text-base font-medium tabular-nums text-gain">
                     {kpis ? `${fmtUsd(kpis.recoverable_monthly_usd, true)}/mes` : "+$24,701/mes"}
                   </span>
                 </div>
@@ -200,14 +200,14 @@ export function LandingHero({
         {/* Flujo visual en 3 pasos claros de cómo funciona Lucra */}
         <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div className="liquid-glass rounded-2xl p-5">
-            <div className="flex items-center gap-2 text-xs font-mono text-muted">
-              <FileSpreadsheet size={15} strokeWidth={1.6} className="text-ink" />
-              <span>01 · INGESTA Y CUARENTENA S3</span>
+            <div className="flex items-center gap-2 font-mono text-xs text-muted">
+              <FileSpreadsheet size={16} strokeWidth={1.5} className="text-secondary" />
+              <span>01 · Ingesta y cuarentena S3</span>
             </div>
-            <h2 className="mt-2 text-base font-semibold text-ink">
+            <h2 className="mt-2 text-base font-medium text-ink">
               4 fuentes distintas, un solo modelo limpio
             </h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-secondary">
+            <p className="mt-2 text-xs leading-relaxed text-secondary">
               Sube archivos CSV y JSON por URL prefirmada a Amazon S3. Step Functions detecta
               duplicados, normaliza regiones y aísla{" "}
               <span className="font-mono font-medium text-ink">
@@ -215,28 +215,28 @@ export function LandingHero({
               </span>{" "}
               sin contaminar el cálculo.
             </p>
-            <div className="mt-3 grid grid-cols-2 gap-1.5">
+            <div className="mt-3 grid grid-cols-2 gap-2">
               {SOURCE_FILES.map((f) => (
                 <div
                   key={f.name}
-                  className="rounded-lg border border-line bg-white/65 px-2.5 py-1.5"
+                  className="rounded-lg border border-line bg-white/65 px-2.5 py-2"
                 >
-                  <p className="truncate font-mono text-[10.5px] font-medium text-ink">{f.name}</p>
-                  <p className="text-[10.5px] text-muted">{f.desc}</p>
+                  <p className="truncate font-mono text-xs font-medium text-ink">{f.name}</p>
+                  <p className="text-xs text-muted">{f.desc}</p>
                 </div>
               ))}
             </div>
           </div>
 
           <div className="liquid-glass rounded-2xl p-5">
-            <div className="flex items-center gap-2 text-xs font-mono text-muted">
-              <Database size={15} strokeWidth={1.6} className="text-ink" />
-              <span>02 · DIAGNÓSTICO AL CENTAVO</span>
+            <div className="flex items-center gap-2 font-mono text-xs text-muted">
+              <Database size={16} strokeWidth={1.5} className="text-secondary" />
+              <span>02 · Diagnóstico al centavo</span>
             </div>
-            <h2 className="mt-2 text-base font-semibold text-ink">
+            <h2 className="mt-2 text-base font-medium text-ink">
               Descubre exactamente dónde se fuga el dinero
             </h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-secondary">
+            <p className="mt-2 text-xs leading-relaxed text-secondary">
               Lambda <span className="font-mono">arm64</span> calcula margen neto real con{" "}
               <span className="font-mono">Decimal</span>, construye la matriz interactiva{" "}
               <strong className="font-medium text-ink">Transportadora × Región</strong> y dispara
@@ -246,30 +246,30 @@ export function LandingHero({
             <button
               type="button"
               onClick={onEnterApp}
-              className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-ink transition-colors hover:text-gain"
+              className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-ink transition-colors hover:text-gain"
             >
               <span>Ver gráfica y matriz en vivo</span>
-              <ArrowRight size={14} strokeWidth={1.6} />
+              <ArrowRight size={16} strokeWidth={1.5} className="text-secondary" />
             </button>
           </div>
 
           <div className="liquid-glass rounded-2xl p-5">
-            <div className="flex items-center gap-2 text-xs font-mono text-muted">
-              <Sparkles size={15} strokeWidth={1.6} className="text-ink" />
-              <span>03 · SIMULADOR + BEDROCK VERIFICADO</span>
+            <div className="flex items-center gap-2 font-mono text-xs text-muted">
+              <ShieldCheck size={16} strokeWidth={1.5} className="text-secondary" />
+              <span>03 · Simulador y Bedrock verificado</span>
             </div>
-            <h2 className="mt-2 text-base font-semibold text-ink">
+            <h2 className="mt-2 text-base font-medium text-ink">
               Simula decisiones y consulta a la IA sin alucinaciones
             </h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-secondary">
+            <p className="mt-2 text-xs leading-relaxed text-secondary">
               Ajusta transportadoras, umbral de envío gratis o empaque, descarga tu plan en CSV y
               pregunta libremente a{" "}
               <strong className="font-medium text-ink">Amazon Bedrock (Nova Lite)</strong> con
               verificación automática de cada cifra contra DynamoDB.
             </p>
             {ver && ver.total > 0 && (
-              <div className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-gain/30 bg-gain/10 px-2.5 py-1 font-mono text-[11px] font-medium text-gain">
-                <CheckCircle2 size={13} strokeWidth={1.75} />
+              <div className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-gain/30 bg-gain/10 px-2.5 py-1 font-mono text-xs font-medium text-gain">
+                <CheckCircle2 size={14} strokeWidth={1.5} />
                 <span>
                   {ver.verified}/{ver.total} cifras verificadas en DynamoDB
                 </span>
@@ -279,12 +279,12 @@ export function LandingHero({
         </section>
 
         {/* Banda final discreta de servicios AWS */}
-        <footer className="flex flex-wrap items-center justify-between gap-3 px-2 text-[11px] text-muted">
+        <footer className="flex flex-wrap items-center justify-between gap-3 px-2 text-xs text-muted">
           <div className="flex flex-wrap items-center gap-2">
             {AWS_SERVICES.map((svc) => (
               <span
                 key={svc}
-                className="rounded-full border border-white/80 bg-white/60 px-2.5 py-0.5 font-mono text-[11px] text-secondary"
+                className="rounded-md border border-white/80 bg-white/60 px-2 py-0.5 font-mono text-xs text-secondary"
               >
                 {svc}
               </span>
