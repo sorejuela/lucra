@@ -11,6 +11,7 @@ interface VerdictSectionProps {
   detail: RunDetail;
   onNavigateTab: (tab: ActiveTab) => void;
   onInspectSku: (skuId: string) => void;
+  onOpenNewAudit: () => void;
 }
 
 export function VerdictSection({
@@ -18,12 +19,14 @@ export function VerdictSection({
   detail,
   onNavigateTab,
   onInspectSku,
+  onOpenNewAudit,
 }: VerdictSectionProps) {
   const kpis = meta.kpis!;
   const leaking = detail.skus.filter((s) => s.real_net_margin < 0);
   const topSku = leaking[0] || detail.skus[0];
   const worstRoute = detail.carrier_region_matrix[0];
   const q = meta.quality_summary;
+  const isCustom = meta.scenario === "custom_upload";
 
   const titleLine =
     leaking.length > 0 && topSku
@@ -34,6 +37,31 @@ export function VerdictSection({
 
   return (
     <section className="space-y-5">
+      {/* Banda de contexto inmediato: explica el producto en 3 segundos */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface/60 px-4 py-3">
+        <p className="text-xs leading-relaxed text-secondary">
+          <span className="font-medium text-ink">Qué hace Lucra:</span> cruza 4 fuentes de tu
+          tienda (<span className="font-mono text-ink">Ventas CSV</span>,{" "}
+          <span className="font-mono text-ink">Costos ERP</span>,{" "}
+          <span className="font-mono text-ink">Envíos</span> y{" "}
+          <span className="font-mono text-ink">Devoluciones</span>) en AWS para revelar qué
+          productos estrella pierden margen real
+        </p>
+        <div className="flex shrink-0 items-center gap-3">
+          <span className="rounded-md border border-line bg-canvas px-2 py-1 font-mono text-[11px] text-muted">
+            {isCustom ? "Lote propio en S3" : "Demo · datos sintéticos"}
+          </span>
+          <button
+            type="button"
+            onClick={onOpenNewAudit}
+            className="inline-flex items-center gap-1 text-xs font-medium text-ink transition-colors duration-150 hover:text-gain focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
+          >
+            <span>Subir tus archivos</span>
+            <ArrowRight size={14} strokeWidth={1.5} className="text-secondary" />
+          </button>
+        </div>
+      </div>
+
       {/* Encabezado limpio estilo consola */}
       <div>
         <h1 className="text-2xl font-medium tracking-[-0.02em] text-ink sm:text-3xl">

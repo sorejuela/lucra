@@ -466,46 +466,7 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
             </div>
           </div>
 
-          {brief && (
-            <div className="rounded-xl border border-line bg-surface p-5 shadow-card">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-sm font-medium text-ink">Memo ejecutivo</h2>
-                  <VerifiedBadge verification={meta.brief_verification} />
-                </div>
-                <span className="rounded-md border border-line bg-canvas px-2 py-1 text-xs font-mono text-muted">
-                  {isBedrock
-                    ? meta.brief_source?.includes("lite")
-                      ? "Amazon Bedrock · Nova Lite"
-                      : "Amazon Bedrock · Nova Micro"
-                    : "Motor determinístico verificado"}
-                </span>
-              </div>
-
-              <p className="mt-3 text-sm font-medium leading-snug text-ink">{brief.verdict}</p>
-
-              <ul className="mt-3 space-y-2 text-xs leading-relaxed text-secondary">
-                {brief.findings.map((f, idx) => (
-                  <li key={idx}>• {f}</li>
-                ))}
-              </ul>
-
-              <div className="mt-4 border-t border-line pt-3">
-                <p className="text-xs font-medium text-ink">Plan inmediato</p>
-                <ul className="mt-2 space-y-2 text-xs leading-relaxed text-secondary">
-                  {brief.action_plan.map((act, idx) => (
-                    <li key={idx}>{act}</li>
-                  ))}
-                </ul>
-              </div>
-
-              <p className="mt-4 rounded-lg border border-leak/25 bg-leak/10 px-3 py-2 text-xs leading-relaxed text-leak">
-                {brief.inaction_risk}
-              </p>
-            </div>
-          )}
-
-          {/* Panel interactivo anclado a DynamoDB con Amazon Bedrock */}
+          {/* Panel interactivo anclado a DynamoDB con Amazon Bedrock (visible sin scroll) */}
           <div className="rounded-xl border border-line bg-surface p-5 shadow-card">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
               <h2 className="text-sm font-medium text-ink">Consultar a Amazon Bedrock</h2>
@@ -590,6 +551,45 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
               </div>
             )}
           </div>
+
+          {brief && (
+            <div className="rounded-xl border border-line bg-surface p-5 shadow-card">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-sm font-medium text-ink">Memo ejecutivo</h2>
+                  <VerifiedBadge verification={meta.brief_verification} />
+                </div>
+                <span className="rounded-md border border-line bg-canvas px-2 py-1 text-xs font-mono text-muted">
+                  {isBedrock
+                    ? meta.brief_source?.includes("lite")
+                      ? "Amazon Bedrock · Nova Lite"
+                      : "Amazon Bedrock · Nova Micro"
+                    : "Motor determinístico verificado"}
+                </span>
+              </div>
+
+              <p className="mt-3 text-sm font-medium leading-snug text-ink">{brief.verdict}</p>
+
+              <ul className="mt-3 space-y-2 text-xs leading-relaxed text-secondary">
+                {brief.findings.map((f, idx) => (
+                  <li key={idx}>• {f}</li>
+                ))}
+              </ul>
+
+              <div className="mt-4 border-t border-line pt-3">
+                <p className="text-xs font-medium text-ink">Plan inmediato</p>
+                <ul className="mt-2 space-y-2 text-xs leading-relaxed text-secondary">
+                  {brief.action_plan.map((act, idx) => (
+                    <li key={idx}>{act}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <p className="mt-4 rounded-lg border border-leak/25 bg-leak/10 px-3 py-2 text-xs leading-relaxed text-leak">
+                {brief.inaction_risk}
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </section>

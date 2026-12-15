@@ -31,11 +31,11 @@ interface SidebarProps {
   onCloseMobile: () => void;
 }
 
-const NAV_ITEMS: { id: ActiveTab; label: string; icon: typeof LayoutGrid }[] = [
-  { id: "overview", label: "Resumen", icon: LayoutGrid },
-  { id: "routes", label: "Rutas y productos", icon: TableProperties },
-  { id: "simulator", label: "Simulador", icon: SlidersHorizontal },
-  { id: "aws", label: "Pipeline AWS", icon: Workflow },
+const NAV_ITEMS: { id: ActiveTab; step: string; label: string; icon: typeof LayoutGrid }[] = [
+  { id: "overview", step: "1", label: "Resumen", icon: LayoutGrid },
+  { id: "routes", step: "2", label: "Rutas y productos", icon: TableProperties },
+  { id: "simulator", step: "3", label: "Simulador e IA", icon: SlidersHorizontal },
+  { id: "aws", step: "4", label: "Pipeline AWS", icon: Workflow },
 ];
 
 export function Sidebar({
@@ -97,9 +97,14 @@ export function Sidebar({
               <rect x="4" y="3" width="4" height="5" rx="1" fill="#EDEDED" />
               <rect x="10" y="10" width="4" height="5" rx="1" fill="#E5484D" />
             </svg>
-            <span className="text-base font-semibold tracking-tight text-ink">
-              {BRAND.wordmark}
-            </span>
+            <div className="min-w-0">
+              <span className="block text-base font-semibold leading-tight tracking-tight text-ink">
+                {BRAND.wordmark}
+              </span>
+              <span className="block truncate text-[11px] leading-tight text-muted">
+                Auditor de margen e-commerce
+              </span>
+            </div>
           </div>
           <button
             type="button"
@@ -186,7 +191,10 @@ export function Sidebar({
                     strokeWidth={1.5}
                     className={active ? "shrink-0 text-ink" : "shrink-0 text-muted"}
                   />
-                  <span className="truncate">{item.label}</span>
+                  <span className="truncate">
+                    <span className="mr-1.5 font-mono text-xs text-muted">{item.step}.</span>
+                    {item.label}
+                  </span>
                 </button>
               );
             })}

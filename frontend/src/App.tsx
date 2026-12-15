@@ -11,10 +11,10 @@ import { fetchRun, fetchRuns, startDemoScenario } from "./lib/api";
 import type { FullRunResponse, RunSummary } from "./types";
 
 const TAB_LABELS: Record<ActiveTab, string> = {
-  overview: "Resumen",
-  routes: "Rutas y productos",
-  simulator: "Simulador",
-  aws: "Pipeline AWS",
+  overview: "1. Resumen",
+  routes: "2. Rutas y productos",
+  simulator: "3. Simulador e IA",
+  aws: "4. Pipeline AWS",
 };
 
 export function App() {
@@ -197,6 +197,7 @@ export function App() {
               detail={currentRun.detail}
               onNavigateTab={setActiveTab}
               onInspectSku={handleInspectSku}
+              onOpenNewAudit={() => setDrawerOpen(true)}
             />
           ) : activeTab === "routes" ? (
             <RootCauseSection

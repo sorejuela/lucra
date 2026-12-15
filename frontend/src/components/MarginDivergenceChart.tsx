@@ -8,10 +8,16 @@ interface MarginDivergenceChartProps {
 }
 
 function shortProductName(name: string): string {
-  const words = name.trim().split(/\s+/);
-  if (words.length <= 2 && name.length <= 15) return name;
-  const candidate = words.slice(0, 2).join(" ");
-  return candidate.length > 15 ? `${candidate.slice(0, 14)}…` : candidate;
+  const words = name.trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return "";
+  const first = words[0];
+  if (first.toLowerCase() === "set" && words[1]) {
+    return words[1].slice(0, 10);
+  }
+  if (first.toLowerCase() === "hub" && words[1]) {
+    return "Hub USB";
+  }
+  return first.length > 10 ? `${first.slice(0, 9)}…` : first;
 }
 
 function buildSmoothCurve(points: { x: number; y: number }[]): string {
@@ -32,11 +38,11 @@ export function MarginDivergenceChart({ skus, onSelectSku }: MarginDivergenceCha
   const items = skus.slice(0, 8);
 
   const W = 760;
-  const H = 312;
+  const H = 324;
   const padLeft = 60;
   const padRight = 24;
   const padTop = 20;
-  const padBottom = 50;
+  const padBottom = 58;
   const plotW = W - padLeft - padRight;
   const plotH = H - padTop - padBottom;
 
@@ -87,6 +93,9 @@ export function MarginDivergenceChart({ skus, onSelectSku }: MarginDivergenceCha
           <h2 className="mt-1 text-base font-medium text-ink">
             Margen aparente frente a margen neto real
           </h2>
+          <p className="mt-1 text-xs text-muted">
+            Línea gris: lo que muestra el ERP · Barras: margen real tras fletes y devoluciones (clic para inspeccionar)
+          </p>
         </div>
         <div className="flex items-center gap-4 text-xs text-secondary">
           <span className="inline-flex items-center gap-2">
