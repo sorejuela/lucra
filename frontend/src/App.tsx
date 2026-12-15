@@ -49,6 +49,7 @@ export function App() {
         setRuns(list);
         const target =
           preferRunId ||
+          list.find((r) => r.status === "COMPLETED" && r.scenario === "mes_actual_fuga")?.run_id ||
           list.find((r) => r.status === "COMPLETED")?.run_id ||
           list[0]?.run_id ||
           "";

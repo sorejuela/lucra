@@ -85,9 +85,19 @@ export interface RunSummary {
   quality_summary?: QualitySummary;
 }
 
+export interface NumberVerification {
+  verified: number;
+  total: number;
+  unverified: string[];
+}
+
 export interface RunMeta extends RunSummary {
   execution_id?: string;
   error?: string;
+  etl_ms?: number;
+  analytics_ms?: number;
+  brief_ms?: number;
+  brief_verification?: NumberVerification;
   waterfall?: WaterfallStep[];
   executive_brief?: ExecutiveBrief;
   finops?: FinOpsInfo;
@@ -221,4 +231,5 @@ export interface AskBedrockResponse {
   output_tokens: number;
   estimated_cost_usd: number;
   latency_ms: number;
+  verification?: NumberVerification;
 }

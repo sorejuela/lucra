@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, Download, Loader2, Play, UploadCloud, X } from "lucide-react";
 import {
   fetchRun,
@@ -36,6 +36,16 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
   const [running, setRunning] = useState(false);
   const [stage, setStage] = useState<string>("");
   const [error, setError] = useState<string>("");
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const prevFocused = document.activeElement as HTMLElement | null;
+    closeBtnRef.current?.focus();
+    return () => {
+      prevFocused?.focus();
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open || running) return;
@@ -112,7 +122,7 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Nueva auditoría de margen"
+      aria-labelledby="new-audit-drawer-title"
       onClick={(e) => {
         if (e.target === e.currentTarget && !running) onClose();
       }}
@@ -124,9 +134,12 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
             <p className="text-xs font-mono text-muted">
               Pipeline S3 → Step Functions → DynamoDB
             </p>
-            <h2 className="mt-1 text-xl font-medium text-ink">Nueva auditoría de margen</h2>
+            <h2 id="new-audit-drawer-title" className="mt-1 text-xl font-medium text-ink">
+              Nueva auditoría de margen
+            </h2>
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
             aria-label="Cerrar"
             onClick={onClose}

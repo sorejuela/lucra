@@ -9,6 +9,7 @@ import type {
   SimulationParams,
   SimulationResult,
 } from "../types";
+import { VerifiedBadge } from "./VerifiedBadge";
 
 const QUICK_PROMPTS = [
   "¿Por qué pierde dinero el SKU #1?",
@@ -399,6 +400,9 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
               {fmtUsd(simResult.recovered_usd, true)}{" "}
               <span className="text-base font-normal text-muted">/ mes</span>
             </p>
+            <p className="mt-1 text-xs text-muted">
+              Estimación sin elasticidad de demanda · techo teórico
+            </p>
 
             {/* Comparativa con firma del eje $0 */}
             <div className="relative mt-4 space-y-3 border-l-2 border-ink/60 pl-3">
@@ -465,7 +469,10 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
           {brief && (
             <div className="rounded-xl border border-line bg-surface p-5 shadow-card">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
-                <h2 className="text-sm font-medium text-ink">Memo ejecutivo</h2>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-sm font-medium text-ink">Memo ejecutivo</h2>
+                  <VerifiedBadge verification={meta.brief_verification} />
+                </div>
                 <span className="rounded-md border border-line bg-canvas px-2 py-1 text-xs font-mono text-muted">
                   {isBedrock
                     ? meta.brief_source?.includes("lite")
@@ -558,6 +565,11 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
 
             {askResponse && (
               <div className="mt-4 rounded-lg border border-line bg-canvas p-4">
+                {askResponse.verification && askResponse.verification.total > 0 && (
+                  <div className="mb-3">
+                    <VerifiedBadge verification={askResponse.verification} />
+                  </div>
+                )}
                 <p className="whitespace-pre-line text-xs leading-relaxed text-secondary">
                   {askResponse.answer}
                 </p>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { fmtDuration, fmtPct, fmtUsd, fmtUsdExact } from "../lib/format";
 import type { QuarantineIssue, RunMeta } from "../types";
+import { PipelineFlowDiagram } from "./PipelineFlowDiagram";
 
 interface AwsPipelineSectionProps {
   meta: RunMeta;
@@ -73,6 +74,9 @@ export function AwsPipelineSection({ meta, quarantineSample }: AwsPipelineSectio
           </p>
         </div>
       </div>
+
+      {/* Diagrama vivo del flujo ejecutado en Step Functions */}
+      <PipelineFlowDiagram meta={meta} />
 
       {/* Identificadores y linaje verificable de ejecución en AWS */}
       <div className="rounded-xl border border-line bg-surface p-5 shadow-card">

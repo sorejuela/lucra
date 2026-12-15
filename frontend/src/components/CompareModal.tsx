@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import { fmtPct, fmtUsd } from "../lib/format";
 import type { RunSummary } from "../types";
@@ -10,13 +10,20 @@ interface CompareModalProps {
 }
 
 export function CompareModal({ open, runs, onClose }: CompareModalProps) {
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
   useEffect(() => {
     if (!open) return;
+    const prevFocused = document.activeElement as HTMLElement | null;
+    closeBtnRef.current?.focus();
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") onClose();
     }
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      prevFocused?.focus();
+    };
   }, [open, onClose]);
 
   if (!open) return null;
@@ -74,7 +81,7 @@ export function CompareModal({ open, runs, onClose }: CompareModalProps) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Comparativa antes y después"
+      aria-labelledby="compare-modal-title"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -86,11 +93,12 @@ export function CompareModal({ open, runs, onClose }: CompareModalProps) {
             <p className="text-xs font-mono text-muted">
               Comparativa verificada entre corridas en DynamoDB
             </p>
-            <h2 className="mt-1 text-2xl font-medium text-ink">
+            <h2 id="compare-modal-title" className="mt-1 text-2xl font-medium text-ink">
               Antes vs. después de las correcciones
             </h2>
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
             aria-label="Cerrar"
             onClick={onClose}
