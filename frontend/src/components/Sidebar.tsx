@@ -19,6 +19,7 @@ export type ActiveTab = "overview" | "routes" | "simulator" | "aws";
 interface SidebarProps {
   activeTab: ActiveTab;
   onSelectTab: (tab: ActiveTab) => void;
+  onGoHome: () => void;
   runs: RunSummary[];
   selectedRunId: string;
   currentMeta: RunMeta | null;
@@ -41,6 +42,7 @@ const NAV_ITEMS: { id: ActiveTab; step: string; label: string; icon: typeof Layo
 export function Sidebar({
   activeTab,
   onSelectTab,
+  onGoHome,
   runs,
   selectedRunId,
   currentMeta,
@@ -82,9 +84,16 @@ export function Sidebar({
   const content = (
     <div className="flex h-full w-[252px] flex-col justify-between bg-sidebar px-4 py-5">
       <div>
-        {/* Logo plano propio de Lucra: dos barras divididas por el eje $0 */}
+        {/* Logo plano propio de Lucra: clic regresa a la portada */}
         <div className="flex items-center justify-between px-2">
-          <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              onGoHome();
+              onCloseMobile();
+            }}
+            className="flex min-w-0 items-center gap-3 rounded-lg text-left transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
+          >
             <svg
               width="18"
               height="18"
@@ -93,9 +102,9 @@ export function Sidebar({
               aria-hidden="true"
               className="shrink-0"
             >
-              <line x1="2" y1="9" x2="16" y2="9" stroke="#85858B" strokeWidth="1.25" />
-              <rect x="4" y="3" width="4" height="5" rx="1" fill="#EDEDED" />
-              <rect x="10" y="10" width="4" height="5" rx="1" fill="#E5484D" />
+              <line x1="2" y1="9" x2="16" y2="9" stroke="#64748B" strokeWidth="1.25" />
+              <rect x="4" y="3" width="4" height="5" rx="1" fill="#0F172A" />
+              <rect x="10" y="10" width="4" height="5" rx="1" fill="#DC263E" />
             </svg>
             <div className="min-w-0">
               <span className="block text-base font-semibold leading-tight tracking-tight text-ink">
@@ -105,7 +114,7 @@ export function Sidebar({
                 Auditor de margen e-commerce
               </span>
             </div>
-          </div>
+          </button>
           <button
             type="button"
             aria-label="Cerrar menú"
@@ -277,9 +286,9 @@ export function Sidebar({
             onOpenNewAudit();
             onCloseMobile();
           }}
-          className="flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-ink px-3 text-xs font-medium text-canvas transition-colors duration-150 hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
+          className="liquid-pill-dark flex h-9 w-full items-center justify-center gap-2 rounded-lg px-3 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
         >
-          <Plus size={16} strokeWidth={1.5} className="text-canvas" />
+          <Plus size={16} strokeWidth={1.5} className="text-white" />
           <span>Nueva auditoría</span>
         </button>
       </div>
@@ -305,7 +314,7 @@ export function Sidebar({
             type="button"
             aria-label="Cerrar menú"
             onClick={onCloseMobile}
-            className="fixed inset-0 cursor-default bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 cursor-default bg-slate-900/30 backdrop-blur-md"
           />
           <div className="relative z-10 h-full border-r border-line">{content}</div>
         </div>

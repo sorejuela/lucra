@@ -14,10 +14,11 @@ export function PipelineFlowDiagram({ meta }: PipelineFlowDiagramProps) {
   const validOrders = meta.quality_summary?.valid_orders ?? 0;
   const isBedrock = (meta.brief_source || "").startsWith("bedrock");
 
-  const activeStroke = "#4CC38A";
-  const snsStroke = snsTriggered ? "#E5A037" : "rgba(237,237,237,0.16)";
-  const directStroke = !snsTriggered && isCompleted ? "#4CC38A" : "rgba(237,237,237,0.16)";
-  const endStroke = isFailed ? "#E5484D" : isCompleted ? "#4CC38A" : "rgba(237,237,237,0.22)";
+  const activeStroke = "#0D9464";
+  const snsStroke = snsTriggered ? "#C27803" : "rgba(15,23,42,0.18)";
+  const directStroke = !snsTriggered && isCompleted ? "#0D9464" : "rgba(15,23,42,0.18)";
+  const endStroke = isFailed ? "#DC263E" : isCompleted ? "#0D9464" : "rgba(15,23,42,0.22)";
+  const cardFill = "rgba(255,255,255,0.84)";
 
   return (
     <div className="rounded-xl border border-line bg-surface p-5 shadow-card">
@@ -50,13 +51,13 @@ export function PipelineFlowDiagram({ meta }: PipelineFlowDiagramProps) {
         >
           <defs>
             <marker id="arrow-gain" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
-              <path d="M0,0 L0,6 L7,3 z" fill="#4CC38A" />
+              <path d="M0,0 L0,6 L7,3 z" fill="#0D9464" />
             </marker>
             <marker id="arrow-warn" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
-              <path d="M0,0 L0,6 L7,3 z" fill="#E5A037" />
+              <path d="M0,0 L0,6 L7,3 z" fill="#C27803" />
             </marker>
             <marker id="arrow-muted" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
-              <path d="M0,0 L0,6 L7,3 z" fill="rgba(237,237,237,0.28)" />
+              <path d="M0,0 L0,6 L7,3 z" fill="rgba(15,23,42,0.28)" />
             </marker>
           </defs>
 
@@ -72,7 +73,7 @@ export function PipelineFlowDiagram({ meta }: PipelineFlowDiagramProps) {
             y1="114"
             x2="230"
             y2="164"
-            stroke={quarantined > 0 ? "#E5A037" : "rgba(237,237,237,0.2)"}
+            stroke={quarantined > 0 ? "#C27803" : "rgba(15,23,42,0.2)"}
             strokeWidth="1.5"
             strokeDasharray="4 3"
             markerEnd={quarantined > 0 ? "url(#arrow-warn)" : "url(#arrow-muted)"}
@@ -92,14 +93,13 @@ export function PipelineFlowDiagram({ meta }: PipelineFlowDiagramProps) {
             y1="114"
             x2="589"
             y2="164"
-            stroke={isBedrock ? activeStroke : "rgba(237,237,237,0.25)"}
+            stroke={isBedrock ? activeStroke : "rgba(15,23,42,0.25)"}
             strokeWidth="1.5"
             strokeDasharray="4 3"
             markerEnd={isBedrock ? "url(#arrow-gain)" : "url(#arrow-muted)"}
           />
 
           {/* Ramas desde Choice (rombo en cx=748, cy=78) */}
-          {/* Rama Sí -> PublishMarginAlert (arriba) */}
           <path
             d="M 796 78 L 826 78 L 826 48 L 842 48"
             fill="none"
@@ -107,7 +107,6 @@ export function PipelineFlowDiagram({ meta }: PipelineFlowDiagramProps) {
             strokeWidth={snsTriggered ? "2" : "1.4"}
             markerEnd={snsTriggered ? "url(#arrow-warn)" : "url(#arrow-muted)"}
           />
-          {/* PublishMarginAlert -> AuditComplete */}
           <path
             d="M 906 84 L 906 154"
             fill="none"
@@ -115,7 +114,6 @@ export function PipelineFlowDiagram({ meta }: PipelineFlowDiagramProps) {
             strokeWidth={snsTriggered ? "1.75" : "1.2"}
             markerEnd={snsTriggered ? "url(#arrow-warn)" : "url(#arrow-muted)"}
           />
-          {/* Rama No -> AuditComplete (directo) */}
           <path
             d="M 748 118 L 748 190 L 842 190"
             fill="none"
@@ -126,20 +124,20 @@ export function PipelineFlowDiagram({ meta }: PipelineFlowDiagramProps) {
 
           {/* Nodo 0: S3 raw/ */}
           <g>
-            <rect x="12" y="42" width="114" height="72" rx="10" fill="#141415" stroke="rgba(237,237,237,0.16)" />
-            <text x="24" y="64" fill="#85858B" fontSize="10" fontFamily="JetBrains Mono, monospace">AMAZON S3</text>
-            <text x="24" y="83" fill="#EDEDED" fontSize="12" fontWeight="500">raw/ (4 fuentes)</text>
-            <text x="24" y="101" fill="#A1A1A6" fontSize="10" fontFamily="JetBrains Mono, monospace">
+            <rect x="12" y="42" width="114" height="72" rx="10" fill={cardFill} stroke="rgba(15,23,42,0.14)" />
+            <text x="24" y="64" fill="#5B6B82" fontSize="10" fontFamily="JetBrains Mono, monospace">AMAZON S3</text>
+            <text x="24" y="83" fill="#0F172A" fontSize="12" fontWeight="600">raw/ (4 fuentes)</text>
+            <text x="24" y="101" fill="#334155" fontSize="10" fontFamily="JetBrains Mono, monospace">
               {meta.finops?.usage_metrics?.raw_kb ? `${meta.finops.usage_metrics.raw_kb} KB` : "CSV + JSON"}
             </text>
           </g>
 
           {/* Nodo 1: ValidateAndClean */}
           <g>
-            <rect x="158" y="42" width="146" height="72" rx="10" fill="#141415" stroke={activeStroke} strokeOpacity="0.65" />
-            <text x="170" y="64" fill="#4CC38A" fontSize="10" fontFamily="JetBrains Mono, monospace">PASO 1 · LAMBDA</text>
-            <text x="170" y="83" fill="#EDEDED" fontSize="12" fontWeight="500">ValidateAndClean</text>
-            <text x="170" y="101" fill="#A1A1A6" fontSize="10" fontFamily="JetBrains Mono, monospace">
+            <rect x="158" y="42" width="146" height="72" rx="10" fill={cardFill} stroke={activeStroke} strokeOpacity="0.65" />
+            <text x="170" y="64" fill="#0D9464" fontSize="10" fontFamily="JetBrains Mono, monospace">PASO 1 · LAMBDA</text>
+            <text x="170" y="83" fill="#0F172A" fontSize="12" fontWeight="600">ValidateAndClean</text>
+            <text x="170" y="101" fill="#334155" fontSize="10" fontFamily="JetBrains Mono, monospace">
               {meta.etl_ms ? fmtDuration(meta.etl_ms) : "ETL calidad"}
             </text>
           </g>
@@ -152,55 +150,55 @@ export function PipelineFlowDiagram({ meta }: PipelineFlowDiagramProps) {
               width="146"
               height="56"
               rx="10"
-              fill="#141415"
-              stroke={quarantined > 0 ? "rgba(229,160,55,0.55)" : "rgba(237,237,237,0.14)"}
+              fill={cardFill}
+              stroke={quarantined > 0 ? "rgba(194,120,3,0.55)" : "rgba(15,23,42,0.14)"}
             />
-            <text x="170" y="187" fill={quarantined > 0 ? "#E5A037" : "#85858B"} fontSize="10" fontFamily="JetBrains Mono, monospace">
+            <text x="170" y="187" fill={quarantined > 0 ? "#C27803" : "#5B6B82"} fontSize="10" fontFamily="JetBrains Mono, monospace">
               S3 QUARANTINE/
             </text>
-            <text x="170" y="206" fill="#EDEDED" fontSize="10" fontFamily="JetBrains Mono, monospace">
+            <text x="170" y="206" fill="#0F172A" fontSize="10" fontFamily="JetBrains Mono, monospace">
               {quarantined} anomalías aisladas
             </text>
           </g>
 
           {/* Nodo 2: AnalyzeMargins */}
           <g>
-            <rect x="336" y="42" width="146" height="72" rx="10" fill="#141415" stroke={activeStroke} strokeOpacity="0.65" />
-            <text x="348" y="64" fill="#4CC38A" fontSize="10" fontFamily="JetBrains Mono, monospace">PASO 2 · LAMBDA</text>
-            <text x="348" y="83" fill="#EDEDED" fontSize="12" fontWeight="500">AnalyzeMargins</text>
-            <text x="348" y="101" fill="#A1A1A6" fontSize="10" fontFamily="JetBrains Mono, monospace">
+            <rect x="336" y="42" width="146" height="72" rx="10" fill={cardFill} stroke={activeStroke} strokeOpacity="0.65" />
+            <text x="348" y="64" fill="#0D9464" fontSize="10" fontFamily="JetBrains Mono, monospace">PASO 2 · LAMBDA</text>
+            <text x="348" y="83" fill="#0F172A" fontSize="12" fontWeight="600">AnalyzeMargins</text>
+            <text x="348" y="101" fill="#334155" fontSize="10" fontFamily="JetBrains Mono, monospace">
               {meta.analytics_ms ? fmtDuration(meta.analytics_ms) : `${validOrders} órdenes`}
             </text>
           </g>
 
           {/* Subnodo 2b: S3 curated + DynamoDB */}
           <g>
-            <rect x="336" y="166" width="146" height="56" rx="10" fill="#141415" stroke="rgba(76,195,138,0.4)" />
-            <text x="348" y="187" fill="#4CC38A" fontSize="10" fontFamily="JetBrains Mono, monospace">
+            <rect x="336" y="166" width="146" height="56" rx="10" fill={cardFill} stroke="rgba(13,148,100,0.42)" />
+            <text x="348" y="187" fill="#0D9464" fontSize="10" fontFamily="JetBrains Mono, monospace">
               CURATED + DYNAMODB
             </text>
-            <text x="348" y="206" fill="#EDEDED" fontSize="10" fontFamily="JetBrains Mono, monospace">
+            <text x="348" y="206" fill="#0F172A" fontSize="10" fontFamily="JetBrains Mono, monospace">
               {validOrders.toLocaleString("en-US")} órdenes limpias
             </text>
           </g>
 
           {/* Nodo 3: GenerateExecutiveBrief */}
           <g>
-            <rect x="514" y="42" width="152" height="72" rx="10" fill="#141415" stroke={activeStroke} strokeOpacity="0.65" />
-            <text x="526" y="64" fill="#4CC38A" fontSize="10" fontFamily="JetBrains Mono, monospace">PASO 3 · LAMBDA</text>
-            <text x="526" y="83" fill="#EDEDED" fontSize="12" fontWeight="500">ExecutiveBrief</text>
-            <text x="526" y="101" fill="#A1A1A6" fontSize="10" fontFamily="JetBrains Mono, monospace">
+            <rect x="514" y="42" width="152" height="72" rx="10" fill={cardFill} stroke={activeStroke} strokeOpacity="0.65" />
+            <text x="526" y="64" fill="#0D9464" fontSize="10" fontFamily="JetBrains Mono, monospace">PASO 3 · LAMBDA</text>
+            <text x="526" y="83" fill="#0F172A" fontSize="12" fontWeight="600">ExecutiveBrief</text>
+            <text x="526" y="101" fill="#334155" fontSize="10" fontFamily="JetBrains Mono, monospace">
               {meta.brief_ms ? fmtDuration(meta.brief_ms) : "Bedrock + FinOps"}
             </text>
           </g>
 
           {/* Subnodo 3b: Amazon Bedrock */}
           <g>
-            <rect x="514" y="166" width="152" height="56" rx="10" fill="#141415" stroke="rgba(76,195,138,0.4)" />
-            <text x="526" y="187" fill="#4CC38A" fontSize="10" fontFamily="JetBrains Mono, monospace">
+            <rect x="514" y="166" width="152" height="56" rx="10" fill={cardFill} stroke="rgba(13,148,100,0.42)" />
+            <text x="526" y="187" fill="#0D9464" fontSize="10" fontFamily="JetBrains Mono, monospace">
               AMAZON BEDROCK
             </text>
-            <text x="526" y="206" fill="#EDEDED" fontSize="10" fontFamily="JetBrains Mono, monospace">
+            <text x="526" y="206" fill="#0F172A" fontSize="10" fontFamily="JetBrains Mono, monospace">
               {isBedrock ? "Nova Lite · Verificado" : "Fallback determinístico"}
             </text>
           </g>
@@ -209,12 +207,12 @@ export function PipelineFlowDiagram({ meta }: PipelineFlowDiagramProps) {
           <g>
             <polygon
               points="748,38 796,78 748,118 700,78"
-              fill="#141415"
-              stroke={snsTriggered ? "#E5A037" : "#4CC38A"}
+              fill={cardFill}
+              stroke={snsTriggered ? "#C27803" : "#0D9464"}
               strokeWidth="1.5"
             />
-            <text x="748" y="74" textAnchor="middle" fill="#EDEDED" fontSize="10" fontWeight="500">Choice</text>
-            <text x="748" y="88" textAnchor="middle" fill="#A1A1A6" fontSize="9" fontFamily="JetBrains Mono, monospace">
+            <text x="748" y="74" textAnchor="middle" fill="#0F172A" fontSize="10" fontWeight="600">Choice</text>
+            <text x="748" y="88" textAnchor="middle" fill="#334155" fontSize="9" fontFamily="JetBrains Mono, monospace">
               ≥ $5,000?
             </text>
           </g>
@@ -224,13 +222,13 @@ export function PipelineFlowDiagram({ meta }: PipelineFlowDiagramProps) {
             x="820"
             y="34"
             textAnchor="end"
-            fill={snsTriggered ? "#E5A037" : "#85858B"}
+            fill={snsTriggered ? "#C27803" : "#5B6B82"}
             fontSize="10"
             fontFamily="JetBrains Mono, monospace"
           >
             Sí ({fmtUsd(leak)})
           </text>
-          <text x="756" y="148" fill={!snsTriggered ? "#4CC38A" : "#85858B"} fontSize="10" fontFamily="JetBrains Mono, monospace">
+          <text x="756" y="148" fill={!snsTriggered ? "#0D9464" : "#5B6B82"} fontSize="10" fontFamily="JetBrains Mono, monospace">
             No
           </text>
 
@@ -242,14 +240,14 @@ export function PipelineFlowDiagram({ meta }: PipelineFlowDiagramProps) {
               width="124"
               height="70"
               rx="10"
-              fill={snsTriggered ? "rgba(229,160,55,0.10)" : "#141415"}
+              fill={snsTriggered ? "rgba(194,120,3,0.10)" : cardFill}
               stroke={snsStroke}
             />
-            <text x="854" y="36" fill={snsTriggered ? "#E5A037" : "#85858B"} fontSize="10" fontFamily="JetBrains Mono, monospace">
+            <text x="854" y="36" fill={snsTriggered ? "#C27803" : "#5B6B82"} fontSize="10" fontFamily="JetBrains Mono, monospace">
               AMAZON SNS
             </text>
-            <text x="854" y="54" fill="#EDEDED" fontSize="11" fontWeight="500">PublishAlert</text>
-            <text x="854" y="71" fill="#A1A1A6" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+            <text x="854" y="54" fill="#0F172A" fontSize="11" fontWeight="600">PublishAlert</text>
+            <text x="854" y="71" fill="#334155" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
               {snsTriggered ? "Alerta enviada" : "Omitida"}
             </text>
           </g>
@@ -262,16 +260,16 @@ export function PipelineFlowDiagram({ meta }: PipelineFlowDiagramProps) {
               width="124"
               height="66"
               rx="10"
-              fill={isCompleted ? "rgba(76,195,138,0.10)" : "#141415"}
+              fill={isCompleted ? "rgba(13,148,100,0.10)" : cardFill}
               stroke={endStroke}
             />
             <text x="854" y="178" fill={endStroke} fontSize="10" fontFamily="JetBrains Mono, monospace">
               FIN DE FLUJO
             </text>
-            <text x="854" y="197" fill="#EDEDED" fontSize="11.5" fontWeight="500">
+            <text x="854" y="197" fill="#0F172A" fontSize="11.5" fontWeight="600">
               {isFailed ? "MarkFailed" : "AuditComplete"}
             </text>
-            <text x="854" y="213" fill="#A1A1A6" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+            <text x="854" y="213" fill="#334155" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
               {fmtDuration(meta.duration_ms)} total
             </text>
           </g>

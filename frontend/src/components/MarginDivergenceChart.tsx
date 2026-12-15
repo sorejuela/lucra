@@ -121,16 +121,16 @@ export function MarginDivergenceChart({ skus, onSelectSku }: MarginDivergenceCha
           >
             <defs>
               <linearGradient id="lucra-apparent-fill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#EDEDED" stopOpacity="0.14" />
-                <stop offset="100%" stopColor="#EDEDED" stopOpacity="0.01" />
+                <stop offset="0%" stopColor="#0F172A" stopOpacity="0.12" />
+                <stop offset="100%" stopColor="#0F172A" stopOpacity="0.01" />
               </linearGradient>
               <linearGradient id="lucra-gain-bar" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#4CC38A" stopOpacity="0.95" />
-                <stop offset="100%" stopColor="#4CC38A" stopOpacity="0.25" />
+                <stop offset="0%" stopColor="#0D9464" stopOpacity="0.95" />
+                <stop offset="100%" stopColor="#0D9464" stopOpacity="0.35" />
               </linearGradient>
               <linearGradient id="lucra-leak-bar" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#E5484D" stopOpacity="0.45" />
-                <stop offset="100%" stopColor="#E5484D" stopOpacity="0.95" />
+                <stop offset="0%" stopColor="#DC263E" stopOpacity="0.50" />
+                <stop offset="100%" stopColor="#DC263E" stopOpacity="0.95" />
               </linearGradient>
             </defs>
 
@@ -145,7 +145,7 @@ export function MarginDivergenceChart({ skus, onSelectSku }: MarginDivergenceCha
                     y1={y}
                     x2={W - padRight}
                     y2={y}
-                    stroke={isZero ? "rgba(237, 237, 237, 0.42)" : "rgba(237, 237, 237, 0.07)"}
+                    stroke={isZero ? "rgba(15, 23, 42, 0.38)" : "rgba(15, 23, 42, 0.08)"}
                     strokeWidth={isZero ? 1.5 : 1}
                     strokeDasharray={isZero ? undefined : "3 4"}
                   />
@@ -153,7 +153,7 @@ export function MarginDivergenceChart({ skus, onSelectSku }: MarginDivergenceCha
                     x={padLeft - 10}
                     y={y + 4}
                     textAnchor="end"
-                    fill={isZero ? "#EDEDED" : "#85858B"}
+                    fill={isZero ? "#0F172A" : "#5B6B82"}
                     fontSize="12"
                     fontFamily="JetBrains Mono, monospace"
                   >
@@ -169,7 +169,7 @@ export function MarginDivergenceChart({ skus, onSelectSku }: MarginDivergenceCha
               <path
                 d={apparentCurve}
                 fill="none"
-                stroke="rgba(237, 237, 237, 0.38)"
+                stroke="rgba(15, 23, 42, 0.36)"
                 strokeWidth="1.5"
               />
             )}
@@ -195,7 +195,7 @@ export function MarginDivergenceChart({ skus, onSelectSku }: MarginDivergenceCha
                     y={padTop}
                     width={stepX}
                     height={plotH + padBottom}
-                    fill={isHovered ? "rgba(237, 237, 237, 0.03)" : "transparent"}
+                    fill={isHovered ? "rgba(15, 23, 42, 0.04)" : "transparent"}
                     rx={6}
                   />
 
@@ -204,14 +204,14 @@ export function MarginDivergenceChart({ skus, onSelectSku }: MarginDivergenceCha
                     y1={zeroY}
                     x2={pt.x}
                     y2={pt.apparentY}
-                    stroke={isHovered ? "rgba(237, 237, 237, 0.45)" : "rgba(237, 237, 237, 0.16)"}
+                    stroke={isHovered ? "rgba(15, 23, 42, 0.45)" : "rgba(15, 23, 42, 0.16)"}
                     strokeWidth={1}
                   />
                   <circle
                     cx={pt.x}
                     cy={pt.apparentY}
                     r={isHovered ? 4 : 3}
-                    fill="#A1A1A6"
+                    fill="#334155"
                   />
 
                   <rect
@@ -229,7 +229,7 @@ export function MarginDivergenceChart({ skus, onSelectSku }: MarginDivergenceCha
                       x={pt.x}
                       y={barY + barH + 14}
                       textAnchor="middle"
-                      fill="#E5484D"
+                      fill="#DC263E"
                       fontSize="12"
                       fontWeight="500"
                       fontFamily="JetBrains Mono, monospace"
@@ -243,7 +243,7 @@ export function MarginDivergenceChart({ skus, onSelectSku }: MarginDivergenceCha
                     x={pt.x}
                     y={H - 22}
                     textAnchor="middle"
-                    fill={isHovered ? "#EDEDED" : "#A1A1A6"}
+                    fill={isHovered ? "#0F172A" : "#334155"}
                     fontSize="12"
                     fontFamily="JetBrains Mono, monospace"
                   >
@@ -253,7 +253,7 @@ export function MarginDivergenceChart({ skus, onSelectSku }: MarginDivergenceCha
                     x={pt.x}
                     y={H - 6}
                     textAnchor="middle"
-                    fill="#85858B"
+                    fill="#5B6B82"
                     fontSize="11"
                     fontFamily="Plus Jakarta Sans, sans-serif"
                   >

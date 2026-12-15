@@ -4,15 +4,58 @@
 
 :root {
   --ease-lucra: cubic-bezier(0.22, 1, 0.36, 1);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 @layer base {
   body {
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-    background-color: #141415;
-    color: #ededed;
+    background-color: #eaf0f8;
+    background-image:
+      radial-gradient(at 10% 8%, rgba(168, 209, 255, 0.78) 0px, transparent 50%),
+      radial-gradient(at 88% 12%, rgba(167, 239, 217, 0.62) 0px, transparent 48%),
+      radial-gradient(at 82% 86%, rgba(199, 214, 255, 0.62) 0px, transparent 52%),
+      radial-gradient(at 14% 88%, rgba(255, 229, 212, 0.50) 0px, transparent 48%);
+    background-attachment: fixed;
+    color: #0f172a;
+    min-height: 100vh;
   }
+}
+
+/* Liquid Glass refraction layer for translucent panels */
+.bg-surface,
+.bg-sidebar,
+.bg-raised {
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+}
+
+.liquid-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.76) 0%,
+    rgba(255, 255, 255, 0.52) 100%
+  );
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 12px 36px rgba(15, 23, 42, 0.08),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.03);
+}
+
+.liquid-pill-dark {
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  color: #f8fafc;
+  box-shadow:
+    0 10px 26px rgba(15, 23, 42, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.liquid-pill-dark:hover {
+  background: linear-gradient(180deg, #273549 0%, #152036 100%);
 }
 
 .tabular-nums {
@@ -30,14 +73,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #141415;
+  background: rgba(234, 240, 248, 0.5);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(237, 237, 237, 0.14);
+  background: rgba(15, 23, 42, 0.16);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(237, 237, 237, 0.24);
+  background: rgba(15, 23, 42, 0.28);
 }

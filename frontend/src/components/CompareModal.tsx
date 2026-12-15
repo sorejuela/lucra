@@ -85,7 +85,7 @@ export function CompareModal({ open, runs, onClose }: CompareModalProps) {
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/25 p-4 backdrop-blur-md"
     >
       <div className="w-full max-w-2xl rounded-2xl border border-line bg-surface p-6 shadow-float">
         <div className="flex items-start justify-between gap-4 border-b border-line pb-4">

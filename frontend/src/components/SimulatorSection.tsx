@@ -204,12 +204,12 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
             type="button"
             onClick={handleExportCsv}
             disabled={exporting}
-            className="inline-flex h-9 items-center gap-2 rounded-lg bg-ink px-4 text-xs font-medium text-canvas transition-colors duration-150 hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-60"
+            className="liquid-pill-dark inline-flex h-9 items-center gap-2 rounded-lg px-4 text-xs font-medium text-white transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-60"
           >
             {exporting ? (
-              <Loader2 size={16} strokeWidth={1.5} className="animate-spin text-canvas" />
+              <Loader2 size={16} strokeWidth={1.5} className="animate-spin text-white" />
             ) : (
-              <Download size={16} strokeWidth={1.5} className="text-canvas" />
+              <Download size={16} strokeWidth={1.5} className="text-white" />
             )}
             <span>{exporting ? "Exportando…" : "Descargar plan CSV"}</span>
           </button>
@@ -251,7 +251,7 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
                           type="checkbox"
                           checked={active}
                           onChange={() => toggleSwitch(sw.id)}
-                          className="mt-1 h-4 w-4 accent-[#4CC38A]"
+                          className="mt-1 h-4 w-4 accent-[#0D9464]"
                         />
                         <div>
                           <p className="text-xs font-medium text-ink">
@@ -295,7 +295,7 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
                   free_shipping_threshold_usd: Number(e.target.value),
                 }));
               }}
-              className="mt-3 w-full accent-[#EDEDED]"
+              className="mt-3 w-full accent-[#0F172A]"
             />
             <p className="mt-2 text-xs text-muted">
               Órdenes por debajo del umbral pasan a cobrar flete parcial al comprador en vez de
@@ -379,7 +379,7 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
                   price_increase_pct: Number(e.target.value),
                 }));
               }}
-              className="mt-3 w-full accent-[#EDEDED]"
+              className="mt-3 w-full accent-[#0F172A]"
             />
           </div>
         </div>
@@ -507,12 +507,12 @@ export function SimulatorSection({ meta, detail }: SimulatorSectionProps) {
               <button
                 type="submit"
                 disabled={asking || !question.trim()}
-                className="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg bg-ink px-3 text-xs font-medium text-canvas transition-colors duration-150 hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-50"
+                className="liquid-pill-dark inline-flex h-9 shrink-0 items-center gap-2 rounded-lg px-3 text-xs font-medium text-white transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-50"
               >
                 {asking ? (
-                  <Loader2 size={14} strokeWidth={1.5} className="animate-spin text-canvas" />
+                  <Loader2 size={14} strokeWidth={1.5} className="animate-spin text-white" />
                 ) : (
-                  <Send size={14} strokeWidth={1.5} className="text-canvas" />
+                  <Send size={14} strokeWidth={1.5} className="text-white" />
                 )}
                 <span>{asking ? "Consultando…" : "Consultar"}</span>
               </button>

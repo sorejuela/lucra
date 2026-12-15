@@ -126,7 +126,7 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
       onClick={(e) => {
         if (e.target === e.currentTarget && !running) onClose();
       }}
-      className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex justify-end bg-slate-900/25 backdrop-blur-md"
     >
       <div className="flex h-full w-full max-w-lg flex-col rounded-l-2xl border-l border-line bg-surface shadow-float">
         <div className="flex items-center justify-between border-b border-line px-6 py-4">
@@ -201,9 +201,9 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
                   type="button"
                   disabled={running}
                   onClick={() => handleRunScenario("mes_actual_fuga")}
-                  className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-ink px-4 text-xs font-medium text-canvas transition-colors duration-150 hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-50"
+                  className="liquid-pill-dark mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg px-4 text-xs font-medium text-white transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-50"
                 >
-                  <Play size={16} strokeWidth={1.5} className="text-canvas" />
+                  <Play size={16} strokeWidth={1.5} className="text-white" />
                   <span>Ejecutar mes actual en pipeline</span>
                 </button>
               </div>
@@ -278,9 +278,9 @@ export function NewAuditDrawer({ open, onClose, onRunCompleted }: NewAuditDrawer
                 type="button"
                 disabled={running}
                 onClick={handleUploadAndRun}
-                className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-ink px-4 text-xs font-medium text-canvas transition-colors duration-150 hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-50"
+                className="liquid-pill-dark inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg px-4 text-xs font-medium text-white transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 disabled:opacity-50"
               >
-                <UploadCloud size={16} strokeWidth={1.5} className="text-canvas" />
+                <UploadCloud size={16} strokeWidth={1.5} className="text-white" />
                 <span>Subir a S3 y auditar</span>
               </button>
             </div>

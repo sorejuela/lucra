@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Loader2, Menu, Plus } from "lucide-react";
 import { AwsPipelineSection } from "./components/AwsPipelineSection";
 import { CompareModal } from "./components/CompareModal";
+import { LandingHero } from "./components/LandingHero";
 import { NewAuditDrawer } from "./components/NewAuditDrawer";
 import { RootCauseSection } from "./components/RootCauseSection";
 import { Sidebar, type ActiveTab } from "./components/Sidebar";
@@ -22,6 +23,7 @@ export function App() {
   const [selectedRunId, setSelectedRunId] = useState<string>("");
   const [currentRun, setCurrentRun] = useState<FullRunResponse | null>(null);
   const [activeTab, setActiveTab] = useState<ActiveTab>("overview");
+  const [showLanding, setShowLanding] = useState<boolean>(true);
   const [highlightedSkuId, setHighlightedSkuId] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>("");
@@ -95,14 +97,36 @@ export function App() {
     setActiveTab("routes");
   }
 
+  if (showLanding) {
+    return (
+      <>
+        <LandingHero
+          currentRun={currentRun}
+          onEnterApp={() => setShowLanding(false)}
+          onOpenNewAudit={() => setDrawerOpen(true)}
+        />
+        <NewAuditDrawer
+          open={drawerOpen}
+          onClose={() => setDrawerOpen(false)}
+          onRunCompleted={(id) => {
+            setShowLanding(false);
+            setActiveTab("overview");
+            refreshRuns(id);
+          }}
+        />
+      </>
+    );
+  }
+
   return (
-    <div className="flex min-h-screen bg-canvas text-ink">
+    <div className="flex min-h-screen text-ink">
       <Sidebar
         activeTab={activeTab}
         onSelectTab={(tab) => {
           setActiveTab(tab);
           if (tab !== "routes") setHighlightedSkuId(null);
         }}
+        onGoHome={() => setShowLanding(true)}
         runs={runs}
         selectedRunId={selectedRunId}
         currentMeta={currentRun?.meta || null}
@@ -120,8 +144,8 @@ export function App() {
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Barra superior de contexto */}
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-line bg-canvas/95 px-6 backdrop-blur-sm xl:px-8">
+        {/* Barra superior de contexto Liquid Glass */}
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-white/70 bg-surface px-6 backdrop-blur-xl xl:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -186,7 +210,7 @@ export function App() {
               <button
                 type="button"
                 onClick={handleSeedFirstRun}
-                className="mt-5 h-9 rounded-lg bg-ink px-4 text-xs font-medium text-canvas transition-colors duration-150 hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
+                className="liquid-pill-dark mt-5 h-9 rounded-lg px-4 text-xs font-medium text-white transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
               >
                 Ejecutar escenario inicial en AWS
               </button>
