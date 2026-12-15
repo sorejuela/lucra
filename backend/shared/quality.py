@@ -31,6 +31,25 @@ def normalize_region(raw_value: str) -> tuple[str | None, bool]:
     return canonical, (cleaned != canonical or raw_value != canonical)
 
 
+class DataValidationError(ValueError):
+    """Error estructural en los archivos de entrada (JSON roto o esquema inválido)."""
+
+
+def _parse_bool(value: Any, default: bool = False) -> bool:
+    if isinstance(value, bool):
+        return value
+    if value is None:
+        return default
+    if isinstance(value, (int, float)):
+        return value != 0
+    cleaned = str(value).strip().lower()
+    if cleaned in {"true", "1", "yes", "si", "sí", "on"}:
+        return True
+    if cleaned in {"false", "0", "no", "off", ""}:
+        return False
+    return default
+
+
 def _parse_float(value: Any, default: float | None = None) -> float | None:
     try:
         return float(str(value).strip())
@@ -75,22 +94,63 @@ def validate_and_clean(
         )
 
     # 1. Cargar costos ERP
-    erp_data = json.loads(erp_json_text)
-    erp_items_raw = erp_data.get("items", []) if isinstance(erp_data, dict) else []
+    try:
+        erp_data = json.loads(erp_json_text)
+    except json.JSONDecodeError as exc:
+        raise DataValidationError("El archivo costos_erp.json no es un JSON válido") from exc
+    if not isinstance(erp_data, dict) or not isinstance(erp_data.get("items", []), list):
+        raise DataValidationError("El archivo costos_erp.json debe contener una lista 'items'")
+    erp_items_raw = erp_data.get("items", [])
     erp_map: dict[str, dict[str, Any]] = {}
-    for item in erp_items_raw:
+    for idx, item in enumerate(erp_items_raw):
+        if not isinstance(item, dict):
+            add_issue(
+                "costos_erp.json",
+                f"ITEM_{idx + 1}",
+                "INVALID_ERP_RECORD",
+                "Registro ERP con estructura inválida",
+            )
+            continue
         sku_id = str(item.get("sku_id", "")).strip()
         if not sku_id:
+            add_issue(
+                "costos_erp.json",
+                f"ITEM_{idx + 1}",
+                "INVALID_ERP_RECORD",
+                "Registro ERP sin sku_id",
+            )
+            continue
+        unit_cost = _parse_float(item.get("unit_cost_usd"))
+        packaging_cost = _parse_float(item.get("packaging_cost_usd"), 0.0)
+        fulfillment_cost = _parse_float(item.get("fulfillment_cost_usd"), 0.0)
+        restock_loss_pct = _parse_float(item.get("return_restock_loss_pct"), 0.0)
+        if (
+            unit_cost is None
+            or unit_cost < 0
+            or packaging_cost is None
+            or packaging_cost < 0
+            or fulfillment_cost is None
+            or fulfillment_cost < 0
+            or restock_loss_pct is None
+            or restock_loss_pct < 0
+            or restock_loss_pct > 100
+        ):
+            add_issue(
+                "costos_erp.json",
+                sku_id,
+                "INVALID_ERP_RECORD",
+                f"Costos inválidos para SKU {sku_id} en costos_erp.json",
+            )
             continue
         erp_map[sku_id] = {
             "sku_id": sku_id,
             "product_name": str(item.get("product_name", sku_id)).strip(),
             "category": str(item.get("category", "General")).strip(),
-            "unit_cost_usd": float(item.get("unit_cost_usd", 0.0)),
-            "packaging_cost_usd": float(item.get("packaging_cost_usd", 0.0)),
-            "fulfillment_cost_usd": float(item.get("fulfillment_cost_usd", 0.0)),
-            "return_restock_loss_pct": float(item.get("return_restock_loss_pct", 0.0)),
-            "is_free_shipping_promo": bool(item.get("is_free_shipping_promo", False)),
+            "unit_cost_usd": unit_cost,
+            "packaging_cost_usd": packaging_cost,
+            "fulfillment_cost_usd": fulfillment_cost,
+            "return_restock_loss_pct": restock_loss_pct,
+            "is_free_shipping_promo": _parse_bool(item.get("is_free_shipping_promo"), False),
         }
 
     # 2. Cargar envíos logística
@@ -149,20 +209,61 @@ def validate_and_clean(
         }
 
     # 3. Cargar devoluciones CRM
-    returns_data = json.loads(returns_json_text)
-    returns_raw = returns_data.get("records", []) if isinstance(returns_data, dict) else []
+    try:
+        returns_data = json.loads(returns_json_text)
+    except json.JSONDecodeError as exc:
+        raise DataValidationError(
+            "El archivo devoluciones_soporte.json no es un JSON válido"
+        ) from exc
+    if not isinstance(returns_data, dict) or not isinstance(returns_data.get("records", []), list):
+        raise DataValidationError(
+            "El archivo devoluciones_soporte.json debe contener una lista 'records'"
+        )
+    returns_raw = returns_data.get("records", [])
     returns_map: dict[str, dict[str, Any]] = {}
-    for rec in returns_raw:
+    for idx, rec in enumerate(returns_raw):
+        if not isinstance(rec, dict):
+            add_issue(
+                "devoluciones_soporte.json",
+                f"REC_{idx + 1}",
+                "INVALID_RETURN_RECORD",
+                "Ticket CRM con estructura inválida",
+            )
+            continue
         order_id = str(rec.get("order_id", "")).strip()
         ticket_id = str(rec.get("ticket_id", order_id or "SIN_TICKET")).strip()
         if not order_id:
             add_issue("devoluciones_soporte.json", ticket_id, "MISSING_ORDER_ID", "Ticket sin order_id")
             continue
+        if order_id in returns_map:
+            duplicates_removed += 1
+            add_issue(
+                "devoluciones_soporte.json",
+                ticket_id,
+                "DUPLICATE_RETURN_TICKET",
+                f"Devolución duplicada para orden {order_id}",
+            )
+            continue
+        refund_amount = _parse_float(rec.get("refund_amount_usd"), 0.0)
+        reverse_shipping = _parse_float(rec.get("reverse_shipping_usd"), 0.0)
+        if (
+            refund_amount is None
+            or refund_amount < 0
+            or reverse_shipping is None
+            or reverse_shipping < 0
+        ):
+            add_issue(
+                "devoluciones_soporte.json",
+                ticket_id,
+                "INVALID_RETURN_RECORD",
+                f"Montos de devolución inválidos para orden {order_id}",
+            )
+            continue
         returns_map[order_id] = {
             "ticket_id": ticket_id,
-            "return_flag": bool(rec.get("return_flag", False)),
-            "refund_amount_usd": float(rec.get("refund_amount_usd", 0.0)),
-            "reverse_shipping_usd": float(rec.get("reverse_shipping_usd", 0.0)),
+            "return_flag": _parse_bool(rec.get("return_flag"), False),
+            "refund_amount_usd": refund_amount,
+            "reverse_shipping_usd": reverse_shipping,
             "reason_code": str(rec.get("reason_code", "NONE")).strip(),
         }
 

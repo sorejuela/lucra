@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 import sys
@@ -10,6 +11,10 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
+
+logger = logging.getLogger(__name__)
+if not logger.handlers:
+    logging.basicConfig(level=logging.INFO)
 
 BACKEND_DIR = str(Path(__file__).resolve().parent.parent)
 if BACKEND_DIR not in sys.path:
@@ -27,6 +32,11 @@ from shared.storage import (
 
 MAX_UPLOAD_BYTES = 2 * 1024 * 1024
 MAX_RUNS_PER_HOUR = 25
+MAX_ASK_PER_HOUR = 60
+
+
+class BadRequestError(ValueError):
+    """Petición mal formada o parámetros inválidos del cliente."""
 ALLOWED_SCENARIOS = {
     "mes_actual_fuga": "Mes actual · Fuga oculta",
     "mes_optimizado": "Mes optimizado · Post-corrección",
@@ -138,13 +148,19 @@ def _parse_body(event: dict[str, Any]) -> dict[str, Any]:
     raw_body = event.get("body")
     if not raw_body:
         return {}
-    if event.get("isBase64Encoded"):
-        import base64
+    try:
+        if event.get("isBase64Encoded"):
+            import base64
 
-        raw_body = base64.b64decode(raw_body).decode("utf-8")
-    if isinstance(raw_body, dict):
-        return raw_body
-    return json.loads(raw_body)
+            raw_body = base64.b64decode(raw_body).decode("utf-8")
+        if isinstance(raw_body, dict):
+            return raw_body
+        parsed = json.loads(raw_body)
+    except Exception as exc:
+        raise BadRequestError("El cuerpo de la petición no es un JSON válido") from exc
+    if not isinstance(parsed, dict):
+        raise BadRequestError("El cuerpo JSON debe ser un objeto")
+    return parsed
 
 
 def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
@@ -315,6 +331,12 @@ def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
         # POST /runs/{run_id}/ask
         m_ask = re.fullmatch(r"/runs/([A-Za-z0-9_-]+)/ask", path)
         if method == "POST" and m_ask:
+            if not repo.increment_hourly_counter("ask", MAX_ASK_PER_HOUR):
+                return _json_resp(
+                    429,
+                    {"error": "Límite horario de consultas a Bedrock alcanzado. Intenta más tarde."},
+                    event,
+                )
             run_id = m_ask.group(1)
             body = _parse_body(event)
             question = str(body.get("question") or "").strip()
@@ -390,5 +412,8 @@ def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
 
         return _json_resp(404, {"error": f"Ruta no encontrada: {method} {path}"}, event)
 
-    except Exception as exc:
-        return _json_resp(500, {"error": str(exc)}, event)
+    except BadRequestError as exc:
+        return _json_resp(400, {"error": str(exc)}, event)
+    except Exception:
+        logger.exception("Error interno procesando %s %s", method, path)
+        return _json_resp(500, {"error": "Error interno procesando la solicitud"}, event)

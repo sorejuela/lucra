@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import sys
 import time
 from datetime import datetime, timezone
@@ -13,8 +14,48 @@ if BACKEND_DIR not in sys.path:
     sys.path.insert(0, BACKEND_DIR)
 
 from shared.analytics import compute_finops_estimate
-from shared.brief import generate_executive_brief
+from shared.brief import generate_executive_brief, verify_executive_brief
 from shared.storage import Repository
+
+
+def _format_human_error(raw_error: Any) -> str:
+    """Convierte errores técnicos de Step Functions / Python en mensajes legibles."""
+    if isinstance(raw_error, dict):
+        err_type = str(raw_error.get("Error") or "")
+        cause_raw = raw_error.get("Cause")
+        cause_msg = ""
+        if isinstance(cause_raw, str):
+            try:
+                parsed_cause = json.loads(cause_raw)
+                if isinstance(parsed_cause, dict):
+                    cause_msg = str(parsed_cause.get("errorMessage") or "")
+                    err_type = err_type or str(parsed_cause.get("errorType") or "")
+            except json.JSONDecodeError:
+                cause_msg = cause_raw
+        if err_type == "DataValidationError" and cause_msg:
+            return cause_msg[:300]
+        if "JSONDecodeError" in err_type or "JSONDecodeError" in cause_msg:
+            return (
+                "Uno de los archivos JSON subidos no tiene un formato válido. "
+                "Revisa costos_erp.json y devoluciones_soporte.json."
+            )
+        if "UnicodeDecodeError" in err_type:
+            return "Uno de los archivos no está codificado en UTF-8 válido."
+        if "NoSuchKey" in err_type or "NoSuchKey" in cause_msg:
+            return "Falta uno de los 4 archivos requeridos en Amazon S3 para procesar la corrida."
+        return "La auditoría no pudo completarse por un error de validación o procesamiento en AWS."
+
+    text = str(raw_error or "").strip()
+    if not text:
+        return "La auditoría falló durante el procesamiento en AWS Step Functions."
+    if "JSONDecodeError" in text:
+        return (
+            "Uno de los archivos JSON subidos no tiene un formato válido. "
+            "Revisa costos_erp.json y devoluciones_soporte.json."
+        )
+    if text.startswith("{") and ("Error" in text or "Cause" in text):
+        return "La auditoría no pudo completarse por un error de formato en los archivos de entrada."
+    return text[:300]
 
 
 def _now_iso() -> str:
@@ -36,7 +77,7 @@ def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
     repo = Repository()
 
     if event.get("action") == "MARK_FAILED":
-        error_msg = str(event.get("error", "Error en pipeline Step Functions"))[:400]
+        error_msg = _format_human_error(event.get("error"))
         repo.update_run_meta(
             run_id,
             {
@@ -46,7 +87,7 @@ def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
                 "completed_at": _now_iso(),
             },
         )
-        return {"run_id": run_id, "status": "FAILED"}
+        return {"run_id": run_id, "status": "FAILED", "error": error_msg}
 
     meta = repo.get_run_meta(run_id)
     detail = repo.get_run_detail(run_id)
@@ -55,6 +96,7 @@ def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
 
     brief, brief_source, usage = generate_executive_brief(meta, detail)
     brief_ms = max(1, int((time.perf_counter() - t0) * 1000))
+    brief_verification = verify_executive_brief(brief, meta, detail)
     completed_at = _now_iso()
     duration_ms = _elapsed_ms(meta.get("created_at", completed_at), completed_at)
 
@@ -87,8 +129,10 @@ def handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]:
             "stage": "COMPLETED",
             "completed_at": completed_at,
             "duration_ms": duration_ms,
+            "brief_ms": brief_ms,
             "executive_brief": brief,
             "brief_source": brief_source,
+            "brief_verification": brief_verification,
             "finops": finops,
         },
     )

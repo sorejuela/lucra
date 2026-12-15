@@ -9,6 +9,7 @@ from typing import Any
 
 from shared.analytics import simulate_recovery
 from shared.storage import is_local_mode
+from shared.verify import verify_text_numbers
 
 
 def _build_deterministic_brief(meta: dict[str, Any], detail: dict[str, Any]) -> dict[str, Any]:
@@ -399,9 +400,12 @@ def answer_data_question(
 
     text, source, usage = _invoke_bedrock_converse(prompt, max_tokens=450, temperature=0.15)
     elapsed_ms = max(1, int((time.perf_counter() - t0) * 1000))
+    recoverable = float((meta.get("kpis") or {}).get("recoverable_monthly_usd", 0) or 0)
+    extra_allowed = [55.0, recoverable * 12.0]
 
     if text is None:
         answer = _build_deterministic_answer(meta, detail, clean_q, sim_params=sim_params)
+        verification = verify_text_numbers(answer, verified_facts, extra_allowed=extra_allowed)
         return {
             "answer": answer,
             "model_source": "deterministic_fallback",
@@ -409,10 +413,12 @@ def answer_data_question(
             "output_tokens": 0,
             "estimated_cost_usd": 0.0,
             "latency_ms": elapsed_ms,
+            "verification": verification,
         }
 
     in_tok = int(usage.get("inputTokens", 0))
     out_tok = int(usage.get("outputTokens", 0))
+    verification = verify_text_numbers(text, verified_facts, extra_allowed=extra_allowed)
     return {
         "answer": text,
         "model_source": source,
@@ -420,7 +426,24 @@ def answer_data_question(
         "output_tokens": out_tok,
         "estimated_cost_usd": _estimate_bedrock_call_cost_usd(source, in_tok, out_tok),
         "latency_ms": elapsed_ms,
+        "verification": verification,
     }
+
+
+def verify_executive_brief(
+    brief: dict[str, Any], meta: dict[str, Any], detail: dict[str, Any]
+) -> dict[str, Any]:
+    """Verifica todas las cifras financieras y porcentajes del memo contra DynamoDB."""
+    parts = [
+        str(brief.get("verdict") or ""),
+        *[str(x) for x in (brief.get("findings") or [])],
+        *[str(x) for x in (brief.get("action_plan") or [])],
+        str(brief.get("inaction_risk") or ""),
+    ]
+    joined = "\n".join(parts)
+    facts = _build_verified_facts(meta, detail, sku_limit=12)
+    recoverable = float((meta.get("kpis") or {}).get("recoverable_monthly_usd", 0) or 0)
+    return verify_text_numbers(joined, facts, extra_allowed=[55.0, recoverable * 12.0])
 
 
 def generate_executive_brief(

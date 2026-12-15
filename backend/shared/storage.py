@@ -4,10 +4,17 @@ from __future__ import annotations
 
 import json
 import os
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from shared.ddb import from_ddb, to_ddb
+
+_LOCAL_RATE_COUNTERS: dict[str, int] = {}
+
+
+def reset_local_rate_limits() -> None:
+    _LOCAL_RATE_COUNTERS.clear()
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 SAMPLE_DATA_DIR = BACKEND_DIR / "sample_data"
@@ -242,3 +249,22 @@ class Repository:
             Limit=limit,
         )
         return [from_ddb(it) for it in resp.get("Items", [])]
+
+    def increment_hourly_counter(self, scope: str, limit: int) -> bool:
+        """Incrementa un contador atómico por hora y devuelve True si sigue dentro del límite."""
+        hour_bucket = datetime.now(timezone.utc).strftime("%Y%m%d%H")
+        if self.local:
+            key = f"{scope}:{hour_bucket}"
+            new_val = _LOCAL_RATE_COUNTERS.get(key, 0) + 1
+            _LOCAL_RATE_COUNTERS[key] = new_val
+            return new_val <= limit
+
+        resp = self.table.update_item(
+            Key={"PK": f"RATELIMIT#{scope}", "SK": hour_bucket},
+            UpdateExpression="ADD #c :inc",
+            ExpressionAttributeNames={"#c": "count"},
+            ExpressionAttributeValues={":inc": 1},
+            ReturnValues="UPDATED_NEW",
+        )
+        new_val = int(resp["Attributes"]["count"])
+        return new_val <= limit
