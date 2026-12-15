@@ -57,6 +57,16 @@ resource "aws_iam_role_policy" "sfn" {
           "logs:DescribeLogGroups"
         ]
         Resource = ["*"]
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "xray:PutTraceSegments",
+          "xray:PutTelemetryRecords",
+          "xray:GetSamplingRules",
+          "xray:GetSamplingTargets"
+        ]
+        Resource = ["*"]
       }
     ]
   })
@@ -70,6 +80,10 @@ resource "aws_sfn_state_machine" "audit_pipeline" {
     log_destination        = "${aws_cloudwatch_log_group.sfn.arn}:*"
     include_execution_data = true
     level                  = "ERROR"
+  }
+
+  tracing_configuration {
+    enabled = true
   }
 
   definition = jsonencode({

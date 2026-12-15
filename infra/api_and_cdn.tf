@@ -47,6 +47,35 @@ resource "aws_lambda_permission" "apigw" {
   source_arn    = "${aws_apigatewayv2_api.http.execution_arn}/*/*"
 }
 
+# --- Política de encabezados de seguridad para CloudFront ---
+resource "aws_cloudfront_response_headers_policy" "security" {
+  name    = "${var.project_name}-security-headers-${random_id.suffix.hex}"
+  comment = "HSTS, CSP, X-Content-Type-Options, X-Frame-Options y Referrer-Policy para Lucra"
+
+  security_headers_config {
+    strict_transport_security {
+      access_control_max_age_sec = 31536000
+      include_subdomains         = true
+      override                   = true
+    }
+    content_type_options {
+      override = true
+    }
+    frame_options {
+      frame_option = "DENY"
+      override     = true
+    }
+    referrer_policy {
+      referrer_policy = "strict-origin-when-cross-origin"
+      override        = true
+    }
+    content_security_policy {
+      content_security_policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.execute-api.${var.aws_region}.amazonaws.com https://${aws_s3_bucket.datalake.bucket_regional_domain_name} https://${aws_s3_bucket.datalake.bucket}.s3.amazonaws.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+      override                = true
+    }
+  }
+}
+
 # --- Amazon CloudFront + Origin Access Control (OAC) ---
 resource "aws_cloudfront_origin_access_control" "web" {
   name                              = "${var.project_name}-web-oac-${random_id.suffix.hex}"
@@ -69,11 +98,12 @@ resource "aws_cloudfront_distribution" "web" {
   }
 
   default_cache_behavior {
-    allowed_methods        = ["GET", "HEAD", "OPTIONS"]
-    cached_methods         = ["GET", "HEAD"]
-    target_origin_id       = "s3-web-origin"
-    viewer_protocol_policy = "redirect-to-https"
-    compress               = true
+    allowed_methods            = ["GET", "HEAD", "OPTIONS"]
+    cached_methods             = ["GET", "HEAD"]
+    target_origin_id           = "s3-web-origin"
+    viewer_protocol_policy     = "redirect-to-https"
+    compress                   = true
+    response_headers_policy_id = aws_cloudfront_response_headers_policy.security.id
 
     forwarded_values {
       query_string = false
@@ -134,9 +164,13 @@ resource "aws_s3_bucket_policy" "web_oac" {
   })
 }
 
+locals {
+  effective_alert_email = var.alert_email != "" ? var.alert_email : var.budget_alert_email
+}
+
 # --- Alerta opcional de AWS Budgets ($2 USD) ---
 resource "aws_budgets_budget" "hackathon_guardrail" {
-  count        = var.budget_alert_email != "" ? 1 : 0
+  count        = local.effective_alert_email != "" ? 1 : 0
   name         = "${var.project_name}-guardrail-budget"
   budget_type  = "COST"
   limit_amount = "2"
@@ -148,6 +182,6 @@ resource "aws_budgets_budget" "hackathon_guardrail" {
     threshold                  = 80
     threshold_type             = "PERCENTAGE"
     notification_type          = "ACTUAL"
-    subscriber_email_addresses = [var.budget_alert_email]
+    subscriber_email_addresses = [local.effective_alert_email]
   }
 }

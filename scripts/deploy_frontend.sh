@@ -22,7 +22,12 @@ aws s3 sync "${FRONTEND_DIR}/dist/assets" "s3://${WEB_BUCKET}/assets" \
   --delete \
   --cache-control "public, max-age=31536000, immutable"
 
-echo "Subiendo index.html sin caché -> s3://${WEB_BUCKET}/index.html"
+echo "Subiendo favicon y index.html -> s3://${WEB_BUCKET}/"
+if [ -f "${FRONTEND_DIR}/dist/favicon.svg" ]; then
+  aws s3 cp "${FRONTEND_DIR}/dist/favicon.svg" "s3://${WEB_BUCKET}/favicon.svg" \
+    --content-type "image/svg+xml" \
+    --cache-control "public, max-age=86400"
+fi
 aws s3 cp "${FRONTEND_DIR}/dist/index.html" "s3://${WEB_BUCKET}/index.html" \
   --cache-control "no-cache, no-store, must-revalidate"
 

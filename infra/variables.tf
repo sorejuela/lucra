@@ -28,8 +28,14 @@ variable "enable_bedrock" {
   default     = "1"
 }
 
+variable "alert_email" {
+  description = "Correo opcional para suscripciones SNS (fugas y alarmas) y AWS Budgets"
+  type        = string
+  default     = ""
+}
+
 variable "budget_alert_email" {
-  description = "Correo opcional para alerta de AWS Budgets ($2 USD)"
+  description = "Alias heredado de alert_email para alerta de AWS Budgets ($2 USD)"
   type        = string
   default     = ""
 }
